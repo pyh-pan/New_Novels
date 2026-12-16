@@ -1272,6 +1272,9 @@
                                     },
                                     "inspected": {
                                       "type": "boolean"
+                                    },
+                                    "inspectResult": {
+                                      "type": "string"
                                     }
                                   },
                                   "required": [
@@ -2013,6 +2016,9 @@
                                     },
                                     "inspected": {
                                       "type": "boolean"
+                                    },
+                                    "inspectResult": {
+                                      "type": "string"
                                     }
                                   },
                                   "required": [
@@ -2330,6 +2336,9 @@
                                     },
                                     "inspected": {
                                       "type": "boolean"
+                                    },
+                                    "inspectResult": {
+                                      "type": "string"
                                     }
                                   },
                                   "required": [
@@ -2746,6 +2755,9 @@
                                     },
                                     "inspected": {
                                       "type": "boolean"
+                                    },
+                                    "inspectResult": {
+                                      "type": "string"
                                     }
                                   },
                                   "required": [
@@ -3182,6 +3194,9 @@
                                     },
                                     "inspected": {
                                       "type": "boolean"
+                                    },
+                                    "inspectResult": {
+                                      "type": "string"
                                     }
                                   },
                                   "required": [
@@ -3602,6 +3617,168 @@
         }
       }
     },
+    "/api/v1/saves/{saveId}/hints": {
+      "get": {
+        "tags": [
+          "Gameplay"
+        ],
+        "summary": "Get deterministic, non-spoiler investigation hints and act readiness (zero LLM)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "saveId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Non-spoiler investigation hints",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "hints": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "currentActKey": {
+                          "type": "string"
+                        },
+                        "currentActIndex": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "totalActs": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "readyForAccusation": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "hints",
+                        "currentActKey",
+                        "currentActIndex",
+                        "totalActs",
+                        "readyForAccusation"
+                      ]
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "serverTime": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "requestId",
+                        "serverTime"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Standard API error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INVALID_REQUEST",
+                            "MISSING_IDEMPOTENCY_KEY",
+                            "UNAUTHENTICATED",
+                            "TOKEN_EXPIRED",
+                            "REFRESH_TOKEN_REUSED",
+                            "FORBIDDEN",
+                            "CHAPTER_LOCKED",
+                            "AGENT_NOT_AVAILABLE_IN_ACT",
+                            "CASE_NOT_SOLVED_YET",
+                            "CASE_NOT_FOUND",
+                            "SAVE_NOT_FOUND",
+                            "NOTE_NOT_FOUND",
+                            "HIGHLIGHT_NOT_FOUND",
+                            "JOB_NOT_FOUND",
+                            "DRAFT_NOT_FOUND",
+                            "PROPOSAL_NOT_FOUND",
+                            "BLOB_NOT_FOUND",
+                            "IDEMPOTENCY_CONFLICT",
+                            "TURN_IN_PROGRESS",
+                            "SLUG_CONFLICT",
+                            "VERSION_CONFLICT",
+                            "PAYLOAD_TOO_LARGE",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "PUBLISH_BLOCKED_BY_VALIDATION",
+                            "INVALID_ARCHIVE",
+                            "ANCHOR_OUT_OF_BOUNDS",
+                            "SAVE_ALREADY_SOLVED",
+                            "CASE_INVALID_ACCUSATION_CONFIG",
+                            "RATE_LIMITED",
+                            "TEXT_AI_UNAVAILABLE",
+                            "IMAGE_AI_UNAVAILABLE",
+                            "AI_UPSTREAM_UNAVAILABLE",
+                            "DB_UNAVAILABLE",
+                            "INTERNAL_ERROR"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "retryable": {
+                          "type": "boolean"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "retryable",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/saves/{saveId}/scenes/{sceneKey}/inspect": {
       "post": {
         "tags": [
@@ -3869,6 +4046,9 @@
                                         },
                                         "inspected": {
                                           "type": "boolean"
+                                        },
+                                        "inspectResult": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -6374,6 +6554,411 @@
                   "required": [
                     "data",
                     "meta"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Notes"
+        ],
+        "summary": "Create a standalone or note-linked server-validated UTF-16 NFC text highlight",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "saveId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchor": {
+                    "type": "object",
+                    "properties": {
+                      "targetType": {
+                        "type": "string",
+                        "enum": [
+                          "chapter",
+                          "turn"
+                        ]
+                      },
+                      "targetId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "paragraphIndex": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "charStart": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "charEnd": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "quoteText": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "quoteSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "prefixContext": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "default": ""
+                      },
+                      "suffixContext": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "default": ""
+                      }
+                    },
+                    "required": [
+                      "targetType",
+                      "targetId",
+                      "paragraphIndex",
+                      "charStart",
+                      "charEnd",
+                      "quoteText",
+                      "quoteSha256"
+                    ]
+                  },
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "amber",
+                      "sage",
+                      "crimson",
+                      "slate"
+                    ],
+                    "default": "amber"
+                  },
+                  "noteId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "anchor"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created highlight",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "highlightId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "saveId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "noteId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uuid"
+                        },
+                        "anchor": {
+                          "type": "object",
+                          "properties": {
+                            "targetType": {
+                              "type": "string",
+                              "enum": [
+                                "chapter",
+                                "turn"
+                              ]
+                            },
+                            "targetId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "paragraphIndex": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "charStart": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "charEnd": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "quoteText": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            },
+                            "quoteSha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            },
+                            "prefixContext": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "default": ""
+                            },
+                            "suffixContext": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "default": ""
+                            }
+                          },
+                          "required": [
+                            "targetType",
+                            "targetId",
+                            "paragraphIndex",
+                            "charStart",
+                            "charEnd",
+                            "quoteText",
+                            "quoteSha256"
+                          ]
+                        },
+                        "color": {
+                          "type": "string",
+                          "enum": [
+                            "amber",
+                            "sage",
+                            "crimson",
+                            "slate"
+                          ]
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        },
+                        "deletedAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "highlightId",
+                        "saveId",
+                        "noteId",
+                        "anchor",
+                        "color",
+                        "version",
+                        "createdAt",
+                        "updatedAt",
+                        "deletedAt"
+                      ]
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "serverTime": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "requestId",
+                        "serverTime"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Standard API error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INVALID_REQUEST",
+                            "MISSING_IDEMPOTENCY_KEY",
+                            "UNAUTHENTICATED",
+                            "TOKEN_EXPIRED",
+                            "REFRESH_TOKEN_REUSED",
+                            "FORBIDDEN",
+                            "CHAPTER_LOCKED",
+                            "AGENT_NOT_AVAILABLE_IN_ACT",
+                            "CASE_NOT_SOLVED_YET",
+                            "CASE_NOT_FOUND",
+                            "SAVE_NOT_FOUND",
+                            "NOTE_NOT_FOUND",
+                            "HIGHLIGHT_NOT_FOUND",
+                            "JOB_NOT_FOUND",
+                            "DRAFT_NOT_FOUND",
+                            "PROPOSAL_NOT_FOUND",
+                            "BLOB_NOT_FOUND",
+                            "IDEMPOTENCY_CONFLICT",
+                            "TURN_IN_PROGRESS",
+                            "SLUG_CONFLICT",
+                            "VERSION_CONFLICT",
+                            "PAYLOAD_TOO_LARGE",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "PUBLISH_BLOCKED_BY_VALIDATION",
+                            "INVALID_ARCHIVE",
+                            "ANCHOR_OUT_OF_BOUNDS",
+                            "SAVE_ALREADY_SOLVED",
+                            "CASE_INVALID_ACCUSATION_CONFIG",
+                            "RATE_LIMITED",
+                            "TEXT_AI_UNAVAILABLE",
+                            "IMAGE_AI_UNAVAILABLE",
+                            "AI_UPSTREAM_UNAVAILABLE",
+                            "DB_UNAVAILABLE",
+                            "INTERNAL_ERROR"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "retryable": {
+                          "type": "boolean"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "retryable",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Standard API error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INVALID_REQUEST",
+                            "MISSING_IDEMPOTENCY_KEY",
+                            "UNAUTHENTICATED",
+                            "TOKEN_EXPIRED",
+                            "REFRESH_TOKEN_REUSED",
+                            "FORBIDDEN",
+                            "CHAPTER_LOCKED",
+                            "AGENT_NOT_AVAILABLE_IN_ACT",
+                            "CASE_NOT_SOLVED_YET",
+                            "CASE_NOT_FOUND",
+                            "SAVE_NOT_FOUND",
+                            "NOTE_NOT_FOUND",
+                            "HIGHLIGHT_NOT_FOUND",
+                            "JOB_NOT_FOUND",
+                            "DRAFT_NOT_FOUND",
+                            "PROPOSAL_NOT_FOUND",
+                            "BLOB_NOT_FOUND",
+                            "IDEMPOTENCY_CONFLICT",
+                            "TURN_IN_PROGRESS",
+                            "SLUG_CONFLICT",
+                            "VERSION_CONFLICT",
+                            "PAYLOAD_TOO_LARGE",
+                            "UNSUPPORTED_MEDIA_TYPE",
+                            "PUBLISH_BLOCKED_BY_VALIDATION",
+                            "INVALID_ARCHIVE",
+                            "ANCHOR_OUT_OF_BOUNDS",
+                            "SAVE_ALREADY_SOLVED",
+                            "CASE_INVALID_ACCUSATION_CONFIG",
+                            "RATE_LIMITED",
+                            "TEXT_AI_UNAVAILABLE",
+                            "IMAGE_AI_UNAVAILABLE",
+                            "AI_UPSTREAM_UNAVAILABLE",
+                            "DB_UNAVAILABLE",
+                            "INTERNAL_ERROR"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "retryable": {
+                          "type": "boolean"
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "retryable",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
                   ]
                 }
               }

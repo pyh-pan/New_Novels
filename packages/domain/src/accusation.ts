@@ -373,6 +373,34 @@ export function parseAccusationRubricResponse(raw: string): RubricEvaluationPars
   return { verdict: "wrong", feedback: "未能准确指向关键证据，请回到案卷继续核查。" };
 }
 
+function deriveFactDisplayTitle(
+  fact: CasePackageV2["facts"][number],
+  clueMap: Map<string, CasePackageV2["clues"][number]>
+): string {
+  for (const clueKey of fact.relatedClueKeys ?? []) {
+    const clue = clueMap.get(clueKey);
+    if (clue?.title.trim()) {
+      return clue.title.trim();
+    }
+  }
+
+  for (const clue of clueMap.values()) {
+    if (clue.unlockRule.requiresFactKeys.includes(fact.key) && clue.title.trim()) {
+      return clue.title.trim();
+    }
+  }
+
+  const normalized = fact.text.normalize("NFC").trim();
+  const firstClause = normalized.split(/[，。；：]/)[0]?.trim() ?? "";
+  if (firstClause.length >= 4 && firstClause.length <= 24) {
+    return firstClause;
+  }
+  if (normalized.length <= 24) {
+    return normalized;
+  }
+  return `${normalized.slice(0, 22)}…`;
+}
+
 /**
  * Builds the `TruthRevealDto` from `casePkg.truth` and player discoveries.
  */
@@ -409,7 +437,7 @@ export function buildTruthReveal(
     if (fact) {
       return {
         key: fact.key,
-        title: fact.key,
+        title: deriveFactDisplayTitle(fact, clueMap),
         text: fact.text,
         discoveredByPlayer: discoveredFacts.has(fact.key)
       };
@@ -497,7 +525,7 @@ export function buildCaseRecap(
       chainItems.push({
         entityType: "fact",
         key: fact.key,
-        title: fact.key,
+        title: deriveFactDisplayTitle(fact, clueMap),
         text: fact.text,
         discoveredByPlayer: discoveredFacts.has(fact.key)
       });

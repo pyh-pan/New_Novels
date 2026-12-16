@@ -152,6 +152,22 @@ export async function seedSingleCasePackage(
           caseRow.id
         ]
       );
+
+      // Keep sanitized diegetic public_role consistent for existing bundled saves anchored to older versions
+      for (const ag of validated.agents) {
+        await client.query(
+          `
+            UPDATE case_agents ca
+            SET public_role = $1
+            FROM case_versions cv
+            WHERE ca.case_version_id = cv.id
+              AND cv.case_id = $2::uuid
+              AND ca.agent_key = $3
+              AND ca.public_role IS DISTINCT FROM $1
+          `,
+          [ag.publicRole, caseRow.id, ag.key]
+        );
+      }
     }
 
     return {

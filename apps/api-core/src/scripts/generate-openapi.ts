@@ -10,6 +10,7 @@ import {
   caseVersionBundleSchema,
   copilotProposalDtoSchema,
   createCopilotProposalRequestSchema,
+  createHighlightRequestSchema,
   createNoteRequestSchema,
   createSaveRequestSchema,
   createTurnRequestSchema,
@@ -24,6 +25,7 @@ import {
   playerNoteDtoSchema,
   publishStudioDraftRequestSchema,
   responseMetaSchema,
+  saveHintsResponseSchema,
   saveSummarySchema,
   sessionMeSchema,
   studioDraftDetailSchema,
@@ -312,6 +314,23 @@ function buildOpenApiDocument() {
 
   register(
     createRoute({
+      method: "get",
+      path: "/api/v1/saves/{saveId}/hints",
+      tags: ["Gameplay"],
+      summary: "Get deterministic, non-spoiler investigation hints and act readiness (zero LLM)",
+      request: { params: z.object({ saveId: z.string().uuid() }) },
+      responses: {
+        200: {
+          description: "Non-spoiler investigation hints",
+          content: { "application/json": { schema: envelope(saveHintsResponseSchema) } }
+        },
+        404: errorResponse
+      }
+    })
+  );
+
+  register(
+    createRoute({
       method: "post",
       path: "/api/v1/saves/{saveId}/scenes/{sceneKey}/inspect",
       tags: ["Gameplay"],
@@ -509,6 +528,27 @@ function buildOpenApiDocument() {
           description: "Highlights",
           content: { "application/json": { schema: envelope(z.array(textHighlightDtoSchema)) } }
         }
+      }
+    })
+  );
+
+  register(
+    createRoute({
+      method: "post",
+      path: "/api/v1/saves/{saveId}/highlights",
+      tags: ["Notes"],
+      summary: "Create a standalone or note-linked server-validated UTF-16 NFC text highlight",
+      request: {
+        params: z.object({ saveId: z.string().uuid() }),
+        body: { content: { "application/json": { schema: createHighlightRequestSchema } } }
+      },
+      responses: {
+        201: {
+          description: "Created highlight",
+          content: { "application/json": { schema: envelope(textHighlightDtoSchema) } }
+        },
+        404: errorResponse,
+        422: errorResponse
       }
     })
   );

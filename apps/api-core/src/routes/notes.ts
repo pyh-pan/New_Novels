@@ -1,5 +1,10 @@
 import { Hono } from "hono";
-import { createNoteRequestSchema, patchNoteRequestSchema } from "@new-novels/contracts";
+import {
+  createHighlightRequestSchema,
+  createNoteRequestSchema,
+  patchNoteRequestSchema,
+  type AnchorRef
+} from "@new-novels/contracts";
 import { validateAnchor } from "@new-novels/domain";
 import { AppError } from "@new-novels/ports";
 import {
@@ -13,6 +18,47 @@ import {
 
 export function createNotesRoutes(): Hono<ApiEnv> {
   const routes = new Hono<ApiEnv>();
+
+  async function assertValidAnchorForSave(
+    repos: ApiEnv["Variables"]["repos"],
+    saveId: string,
+    userId: string,
+    anchor: AnchorRef
+  ): Promise<void> {
+    const saveRow = await repos.saves.getSaveRow(saveId, userId);
+    let paragraphs;
+
+    if (anchor.targetType === "chapter") {
+      const chapterLookup = await repos.cases.getPublicChapter(
+        saveRow.caseVersionId,
+        anchor.targetId
+      );
+      if (!chapterLookup) {
+        throw new AppError(
+          "ANCHOR_OUT_OF_BOUNDS",
+          422,
+          `Anchor target chapter "${anchor.targetId}" does not exist`
+        );
+      }
+      paragraphs = chapterLookup.chapter.paragraphs;
+    } else {
+      assertUuid(anchor.targetId, "anchor.targetId");
+      const turn = await repos.turns.getCompletedTurnById(saveId, anchor.targetId);
+      if (!turn) {
+        throw new AppError(
+          "ANCHOR_OUT_OF_BOUNDS",
+          422,
+          `Anchor target turn "${anchor.targetId}" does not exist`
+        );
+      }
+      paragraphs = turn.assistantParagraphs;
+    }
+
+    const check = validateAnchor(paragraphs, anchor);
+    if (!check.ok) {
+      throw new AppError("ANCHOR_OUT_OF_BOUNDS", 422, check.reason);
+    }
+  }
 
   routes.get("/:saveId/notes", async (c) => {
     const principal = requirePrincipal(c);
@@ -41,39 +87,7 @@ export function createNotesRoutes(): Hono<ApiEnv> {
 
     // Validate cross-platform UTF-16 NFC anchor against authoritative server text before persisting
     if (body.anchor) {
-      const saveRow = await repos.saves.getSaveRow(saveId, principal.userId);
-      let paragraphs;
-
-      if (body.anchor.targetType === "chapter") {
-        const chapterLookup = await repos.cases.getPublicChapter(
-          saveRow.caseVersionId,
-          body.anchor.targetId
-        );
-        if (!chapterLookup) {
-          throw new AppError(
-            "ANCHOR_OUT_OF_BOUNDS",
-            422,
-            `Anchor target chapter "${body.anchor.targetId}" does not exist`
-          );
-        }
-        paragraphs = chapterLookup.chapter.paragraphs;
-      } else {
-        assertUuid(body.anchor.targetId, "anchor.targetId");
-        const turn = await repos.turns.getCompletedTurnById(saveId, body.anchor.targetId);
-        if (!turn) {
-          throw new AppError(
-            "ANCHOR_OUT_OF_BOUNDS",
-            422,
-            `Anchor target turn "${body.anchor.targetId}" does not exist`
-          );
-        }
-        paragraphs = turn.assistantParagraphs;
-      }
-
-      const check = validateAnchor(paragraphs, body.anchor);
-      if (!check.ok) {
-        throw new AppError("ANCHOR_OUT_OF_BOUNDS", 422, check.reason);
-      }
+      await assertValidAnchorForSave(repos, saveId, principal.userId, body.anchor);
     }
 
     const result = await repos.notes.createNote({
@@ -147,6 +161,28 @@ export function createNotesRoutes(): Hono<ApiEnv> {
       includeDeleted
     });
     return okJson(c, highlights, 200);
+  });
+
+  routes.post("/:saveId/highlights", async (c) => {
+    const principal = requirePrincipal(c);
+    const repos = c.get("repos");
+    const saveId = assertUuid(c.req.param("saveId"), "saveId");
+
+    const rawBody = await c.req.json().catch(() => null);
+    const body = createHighlightRequestSchema.parse(rawBody);
+
+    await assertValidAnchorForSave(repos, saveId, principal.userId, body.anchor);
+
+    const highlight = await repos.notes.createHighlight({
+      saveId,
+      userId: principal.userId,
+      anchor: body.anchor,
+      color: body.color,
+      noteId: body.noteId ?? null
+    });
+
+    c.header("ETag", `"v${highlight.version}"`);
+    return okJson(c, highlight, 201);
   });
 
   routes.delete("/:saveId/highlights/:highlightId", async (c) => {

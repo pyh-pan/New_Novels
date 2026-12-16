@@ -1213,6 +1213,43 @@ export function lintCasePackageV2(pkg: CasePackageV2): ValidationReport {
     }
   });
 
+  // Check W-PUBLIC-ROLE-META (spoiler or internal meta-jargon leaking in publicRole)
+  const PUBLIC_ROLE_META_TERMS = [
+    "真凶",
+    "最终嫌疑人",
+    "核心嫌疑人",
+    "最可疑",
+    "证词模块",
+    "受限导师",
+    "不替玩家破案",
+    "不能替玩家破案",
+    "低信息证人",
+    "路由到",
+    "被误捕",
+    "盗信者",
+    "猩猩主人",
+    "断领巾主人"
+  ];
+  const PUBLIC_ROLE_META_WORD_RE = /\bagent\b/i;
+
+  pkg.agents.forEach((agent, aIdx) => {
+    const rawRole = agent.publicRole.normalize("NFC");
+    const matchedTerm =
+      PUBLIC_ROLE_META_TERMS.find((term) => rawRole.includes(term)) ??
+      (PUBLIC_ROLE_META_WORD_RE.test(rawRole) ? "agent" : null);
+    if (matchedTerm) {
+      issues.push({
+        code: "W-PUBLIC-ROLE-META",
+        severity: "warning",
+        path: `/agents/${aIdx}/publicRole`,
+        entityKey: agent.key,
+        message: `Agent "${agent.key}" publicRole contains spoiler or internal meta term ("${matchedTerm}")`,
+        suggestion:
+          "Rewrite publicRole as an in-world, spoiler-free character description without internal system jargon."
+      });
+    }
+  });
+
   const fatalCount = issues.filter((i) => i.severity === "fatal").length;
   const warningCount = issues.filter((i) => i.severity === "warning").length;
 

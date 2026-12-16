@@ -305,7 +305,7 @@
       "type": "general",
       "sortOrder": 0,
       "name": "调查台",
-      "publicRole": "整理已解锁事实、线索与矛盾的通用助手",
+      "publicRole": "随行案卷整理助手，协助梳理巴黎官邸搜查记录、证词与疑点。",
       "aliases": [
         "调查台",
         "案件记录"
@@ -368,7 +368,7 @@
       "type": "npc",
       "sortOrder": 1,
       "name": "C. 奥古斯特·杜宾",
-      "publicRole": "私人侦探与分析者，能提供方法论提示但不能替玩家破案",
+      "publicRole": "居于圣日耳曼郊区的私人分析家，与警察厅长官相熟，长于洞悉人性盲点。",
       "aliases": [
         "C. Auguste Dupin",
         "杜宾",
@@ -552,7 +552,7 @@
       "type": "npc",
       "sortOrder": 2,
       "name": "部长 D--",
-      "publicRole": "盗信者、政治投机者与核心嫌疑人",
+      "publicRole": "巴黎政坛声望显赫的部长，兼具诗人直觉与数学家缜密思维。",
       "aliases": [
         "Minister D--",
         "部长 D--",
@@ -737,7 +737,7 @@
       "type": "npc",
       "sortOrder": 3,
       "name": "G-- 先生",
-      "publicRole": "巴黎警察厅长官，负责秘密追回失窃信件",
+      "publicRole": "巴黎警察厅长官，奉命秘密追寻失窃信件，屡次亲率下属搜查部长官邸。",
       "aliases": [
         "G--",
         "警察厅长官",
@@ -926,7 +926,7 @@
       "type": "npc",
       "sortOrder": 4,
       "name": "王室女士",
-      "publicRole": "被盗信勒索、名誉和政治安宁受威胁的受害者",
+      "publicRole": "身居宫廷的尊贵女士，因一封要紧私信失窃而陷入难以启齿的困境。",
       "aliases": [
         "王室女士",
         "受害女士",

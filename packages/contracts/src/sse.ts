@@ -42,7 +42,8 @@ export const publicSceneCardSchema = z.object({
     z.object({
       id: z.string(),
       name: z.string(),
-      inspected: z.boolean()
+      inspected: z.boolean(),
+      inspectResult: z.string().optional()
     })
   )
 });

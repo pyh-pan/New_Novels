@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { StudioDraftDetail } from "@new-novels/contracts";
 import { ApiClientError } from "@new-novels/sdk";
 import { useAppContext } from "../context/AppContext";
 import { formatApiError } from "../lib/labels";
+import { useOverlayLayer } from "../lib/overlay";
 import { AlertIcon, CheckIcon, CloseIcon } from "./Icons";
 
 interface PublishDraftModalProps {
@@ -30,6 +31,8 @@ export function PublishDraftModal({
   onClose
 }: PublishDraftModalProps) {
   const { client, pushToast } = useAppContext();
+  const titleId = useId();
+  const prevOpenRef = useRef(false);
 
   const [visibility, setVisibility] = useState<"private" | "unlisted" | "public">("private");
   const [releaseNotes, setReleaseNotes] = useState("");
@@ -37,6 +40,24 @@ export function PublishDraftModal({
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [published, setPublished] = useState<PublishedResult | null>(null);
+
+  // Reset modal form & previous publish state cleanly whenever `open` transitions false -> true
+  useEffect(() => {
+    if (open && !prevOpenRef.current) {
+      setVisibility("private");
+      setReleaseNotes("");
+      setConfirmRightsCleared(false);
+      setServerError(null);
+      setPublished(null);
+    }
+    prevOpenRef.current = open;
+  }, [open]);
+
+  const { panelRef, backdropHandlers } = useOverlayLayer<HTMLDivElement>({
+    open,
+    blocked: submitting,
+    onClose
+  });
 
   if (!open) return null;
 
@@ -73,18 +94,23 @@ export function PublishDraftModal({
 
   return (
     <div
-      className="modal-backdrop"
+      className="overlay-backdrop modal-backdrop"
       role="presentation"
-      onClick={(ev) => {
-        if (ev.target === ev.currentTarget && !submitting) onClose();
-      }}
+      {...backdropHandlers}
     >
-      <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
         <div className="modal-head">
-          <h2 id="publish-modal-title">发布案件版本</h2>
+          <h2 id={titleId}>发布案件版本</h2>
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn icon-btn-sm"
             aria-label="关闭发布弹窗"
             disabled={submitting}
             onClick={onClose}
@@ -95,20 +121,23 @@ export function PublishDraftModal({
 
         {published ? (
           <div>
-            <div className="verdict-box verdict-next">
+            <div className="verdict-box verdict-next" role="status" aria-live="polite">
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
                 <CheckIcon small />
                 <strong>发布成功（v{published.versionNo}）</strong>
               </div>
               <p style={{ margin: 0 }}>
-                案件 <code>{published.slug}</code> 已作为不可变版本上架。
+                案件 <code>{published.slug}</code> 已作为不可变版本上架书架。
               </p>
             </div>
             <div className="modal-actions">
               <Link to="/" className="btn">
                 返回书架
               </Link>
-              <Link to={`/cases/${encodeURIComponent(published.caseId)}`} className="btn btn-primary">
+              <Link
+                to={`/cases/${encodeURIComponent(published.caseId)}`}
+                className="btn btn-primary"
+              >
                 立即体验本案
               </Link>
             </div>
@@ -117,20 +146,31 @@ export function PublishDraftModal({
           <div>
             {blockedByValidation && (
               <div className="issue-item sev-fatal" role="alert" style={{ marginBottom: 14 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 600, marginBottom: 6 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    fontWeight: 600,
+                    marginBottom: 6
+                  }}
+                >
                   <AlertIcon small />
-                  <span>存在 {Math.max(fatalIssues.length, draft.validationReport.fatalCount)} 项致命校验问题，发布已拦截</span>
+                  <span>
+                    存在 {Math.max(fatalIssues.length, draft.validationReport.fatalCount)}{" "}
+                    项致命校验问题，发布已拦截
+                  </span>
                 </div>
                 {fatalIssues.map((issue, idx) => (
-                  <div key={`${issue.code}-${idx}`} style={{ marginTop: 6, fontSize: 12.5 }}>
+                  <div key={`${issue.code}-${idx}`} style={{ marginTop: 8, fontSize: 12.5 }}>
                     <div className="issue-path">
                       {issue.code} · {issue.path}
                     </div>
-                    <div>{issue.message}</div>
+                    <div style={{ marginTop: 2 }}>{issue.message}</div>
                     <button
                       type="button"
-                      className="btn btn-sm btn-ghost"
-                      style={{ padding: "0 4px", minHeight: 24 }}
+                      className="btn btn-xs btn-ghost"
+                      style={{ padding: "0 4px", marginTop: 4 }}
                       onClick={() => {
                         onJumpToPath(issue.path);
                         onClose();
@@ -157,7 +197,10 @@ export function PublishDraftModal({
                 id="publish-visibility"
                 className="select"
                 value={visibility}
-                onChange={(ev) => setVisibility(ev.target.value as "private" | "unlisted" | "public")}
+                disabled={submitting}
+                onChange={(ev) =>
+                  setVisibility(ev.target.value as "private" | "unlisted" | "public")
+                }
               >
                 <option value="private">仅自己可见 (private)</option>
                 <option value="unlisted">凭链接访问 (unlisted)</option>
@@ -175,6 +218,7 @@ export function PublishDraftModal({
                 rows={2}
                 placeholder="记录本次修订要点…"
                 value={releaseNotes}
+                disabled={submitting}
                 onChange={(ev) => setReleaseNotes(ev.target.value)}
               />
             </div>
@@ -192,6 +236,7 @@ export function PublishDraftModal({
               <input
                 type="checkbox"
                 checked={confirmRightsCleared}
+                disabled={submitting}
                 onChange={(ev) => setConfirmRightsCleared(ev.target.checked)}
                 style={{ marginTop: 3 }}
               />

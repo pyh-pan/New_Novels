@@ -3,9 +3,14 @@ import {
   createSaveRequestSchema,
   inspectSceneRequestSchema,
   patchSaveRequestSchema,
-  type InspectSceneResponse
+  type InspectSceneResponse,
+  type SaveHintsResponse
 } from "@new-novels/contracts";
-import { createInitialPlayerState, evaluateSceneInspect } from "@new-novels/domain";
+import {
+  computeNonSpoilerHints,
+  createInitialPlayerState,
+  evaluateSceneInspect
+} from "@new-novels/domain";
 import { AppError } from "@new-novels/ports";
 import { insertDiscoveriesInTx, withTransaction } from "../db/index";
 import {
@@ -137,6 +142,48 @@ export function createSavesRoutes(): Hono<ApiEnv> {
       throw new AppError("SAVE_NOT_FOUND", 404, "Save not found");
     }
     return c.body(null, 204);
+  });
+
+  routes.get("/:saveId/hints", async (c) => {
+    const principal = requirePrincipal(c);
+    const repos = c.get("repos");
+    const saveId = assertUuid(c.req.param("saveId"), "saveId");
+
+    const authState = await repos.saves.getSaveAuthoritativeState(saveId, principal.userId);
+    const casePkg = await repos.cases.getCaseVersionPackage(authState.save.caseVersionId);
+    if (!casePkg) {
+      throw new AppError("CASE_NOT_FOUND", 404, "Case version package not found");
+    }
+
+    const playerState = buildPlayerProgressState(authState, casePkg);
+    const hints = computeNonSpoilerHints(casePkg, playerState);
+
+    const sortedActs = [...casePkg.acts].sort((a, b) => a.sortOrder - b.sortOrder);
+    const foundActIndex = sortedActs.findIndex((a) => a.key === playerState.currentActKey);
+    const currentActIndex = foundActIndex >= 0 ? foundActIndex : 0;
+    const totalActs = Math.max(1, sortedActs.length);
+
+    const unlockedActSet = new Set([...playerState.unlockedActKeys, playerState.currentActKey]);
+    const hasRemainingOutgoingGate = casePkg.actGates.some(
+      (g) => g.fromActKey === playerState.currentActKey && !unlockedActSet.has(g.toActKey)
+    );
+    const discoveredClues = new Set(playerState.discoveredClueKeys);
+    const discoveredFacts = new Set(playerState.discoveredFactKeys);
+    const discoveredContradictions = new Set(playerState.discoveredContradictionKeys);
+    const allDecisiveFound = casePkg.truth.decisiveEvidenceKeys.every(
+      (k) => discoveredClues.has(k) || discoveredFacts.has(k) || discoveredContradictions.has(k)
+    );
+    const readyForAccusation =
+      authState.save.status === "solved" || (!hasRemainingOutgoingGate && allDecisiveFound);
+
+    const payload: SaveHintsResponse = {
+      hints,
+      currentActKey: playerState.currentActKey,
+      currentActIndex,
+      totalActs,
+      readyForAccusation
+    };
+    return okJson(c, payload, 200);
   });
 
   routes.post("/:saveId/scenes/:sceneKey/inspect", async (c) => {

@@ -226,13 +226,17 @@ export function buildSaveSnapshotFromState(
       location: scene.location,
       ambientText: scene.ambientText,
       illustrationBlobId: scene.illustrationBlobId ?? null,
-      objects: scene.interactableObjects.map((obj) => ({
-        id: obj.id,
-        name: obj.name,
-        inspected:
+      objects: scene.interactableObjects.map((obj) => {
+        const inspected =
           state.sceneInteractionKeys.has(`${scene.key}:${obj.id}`) ||
-          state.sceneInteractionKeys.has(`${scene.key}:${obj.name}`)
-      }))
+          state.sceneInteractionKeys.has(`${scene.key}:${obj.name}`);
+        return {
+          id: obj.id,
+          name: obj.name,
+          inspected,
+          ...(inspected ? { inspectResult: obj.inspectResult } : {})
+        };
+      })
     }));
 
   const clueByKey = new Map(casePkg.clues.map((c) => [c.key, c]));

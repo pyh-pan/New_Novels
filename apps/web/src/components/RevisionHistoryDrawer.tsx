@@ -3,8 +3,9 @@ import type { StudioDraftDetail, StudioDraftRevisionDto } from "@new-novels/cont
 import { useAppContext } from "../context/AppContext";
 import { formatShortDate } from "../lib/format";
 import { formatApiError, REVISION_SOURCE_LABELS } from "../lib/labels";
+import { useOverlayLayer } from "../lib/overlay";
 import { ConfirmDialog } from "./ConfirmDialog";
-import { CloseIcon, HistoryIcon } from "./Icons";
+import { CloseIcon, HistoryIcon, RotateCcwIcon } from "./Icons";
 
 interface RevisionHistoryDrawerProps {
   open: boolean;
@@ -26,6 +27,12 @@ export function RevisionHistoryDrawer({
   const [restoreTarget, setRestoreTarget] = useState<StudioDraftRevisionDto | null>(null);
   const [restoring, setRestoring] = useState(false);
 
+  const { panelRef, backdropHandlers } = useOverlayLayer<HTMLDivElement>({
+    open,
+    blocked: restoring,
+    onClose
+  });
+
   const loadRevisions = useCallback(async () => {
     setLoading(true);
     try {
@@ -41,6 +48,8 @@ export function RevisionHistoryDrawer({
   useEffect(() => {
     if (open) {
       void loadRevisions();
+    } else {
+      setRestoreTarget(null);
     }
   }, [open, loadRevisions, draft.revisionNo]);
 
@@ -55,7 +64,10 @@ export function RevisionHistoryDrawer({
       );
       onRestored(res.data);
       setRestoreTarget(null);
-      pushToast(`已恢复至 Rev #${restoreTarget.revisionNo}（新版本 Rev #${res.data.revisionNo}）`, "success");
+      pushToast(
+        `已恢复至 Rev #${restoreTarget.revisionNo}（新版本 Rev #${res.data.revisionNo}）`,
+        "success"
+      );
     } catch (err) {
       pushToast(formatApiError(err, "恢复修订版本失败"), "error");
     } finally {
@@ -69,39 +81,65 @@ export function RevisionHistoryDrawer({
     <div
       className="drawer-backdrop"
       role="presentation"
-      onClick={(ev) => {
-        if (ev.target === ev.currentTarget) onClose();
-      }}
+      {...backdropHandlers}
     >
-      <div className="drawer-panel" role="dialog" aria-modal="true" aria-label="修订历史与回滚">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="drawer-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="修订历史与回滚"
+      >
         <header className="drawer-head">
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <HistoryIcon />
+            <HistoryIcon size={16} />
             <h2>修订历史</h2>
           </div>
-          <button type="button" className="icon-btn" aria-label="关闭修订历史" onClick={onClose}>
+          <button
+            type="button"
+            className="icon-btn icon-btn-sm"
+            aria-label="关闭修订历史"
+            disabled={restoring}
+            onClick={onClose}
+          >
             <CloseIcon small />
           </button>
         </header>
 
         <div className="drawer-content">
           {loading ? (
-            <p className="muted">正在载入修订记录…</p>
+            <div role="status" aria-label="正在载入修订记录">
+              {[0, 1, 2].map((idx) => (
+                <div key={idx} className="studio-field-card">
+                  <span className="skeleton-line skeleton-line-sm" style={{ width: "44%" }} />
+                  <span className="skeleton-line" style={{ width: "86%" }} />
+                  <span className="skeleton-line skeleton-line-sm" style={{ width: "36%" }} />
+                </div>
+              ))}
+            </div>
           ) : revisions.length === 0 ? (
             <p className="muted">暂无修订历史记录。</p>
           ) : (
             revisions.map((rev) => {
               const isCurrent = rev.revisionNo === draft.revisionNo;
               return (
-                <article key={rev.revisionId} className="scene-card">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                    <div>
-                      <strong>Rev #{rev.revisionNo}</strong>{" "}
-                      <span className="pill pill-slate">
+                <article key={rev.revisionId} className="studio-field-card">
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 8
+                    }}
+                  >
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <strong className="tnum">Rev #{rev.revisionNo}</strong>
+                      <span className="stamp stamp-slate">
                         {REVISION_SOURCE_LABELS[rev.source] ?? rev.source}
                       </span>
                     </div>
-                    <span className="muted" style={{ fontSize: 11.5 }}>
+                    <span className="muted tnum" style={{ fontSize: 11.5 }}>
                       {formatShortDate(rev.createdAt)}
                     </span>
                   </div>
@@ -110,22 +148,30 @@ export function RevisionHistoryDrawer({
                       节点：{rev.targetNodeRef}
                     </div>
                   )}
-                  <p style={{ margin: "6px 0 8px", fontSize: 13 }}>
+                  <p style={{ margin: "6px 0 10px", fontSize: 13, lineHeight: 1.55 }}>
                     {rev.comment || "（无修订说明）"}
                   </p>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span className="muted" style={{ fontSize: 12 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 8
+                    }}
+                  >
+                    <span className="muted tnum" style={{ fontSize: 12 }}>
                       {rev.patchOps.length} 项变更
                     </span>
                     {isCurrent ? (
-                      <span className="pill pill-moss">当前版本</span>
+                      <span className="stamp stamp-moss">当前版本</span>
                     ) : (
                       <button
                         type="button"
-                        className="btn btn-sm"
+                        className="btn btn-xs"
                         onClick={() => setRestoreTarget(rev)}
                       >
-                        一键恢复此版本
+                        <RotateCcwIcon size={12} />
+                        <span>一键恢复此版本</span>
                       </button>
                     )}
                   </div>
