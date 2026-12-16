@@ -1,0 +1,46 @@
+:root {
+  --ink: #171512;
+  --ink-soft: #4a453c;
+  --ink-muted: rgba(74, 69, 60, 0.72);
+  --paper: #f4efe5;
+  --paper-deep: #ebe4d7;
+  --page: #fffaf0;
+  --mist: #dce7e2;
+  --moss: #24372f;
+  --moss-2: #17241f;
+  --moss-soft: rgba(36, 55, 47, 0.1);
+  --brass: #aa8b50;
+  --brass-soft: rgba(170, 139, 80, 0.2);
+  --oxide: #9a3f34;
+  --oxide-soft: rgba(154, 63, 52, 0.12);
+  --slate: #5b6970;
+  --slate-soft: rgba(91, 105, 112, 0.16);
+  --line: rgba(48, 42, 32, 0.16);
+  --line-strong: rgba(48, 42, 32, 0.28);
+  --shadow: rgba(24, 21, 16, 0.16);
+  --soft-shadow: rgba(24, 21, 16, 0.08);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-lg: 12px;
+  --ui: "Avenir Next", "PingFang SC", "Noto Sans SC", ui-sans-serif, -apple-system, sans-serif;
+  --reader: "Songti SC", "Noto Serif SC", "Iowan Old Style", "Palatino", "STSong", ui-serif, serif;
+  --mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* Text highlight tints */
+  --hl-amber: rgba(170, 139, 80, 0.3);
+  --hl-amber-hover: rgba(170, 139, 80, 0.46);
+  --hl-sage: rgba(36, 55, 47, 0.2);
+  --hl-sage-hover: rgba(36, 55, 47, 0.34);
+  --hl-crimson: rgba(154, 63, 52, 0.22);
+  --hl-crimson-hover: rgba(154, 63, 52, 0.36);
+  --hl-slate: rgba(91, 105, 112, 0.24);
+  --hl-slate-hover: rgba(91, 105, 112, 0.38);
+
+  /* Disciplined z-index scale */
+  --z-topbar: 10;
+  --z-mobile-nav: 20;
+  --z-popover: 30;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}

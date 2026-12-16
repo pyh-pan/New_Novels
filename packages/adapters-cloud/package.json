@@ -1,0 +1,14 @@
+{
+  "name": "@new-novels/adapters-cloud",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@new-novels/contracts": "workspace:*",
+    "@new-novels/ports": "workspace:*",
+    "pg": "^8.16.0"
+  }
+}

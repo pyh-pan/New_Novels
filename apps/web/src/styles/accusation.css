@@ -1,0 +1,322 @@
+.accusation-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--page), var(--paper));
+  color: var(--ink);
+}
+
+.accusation-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 250, 240, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.accusation-main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.accusation-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress-dot {
+  width: 28px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.progress-dot.is-done {
+  background: var(--moss);
+}
+
+.progress-dot.is-current {
+  background: var(--brass);
+}
+
+.interrogation-card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  padding: 28px;
+  box-shadow: 0 18px 42px var(--soft-shadow);
+}
+
+.interrogation-prompt {
+  margin: 0 0 20px;
+  font-family: var(--reader);
+  font-size: clamp(20px, 2.5vw, 25px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.verdict-box {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.verdict-box.verdict-wrong {
+  border-color: rgba(154, 63, 52, 0.42);
+  background: #fdf3f1;
+  color: #6b241b;
+}
+
+.verdict-box.verdict-partial {
+  border-color: rgba(170, 139, 80, 0.5);
+  background: #fbf6ea;
+  color: #654e20;
+}
+
+.verdict-box.verdict-next {
+  border-color: rgba(36, 55, 47, 0.35);
+  background: #f2f7f4;
+  color: var(--moss-2);
+}
+
+.verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.interrogation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.interrogation-form textarea {
+  min-height: 110px;
+  font-family: var(--reader);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.interrogation-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Post-Case Recap & Deduction Chain */
+.recap-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.recap-header h1 {
+  margin: 10px 0 6px;
+  font-family: var(--reader);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+}
+
+.recap-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.recap-stat-cell {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--page);
+  text-align: center;
+}
+
+.recap-stat-value {
+  display: block;
+  font-family: var(--reader);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--moss-2);
+}
+
+.recap-stat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.truth-card {
+  padding: 24px 26px;
+  border: 1px solid rgba(36, 55, 47, 0.3);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  box-shadow: 0 14px 34px var(--soft-shadow);
+  margin-bottom: 24px;
+}
+
+.truth-card h2 {
+  margin: 0 0 14px;
+  font-family: var(--reader);
+  font-size: 20px;
+}
+
+.truth-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.truth-row {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.truth-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.truth-row dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--moss);
+  margin-bottom: 4px;
+}
+
+.truth-row dd {
+  margin: 0;
+  font-family: var(--reader);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+/* Visual Deduction Chain */
+.deduction-section {
+  margin-bottom: 28px;
+}
+
+.deduction-section h2 {
+  margin: 0 0 14px;
+  font-family: var(--reader);
+  font-size: 20px;
+}
+
+.deduction-chain {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 26px;
+}
+
+.deduction-chain::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 9px;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.chain-node {
+  position: relative;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--page);
+}
+
+.chain-node::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -22px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--page);
+  background: var(--moss);
+}
+
+.chain-node.is-missed {
+  border-style: dashed;
+  border-color: rgba(154, 63, 52, 0.42);
+  background: rgba(255, 250, 240, 0.56);
+}
+
+.chain-node.is-missed::before {
+  background: var(--oxide);
+}
+
+.chain-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.chain-node-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.chain-node-text {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.explanation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.explanation-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--page);
+}
+
+.explanation-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--reader);
+  font-size: 16px;
+}
+
+.explanation-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.68;
+}
+
+@media (max-width: 960px) {
+  .interrogation-card {
+    padding: 20px 18px;
+  }
+}

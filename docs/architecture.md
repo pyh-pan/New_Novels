@@ -1,227 +1,205 @@
-# 架构文档
+# 架构文档（New Novels v2）
 
-New Novels 是一个由结构化推理案件包驱动的 Next.js 原型。应用呈现文字优先的调查体验，同时把案件真相、NPC 边界和最终答案校验放在模型控制之外。
+New Novels v2 是一个以 **Headless API + 纯领域引擎 + PostgreSQL 16 单一事实源 + Ports & Adapters** 为核心的 TypeScript Monorepo 应用。系统把案件真相、揭示规则、幕推进门禁、输出护栏与破案判定全部收口在服务端确定性代码中；LLM 仅作为无状态、不可信的角色表演者与受限语义辅助器。
 
-## Runtime 流程
+---
 
-```text
-cases/<case-id>/
-→ CaseLoader
-→ CaseFile
-→ getDefaultCase()
-→ 页面渲染 / API routes / Agent Runtime
+## 1. Monorepo 分层 DAG 与边界约束
+
+仓库由 pnpm workspace 组织，模块间严格遵循单向无环依赖（由 `eslint.config.mjs` 的 `eslint-plugin-boundaries` 与 `pnpm verify:arch` 的 Archify 0 环门禁共同强制执行）：
+
+```mermaid
+flowchart TD
+    contracts["packages/contracts (Zod + OpenAPI 3.1)"]
+    ports["packages/ports (7 Ports + AppError)"]
+    domain["packages/domain (Zero-IO 推理内核)"]
+    sdk["packages/sdk (REST + SSE Client)"]
+    coworkAdapters["packages/adapters-cowork"]
+    cloudAdapters["packages/adapters-cloud"]
+    apiCore["apps/api-core (Hono 4 + PG 16 + Worker)"]
+    web["apps/web (Vite 6 + React 19 SPA)"]
+    targetCowork["apps/targets/cowork (Stage 1)"]
+    targetCloud["apps/targets/cloud (Stage 2/3)"]
+
+    ports --> contracts
+    domain --> contracts
+    sdk --> contracts
+    coworkAdapters --> ports
+    coworkAdapters --> contracts
+    cloudAdapters --> ports
+    cloudAdapters --> contracts
+    apiCore --> domain
+    apiCore --> ports
+    apiCore --> contracts
+    web --> sdk
+    web --> contracts
+    targetCowork --> apiCore
+    targetCowork --> coworkAdapters
+    targetCloud --> apiCore
+    targetCloud --> cloudAdapters
 ```
 
-当前唯一内置可运行案件从 `cases/hunters-lodge/` 加载，加载逻辑位于 `lib/case/default-case.ts`。
+边界铁律：
 
-## 主要界面
+- `packages/domain` **零 I/O**（禁止引入 `fs`、`http`、`pg`、`DOM`），仅依赖 `@new-novels/contracts`，确保推理引擎、护栏与 Fairness Linter 100% 确定性且可独立单测。
+- `apps/web` 仅依赖 `@new-novels/contracts` 与 `@new-novels/sdk`，物理隔离后端、数据库与领域实现。
+- `apps/api-core` 仅依赖 `@new-novels/ports` 抽象接口，绝不直接 import 任何 CoWork 或 Cloud 适配器。
+- `apps/targets/cowork` 与 `apps/targets/cloud` 物理隔离各自适配器，防止 JWT / S3 等公网依赖进入 Stage 1 CoWork 交付包。
 
-- `app/page.tsx` 渲染故事书架，数据来自 `lib/case/catalog.ts`。
-- `app/cases/[caseId]/page.tsx` 根据案件 id 加载内置案件，并把故事、agent 和案件元数据传给客户端体验。
-- `app/cases/[caseId]/accuse/page.tsx` 渲染指定案件的最终指认流程。
-- `app/studio/page.tsx` 渲染创作者 Studio 入口。
-- `app/studio/cases/[caseId]/page.tsx` 渲染指定案件的 Studio 审阅工作台。
-- `components/StoryReader.tsx` 渲染章节正文和章节导航。
-- `components/InvestigationDesk.tsx` 管理本地游玩状态、对话状态、笔记状态、显式 `@角色` 路由和问题提交。
-- `components/NotebookDrawer.tsx` 渲染玩家拥有的批注式侦探笔记。
-- `components/SelectionCommentPopover.tsx` 支持选中文本后批注，并为已批注原文提供悬浮预览。
-- `components/StudioHome.tsx` 提供上传原文和导入案件包两个入口。
-- `components/StudioWorkbench.tsx` 以文件树、审阅区和改写助手三栏呈现案件设计细节。
+---
 
-## API 路由
+## 2. 7 大 Ports 与 CoWork / Cloud 双目标物理隔离
 
-- `POST /api/route-message`
-  - 输入：`{ "message": string }`
-  - 可用时使用 LLM 语义路由。
-  - 失败时回退到 runtime 关键词 / 别名路由。
-  - 返回 `general`、`zoe`、`unsupported` 等目标。
+`@new-novels/ports` 定义统一 `RuntimePorts` 集合，使 Stage 1（CoWork）→ Stage 2（公网 Web）→ Stage 3（iOS/Android）演进时核心业务与 `/api/v1/*` 零重写：
 
-- `POST /api/investigate`
-  - 输入：目标 id、用户消息、对话历史和玩家状态。
-  - 可接收浏览器游玩状态中的可选 agent session。
-  - 为选中的 agent 构建 runtime context。
-  - 调用已配置的 Runway Bedrock Anthropic 兼容模型适配器。
-  - 解析可选结构化响应字段。
-  - 应用玩家状态 / session patch，评估剧情幕门槛，并在返回文本前应用护栏。
+| Port 接口 | 职责边界 | Stage 1 CoWork 适配器（`@new-novels/adapters-cowork`） | Stage 2/3 Cloud 适配器（`@new-novels/adapters-cloud`） |
+|---|---|---|---|
+| `ConfigPort` | 端口、上传限额、CSP、DB 与 AI 密钥 | `CoworkConfigAdapter`：仅读 `db.properties` 精确 6 键与 `ai.properties` 的 `ai.api_key` / 独立 `ai.image_api_key`（不读已废弃的 `ai.base_url`） | `EnvConfigAdapter`：读取 `APP_*` 环境变量（`APP_DATABASE_URL` / `APP_LLM_*` / `APP_IMAGE_*` / `APP_JWT_SECRET` / `APP_OBJECT_STORE_*`）与严格 `frame-ancestors 'none'` CSP |
+| `AuthPort` | 将请求头解析为内部 `AuthenticatedPrincipal`（DB UUID） | `CoworkSsoAuthAdapter`：读取 `Decrypted-Userinfo` → `Buffer.from(raw, 'latin1').toString('utf8')` → PG 幂等 upsert，缺头必返 `401`（零 JWT/匿名旁路） | `WebCryptoJwtAuthAdapter`：基于内置 `node:crypto` HS256 JWT + `refresh_sessions` 家族重放吊销（`web_cookie` / `bearer_jwt`） |
+| `LLMProviderPort` | 双层级文本补全与流式输出（`primary` / `fast`） | `CoworkMaasLLMAdapter`：OpenAI Chat Completions 协议，`primary = gpt-6.1-sol`（`maas.devops.rednote.life`）、`fast = glm-5.3-flash`（`maas.devops.xiaohongshu.com`），校验 HTTP 错误与伪 200 `{ Code, Error }` | `MultiProviderOpenAIAdapter`：支持自定义多供应商 OpenAI 兼容端点与模型映射 |
+| `ImageGenerationPort` | 案件封面与场景插图生成 | `CoworkGeminiImageAdapter`：`gemini-3.1-flash-image`（`x-goog-api-key: ai.image_api_key`），绝不回退文本 Key | `PublicImageAdapter`：公网图像生成 API 适配器 |
+| `BlobStoragePort` | 原著上传、案件包 ZIP、封面与插图存储 | `PgLoBlobStorage`：纯原生 PG Large Object SQL（64KB 分块 `lo_open`/`lowrite`/`loread`）+ `lo_manage` 清理触发器 | `S3HttpBlobAdapter`：内置 SigV4 over `fetch` 兼容 S3 / Cloudflare R2 |
+| `JobQueuePort` | Studio 异步改编与长任务调度 | `PgSkipLockedJobQueue`：`FOR UPDATE SKIP LOCKED` + `pg_notify('studio_job_events')` + 租约续期 | `CloudPgJobQueue`（同构 PG 队列，按需可替换为外部 MQ） |
+| `ObservabilityPort` | 结构化脱敏日志与事件上报 | `ConsoleObservabilityAdapter` | `CloudConsoleObservability` |
 
-- `POST /api/cases/preview`
-  - 输入：包含 `case-package/v1` zip 的 multipart `file`。
-  - 规范化单根目录 zip 包，并校验 split filesystem 布局。
-  - 校验通过后注册为 Studio `draft`，返回 `draftCaseId`、manifest 数据、案件摘要和结构化问题。
-  - 如果导入包 id 与内置案件冲突，会使用 `import-<caseId>` 作为草稿 id，避免覆盖内置案件。
+### CoWork v2.3.10 打包与合规要点
 
-- `GET /api/cases`
-  - 返回可展示在书架上的内置案件摘要。
+`apps/targets/cowork/` 通过 `pnpm build:cowork`（`prepack.sh`）产出独立可交付目录，并由 `pnpm verify:cowork` 运行官方 `cowork.py precheck` 与全部 13 项 verifier：
 
-- `POST /api/studio/source-jobs`
-  - 输入：`.txt`、`.md` 或 `.pdf` 原文文件。
-  - 先提取纯文本；PDF 使用 `pdf-parse` 读取可选择文本，扫描件需要另行 OCR。
-- 调用平台 AI，按 `new-novels-case-adapter` 的工作流生成 `sourceProfile`、`segmentation`、`qualityReport` 和包含 `storyEvents` 的 schema-valid `caseFile`。
-  - 生成结果会注册为内存中的 Studio 动态草稿，并返回进度步骤与 `draftCaseId`。
+- **前端同源构建**：`apps/web/vite.config.ts` 不配置 `base` 或 `publicPath`，`BrowserRouter` 在运行时从 `<base href>` 计算 basename；CSS 严禁 `url(/...)` 绝对路径；`localStorage` 仅用 `ui.prefs.*` 存储界面偏好。
+- **后端单文件打包**：`esbuild` 将后端入口（`server.ts`、`init_db.ts`、`seed_db.ts`）打包为 CJS（`backend/dist/*.cjs`），`backend/package.json` 仅保留纯运行时依赖并与 `package-lock.json` 严格同步，零 `@aws-sdk/*` / `jsonwebtoken` / `ioredis` / 迁移 CLI 依赖。
+- **生命周期脚本**：`install.sh` 执行 `npm ci --omit=dev` + `node dist/init_db.cjs` + `node dist/seed_db.cjs`；`start.sh` 读取 `APP_PORT` 启动 `node dist/server.cjs`；`health.sh` 探活 `GET http://127.0.0.1:${APP_PORT:-3000}/health`。
 
-- `POST /api/studio/cases/[caseId]/save`
-  - 将运行期 Studio 草稿状态从 `draft` 更新为 `saved`。
-  - 保存会写入 `.data/studio-drafts/<caseId>/draft.json`。
-  - 保存后仍不会出现在书架，也不能作为正式案件游玩。
+---
 
-- `POST /api/studio/cases/[caseId]/publish`
-  - 将运行期 Studio 草稿状态更新为 `published`。
-  - 发布会把案件写为 `.data/published-cases/<caseId>/` 下的完整 `case-package/v1` split package。
-  - 发布后案件会进入书架，并可通过 `/cases/[caseId]`、调查 API 和最终指认 API 正式游玩。
+## 3. PostgreSQL 16 单一事实源（27 张表）
 
-- `GET /api/studio/jobs/[jobId]`
-  - 返回原文生成任务状态。当前版本使用进程内任务表保存最近生成的临时草稿状态。
+`apps/api-core/src/db/init-db.ts` 实现滚动升级安全的数据库初始化：使用独立 `pg.Client`（受限超时）获取会话级咨询锁 `pg_try_advisory_lock(724101, 1)`，每步 DDL 前先查 `pg_catalog` 元数据，全部索引使用独立 autocommit 的 `CREATE [UNIQUE] INDEX CONCURRENTLY IF NOT EXISTS`（零 `DO $$`、零长事务锁表），同时启用 `lo` 扩展并挂载 `trg_blobs_lo_cleanup` 触发器防止孤儿 Large Object。
 
-- `GET /api/accuse`
-  - 按可选 `caseId` 返回第一个最终指认问题。
+全部 **27 张表**按 5 大业务领域划分：
 
-- `POST /api/accuse`
-  - 基于可选 `caseId` 的案件包确定性检查单个答案。
-  - 返回 `wrong`、`next` 或 `solved`。
-  - 成功后返回真凶、手法、动机和关键证据。
+| 领域 | 表数 | 表清单 | 核心设计 |
+|---|---:|---|---|
+| **1. Identity & Access** | 3 | `users`、`user_identities`、`refresh_sessions` | `cowork_sso` 幂等 auto-provision 到内部 UUID；`refresh_sessions` 在 Stage 1 零行休眠，Stage 2/3 零改表启用 JWT 刷新轮换 |
+| **2. Immutable Versioned Content** | 11 | `cases`、`case_versions`、`case_acts`、`case_chapters`、`case_agents`、`case_facts`、`case_clues`、`case_contradictions`、`case_act_gates`、`case_accusation_questions`、`case_truths` | 发布后的 `case_versions` 及子表只读不可变（按 `content_hash` 去重 + 64 项进程内 LRU 缓存）；公开读路径 SQL 物理不触碰 `case_truths`、`answer_spec_jsonb` 与 `private`/`truth` 事实 |
+| **3. Server-Authoritative Gameplay** | 7 | `game_saves`、`agent_sessions`、`investigation_turns`、`save_discoveries`、`player_notes`、`text_highlights`、`accusation_attempts` | 存档强绑定 `case_version_id`；`state_version` / `version` 乐观锁；`investigation_turns` 具有单调递增 `seq_no` 与单存档唯一 `in_progress` 约束（含 90s 僵尸回收）；`player_notes` / `text_highlights` 软删除墓碑支持跨端增量同步 |
+| **4. Studio Authoring & Async DAG** | 4 | `studio_drafts`、`studio_draft_revisions`、`studio_jobs`、`studio_job_steps` | `studio_drafts` 内置生成列 `fatal_issue_count` 与 `is_publishable` 从 DB 层硬拦截带病发布；修订表保存正/逆向 RFC 6902 Patch；`studio_jobs` 配合 `FOR UPDATE SKIP LOCKED` 实现断点续跑 |
+| **5. Blob Storage & Audit** | 2 | `blobs`、`audit_events` | `blobs` 同时兼容 `pg_lo`（`lo_oid`）与 `s3`（`storage_key`），`lo_manage` 触发器保障删除零泄漏；`audit_events` 记录关键操作审计 |
 
-- `GET /health`
-  - Guard 生命周期本地回环健康检查端点。
+种子灌库（`apps/api-core/src/db/seed-db.ts`）扫描 `seed/cases/*.v2.json`，按规范化 SHA-256 `content_hash` 幂等写入 `cases` 与 `case_versions`，重复执行零副作用。
 
-- `GET /api/healthz`
-  - 浏览器 / API 安全健康检查端点。
+---
 
-## Agent Runtime 执行层
+## 4. 无头 `/api/v1/*` 与 SSE 契约
 
-`lib/agent-runtime/index.ts` 是核心执行层。
+所有业务响应均遵循统一信封（单资源 `{ data, meta: { requestId, serverTime } }`；错误 `{ error: { code, message, retryable, details?, requestId } }`），响应体绝不返回 `/` 开头的站内 URL（统一传 ID 或无前导斜杠路径键），且严禁透传底层 PG/AI 异常细节。OpenAPI 3.1 规范由 `pnpm contracts:generate` 生成至 `packages/contracts/openapi/v1.json`，并由 `pnpm verify:contracts` 守卫零漂移。
 
-职责：
+### 核心端点清单
 
-- 注册 agent 与别名；
-- 按别名和调查关键词路由消息；
-- 构建运行时事实边界；
-- 评估揭示规则；
-- 追踪每个 agent 的压力状态；
-- 将结构化模型响应契约应用到玩家状态；
-- 评估剧情幕门槛；
-- 按隐藏事实、真相事实、禁止声明和编造证据模式校验输出。
+| 分组 | 端点 | 关键契约说明 |
+|---|---|---|
+| **探活与会话** | `GET /health`、`GET /api/v1/healthz`、`GET /api/v1/session/me` | `/health` 免鉴权顶层探活；`/session/me` 返回用户身份、`authMode` 与 `capabilities`（`textAiEnabled` / `imageAiEnabled` / 上传限额） |
+| **二进制资源** | `POST /api/v1/blobs`、`GET /api/v1/blobs/:blobId` | 统一经 `BlobStoragePort` 读写封面、插图、原稿与案件包 ZIP |
+| **案件与章节** | `GET /api/v1/cases`、`GET /api/v1/cases/:caseId`、`GET /api/v1/case-versions/:versionId/bundle`、`GET /api/v1/case-versions/:versionId/chapters/:chapterKey` | `bundle` 带强 `ETag`（支持 `304` 与 `immutable` 缓存）且物理剔除真相与未解锁章；`chapters/:key` 强制校验解锁状态（否则 `403 CHAPTER_LOCKED`） |
+| **存档与勘查** | `GET/POST /api/v1/saves`、`GET/PATCH/DELETE /api/v1/saves/:saveId`、`POST /api/v1/saves/:saveId/scenes/:sceneKey/inspect` | `POST /saves` 支持 `resume_or_create` / `new_replay`；`PATCH` 受 `If-Match: "v<stateVersion>"` 乐观锁保护（冲突 `412 VERSION_CONFLICT`）；`inspect` 确定性返回物件结果、新增线索/事实/矛盾及幕解锁 |
+| **流式调查** | `GET /api/v1/saves/:saveId/turns`、`POST /api/v1/saves/:saveId/turns` | `GET` 支持 `?afterSeq=&agentKey=` 断线恢复；`POST` 必带 `Idempotency-Key`，支持 `Accept: text/event-stream` 与 `Accept: application/json` |
+| **笔记与高亮** | `GET/POST /api/v1/saves/:saveId/notes`、`PATCH/DELETE /api/v1/saves/:saveId/notes/:noteId`、`GET /api/v1/saves/:saveId/highlights` | `POST /notes` 原子写入笔记及跨端 `AnchorRef`（0-based 半开 `[charStart, charEnd)` UTF-16 NFC 偏移 + `quoteSha256`，越界返 `422 ANCHOR_OUT_OF_BOUNDS`） |
+| **指认与复盘** | `GET /api/v1/saves/:saveId/accusation`、`POST /api/v1/saves/:saveId/accusations`、`GET /api/v1/saves/:saveId/recap` | 指认返回 `wrong \| partial \| next \| solved`；`/recap` 未破案时返 `403 CASE_NOT_SOLVED_YET` |
+| **Studio v2** | `GET/POST /api/v1/studio/drafts`、`GET/PATCH /api/v1/studio/drafts/:draftId`、`GET /revisions`、`POST /revisions/:id/restore`、`POST /packages/validate`、`POST /drafts/import`、`POST /adaptations`、`GET /jobs/:id`、`GET /jobs/:id/events`、`POST /jobs/:id/retry`、`POST /drafts/:id/copilot/proposals`、`POST .../apply`、`POST /drafts/:id/cover/generate`、`POST /drafts/:id/publish` | 写操作均带 `Idempotency-Key` 与 `If-Match: "rev-<N>"`；`/publish` 强制校验 `confirmRightsCleared` 与 `is_publishable`（有致命问题返 `422 PUBLISH_BLOCKED_BY_VALIDATION`） |
 
-Runtime 是通用层。具体 NPC 行为来自案件包字段，例如 `pressureProfile`、`emotionalArc`、`boundaries`、`knowledge` 和 `revealRules`。
+### SSE 事件协议
 
-## 玩家状态
+1. **调查回合流（`POST /api/v1/saves/:saveId/turns`）**：
+   - `turn.started` → `message.delta`（句界护栏通过后推送）→（可选）`guard.repaired`（原子替换客户端草稿气泡）→ `state.patched`（新情绪、线索、事实、矛盾、场景交互与 `stateVersion`）→（可选）`act.unlocked`（新幕、新解锁章节、新登场人物与场景）→ `turn.completed`（或异常 `turn.error`）。
+2. **Studio 任务流（`GET /api/v1/studio/jobs/:jobId/events`）**：
+   - `job.snapshot` → `step.started` → `step.completed` → `job.completed` / `job.failed`（前端断连自动降级轮询 `GET /studio/jobs/:jobId`）。
 
-本地游玩状态目前通过 `lib/game/play-state.ts` 保存在浏览器中。它包括：
+---
 
-- 当前章节；
-- 对话和展开模块；
-- 每个 agent 的 session；
-- 批注式侦探笔记；
-- 当前笔记筛选器；
-- 移动端标签；
-- 玩家已知状态。
+## 5. AI Runtime v3：构造期隔离 + 两阶段短事务 + 护栏修复闭环
 
-`PlayerKnowledgeState` 记录玩家已发现的内容：
+### 5.1 构造期信息隔离（Information Isolation by Construction）
 
-- 当前剧情幕 id；
-- 已发现线索；
-- 已发现事实；
-- 已听证词；
-- 已知矛盾；
-- 场景交互；
-- 已对质 agent；
-- 已问话题；
-- 玩家假设。
+`packages/domain/src/context-slicer.ts` 的 `buildAgentContextSlice()` 从数据结构层面确保**未进入上下文窗口的秘密在物理上不可能被模型泄露**：
 
-浏览器在每次调查请求中发送相关 agent session。API 返回更新后的 session 和玩家状态，使压力、情绪、已揭示事实、已知矛盾、场景交互和剧情幕推进能在当前浏览器中跨回合保留。
+- **物理黑名单（绝不注入 Prompt）**：全部 `visibility === "truth"` 与 `visibility === "private"` 事实、当前幕 `lockedFactKeys`、尚未解锁的 `unlocked` 事实、未触发的 `revealRules` 规则文本，以及 `agent.guardrailSecrets`。
+- **秘密与表演解耦**：NPC 在 CaseV2 中拆分为安全可注入的 `coverStory` + `deflectionDirectives`（对外口径与安全回避指引），以及仅供服务端负面护栏使用的 `guardrailSecrets`（永不发给 LLM）。
+- **白名单注入**：仅提供当前幕可见的 `public` 事实、玩家已发现事实、本回合经服务端预求值新解锁的 `newlyUnlockedFacts`（附带 `revealMode: direct | reluctant | evasive | partial`）、由真实 `pressureLevel` 驱动的 `emotionalArc[mood]`、经允许事实过滤的 `relationships`，以及最近有效历史对话（剔除失败记录）。
+- **非剧透防卡关提示**：`computeNonSpoilerHints()` 对比当前幕出口 `actGate` 缺口，仅在需要时向 `general` 助手注入纯方向性、零剧透提示。
 
-## 读者交互边界
+### 5.2 两阶段短事务与句界护栏修复闭环
 
-读者端遵循极简产品界面：
+单次调查回合严格禁止跨 AI 网络请求持有 PostgreSQL 事务或连接：
 
-- 书架页只展示可进入的故事封面和必要案件数据；
-- 故事栏只显示章节正文和章节导航；
-- 调查台只负责自然语言提问与 agent 对话；
-- 不在 agent 回复旁放“摘录到笔记”按钮；
-- 读者选中原文或对话内容后添加批注，系统把引用和评论同步到侦探笔记；
-- 已批注的原文保持淡色高亮，鼠标悬浮或点击后展示评论预览；
-- 最终指认页只保留中央问答框，答错返回调查，答对结束游戏。
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant API as Hono API
+    participant ENG as Domain Engine v3
+    participant PG as PostgreSQL 16
+    participant AI as LLMProviderPort
 
-没有显式 `@角色` 时，调查问题进入通用调查助手；输入 `@` 会打开角色备选，选中角色后问题进入对应 agent 模块。
-
-## AI 边界
-
-模型被视为不可信的叙述者 / 表演者。
-
-事实源：
-
-- 案件包文件；
-- schema 校验；
-- runtime context；
-- 确定性的最终指认答案。
-
-非事实源：
-
-- 模型输出；
-- 玩家声明；
-- 单独的对话文本。
-
-Prompt builder 会向模型提供允许事实、隐藏事实 id、私有事实 id、全局规则、agent 规则和玩家状态。输出仍需通过 runtime 护栏，才能返回客户端。
-
-## 平台 AI Provider
-
-`lib/ai/provider.ts` 从项目根目录、standalone 父路径或 `AI_PROPERTIES_PATH` 读取 `ai.properties`。它需要：
-
-```properties
-ai.base_url=<Runway base URL>
-ai.api_key=<Runway API key>
+    C->>API: POST /saves/:id/turns (Idempotency-Key)
+    API->>PG: 短 TX #1 (<10ms): 验幂等 / 占位 in_progress / 读权威状态
+    PG-->>API: SaveAuthoritativeState (释放连接)
+    API->>ENG: preEvaluateTurn (0ms 词法 + 按需 fast 意图分类)
+    ENG-->>API: proposedDelta + AgentContextSlice + ForbiddenCorpus
+    API-->>C: SSE turn.started
+    API->>AI: primary stream (gpt-6.1-sol)
+    loop 句界微缓冲 (<1ms checkSentenceChunk)
+        AI-->>API: token chunk
+        API->>ENG: 校验句界合规
+        API-->>C: SSE message.delta (仅干净句)
+    end
+    API->>ENG: validateDialogueOutput (4 层全量校验)
+    alt 护栏拦截
+        API->>AI: 1-Shot 修复 (fast 模型, 仅传抽象违规码)
+        alt 修复通过
+            API-->>C: SSE guard.repaired
+        else 修复仍失败
+            API->>ENG: 丢弃 proposedDelta + getSafeFallbackReply
+            API-->>C: SSE guard.repaired (fallback)
+        end
+    end
+    API->>PG: 短 TX #2 (<15ms): 原子提交 turn/seq_no/discoveries/session/save
+    API-->>C: SSE state.patched -> [act.unlocked] -> turn.completed
 ```
 
-适配器发送：
+**4 层确定性护栏（`packages/domain/src/guardrail.ts`）**：
 
-- `POST {base_url}/bedrock_runtime/model/invoke`；
-- `token` 和 `api-key` headers；
-- 顶层 `system` 的 Anthropic Messages 风格 body；
-- 不发送 model 字段和 temperature 字段。
+1. **全分层剧透检测**：基于 `buildForbiddenCorpus()` 覆盖 `truth`（含 `truth.method` / `truth.motive`）、`private`、未解锁 `unlocked`、`lockedFactKeys` 及真凶直白自认 / 通用助手定罪句式。
+2. **秘密与元信息泄漏检测**：拦截 `guardrailSecrets` 与 Prompt 注入元词（`system prompt`、`revealRules`、`guardrailSecrets`、`系统提示`、`作为 AI` 等）。
+3. **长度与格式边界**：强制长度在 `[8, 1800]` 字符内，拦截裸 JSON 与 Markdown 代码块输出。
+4. **1-Shot 抽象违规码修复与零污染兜底**：`buildRepairPrompt()` 仅传递抽象违规码（如 `SPOILER_TRUTH_LEAK`、`META_LEAK`）和角色 `coverStory`，**绝不回灌泄露文本或秘密原文**；若复检仍未通过，回退至基于 `styleAnchors[0]` 的角色兜底回复，同时**彻底丢弃 `proposedDelta`**，确保不污染玩家状态。
 
-`APP_AI_BASE_URL` 和 `APP_AI_API_KEY` 是本地回退变量。
+### 5.3 两级混合最终指认与结案复盘
 
-## 案件导入
+- **Tier 1（0ms 确定性快路径，`evaluateAccusationDeterministic`）**：NFC 归一化 + 同分句否定词窗口检查（拦截“不是佐伊”“排除了……”等否定表达，同时豁免“不是别人，而是……”转折句）+ `requiredConcepts`（AND-of-OR 概念组）+ 长度守卫的 `acceptedAnswers`。
+- **Tier 2（按需语义判官）**：Tier 1 未确定命中且输入足够完整时，调用 `fast` 模型按 `rubric` + `explanation` 做受限语义判定（`correct | partial | wrong`）；AI 不可用时优雅退回 Tier 1。
+- **结案复盘（`buildCaseRecap`）**：破案后基于 `truth.decisiveEvidenceKeys`、关键矛盾与 `save_discoveries` 确定性生成推理证据链与遗漏线索对比。
 
-当前产品支持两条 Studio 入口：
+---
 
-- 上传 `.txt` / `.md` / `.pdf` 原文，创建可审阅草稿任务；
-- 上传 `case-package/v1` zip，执行结构校验并生成 Studio 草稿。
+## 6. Studio v2：5 阶段可恢复改编 DAG、Fairness Gate 与 Copilot Patch
 
-原文上传链路不是固定模板：系统先分析原文画像，再把文本分为 `story-keep`、`investigation-hide`、`deduction-hide`、`solution-lock` 和 `bridge-rewrite`，最后根据原文特征自适应生成章节、幕、agent、线索、矛盾、故事事件、压力机制和最终指认问题。故事事件用于区分即时资料核查、NPC 状态变化、故事节拍和幕推进；它不是现实时间等待队列。
+1. **5 阶段 PG 驱动异步 DAG**：上传原稿存入 `blobs` 后入队 `studio_jobs` 与 5 条 `studio_job_steps`，后台 Worker 通过 `FOR UPDATE SKIP LOCKED` 短事务认领并逐阶段落盘检查点，失败可从断点重试：
+   - `ingest_and_spine`：原著画像、5 标签分段、公平主干与冻结规范 Key 注册表；
+   - `world_and_evidence_graph`：幕、场景、事实、线索、矛盾、真相与指认题；
+   - `agents_and_runtime_rules`：通用助手与 NPC 人设、`coverStory`/`guardrailSecrets`、压力模型与揭示规则；
+   - `chapters_and_editorial_pass`：发行级中文章节改写与反剧透检查；
+   - `assemble_and_fairness_gate`：确定性组装 `CasePackageV2`、运行 `lintCasePackageV2`、创建 `studio_drafts` 与 Rev #1（若独立 `ai.image_api_key` 可用则异步生图封面）。
+2. **公平性与可达性静态门禁（`packages/domain/src/fairness-linter.ts`）**：执行 Schema、唯一键、全外键、**前向不动点可达性仿真**（`F-REACH-ACT`、`F-REACH-CHAPTER`、`F-REACH-EVIDENCE`、`F-ACCUSE-COVERAGE`）、**Tarjan SCC 死锁环检测**（`F-NO-DEADLOCK-CYCLE`）、开局剧透检测（`F-CULPRIT-SPOILER`、`F-CHAPTER-SPOILER`）、过短指认答案检测（`F-SHORT-ANSWER`）及托词重叠告警（`W-COVER-OVERLAP`）。任何 `fatal` 都在 API 层（HTTP `422`）与 DB 生成列（`is_publishable = false`）双重物理阻断发布。
+3. **Real Copilot Patch 闭环**：`POST /copilot/proposals` 生成受限 RFC 6902 操作（`add`/`replace`/`remove`，白名单路径禁止篡改 `manifest.slug` / `schemaVersion`），在内存中干跑 `applyJsonPatchWithReverse` + `lintCasePackageV2` 计算 `resolvedIssueCodes` / `introducedIssueCodes` 与 Before/After 片段；创作者确认后 `POST /apply` 以 `If-Match` 乐观锁提交新修订，并持久化逆向 Patch 支持一键回滚。
 
-Studio 审阅工作台按原文画像、改写分段、故事章节、角色、线索、矛盾、多幕推进、最终指认和校验报告组织内容。创作者可以在右侧改写助手区域添加批注并生成修改建议。状态机包含 `draft`、`saved` 和 `published`：草稿保存在 `.data/studio-drafts`，发布案件保存在 `.data/published-cases`，只有发布后的动态案件会出现在书架并进入正式游玩 runtime。原文上传和 zip 导入会在“生成 Studio draft”这一步交汇，之后共用同一套审阅、保存、发布、书架和游玩链路。后续在平台发布时可将文件系统 store 替换为数据库 store。
+---
 
-`lib/case-package/writer.ts` 负责把 `CaseFile` 反向拆成 `case-package/v1` 目录；`lib/studio/case-persistence.ts` 负责读写 `.data` 下的草稿和已发布案件。书架和游玩 runtime 的加载顺序是：内置案件、运行期发布案件、文件系统发布案件。
-
-## Guard 打包
-
-应用配置为 Next standalone 输出：
-
-- `next.config.mjs` 使用 `output: "standalone"` 和 `compress: false`。
-- 生产构建使用 `next build --webpack`。CoWork / Guard 当前的前缀注入补丁按 webpack runtime public path 机制工作；Turbopack 产物在 `/s/<app_id>` 前缀下会留下 SSR 静态壳但无法完成客户端 hydration。
-- 客户端内部导航和 API 请求必须经过 `lib/app/runtime-paths.ts` 或 `components/AppLink.tsx`。应用入口路径优先来自服务端写入的 `new-novels-entry-path`，其次来自平台 `<base href>`，最后从当前页面路径反推；所有页面只在入口路径后追加 `/cases/...`、`/studio...`、`/api/...` 等业务后缀。不要在组件中裸跳转到 `/cases/...` 或 `/api/...`，否则部署在子路径时会离开子应用并触发平台 404。`AppLink` 必须渲染普通 `<a>`，不能使用 `next/link`，否则 Next 客户端软导航会把入口前缀当成应用 route 并在首次点击时报错。
-- `app/layout.tsx` 导出 `dynamic = "force-dynamic"` 和 `revalidate = 0`，避免 App Router 在平台环境里缓存静态 shell。
-- `install.sh` 只在缺少 standalone 产物时安装运行时依赖；它不执行构建。
-- `start.sh` 期待 `.next/standalone/server.js`，将生成的 `HOSTNAME` / `PORT` 引用改写为 `APP_HOSTNAME` / `APP_PORT`，并以 `exec node .next/standalone/server.js` 结束。
-- `health.sh` 检查 `http://127.0.0.1:3000/health`。
-- `npm run guard:package` 默认在项目父目录生成干净副本 `../New_Novels-guard/` 和压缩包 `../New_Novels-guard.zip`，避免打包产物污染源码目录。
-- `scripts/build-guard-package.sh` 会排除 `prototypes/` 等本地设计原型目录；平台包只包含生产应用、案件包、脚本、文档和运行所需构建产物。
-
-## 验证
-
-主要检查：
+## 7. 验证基线
 
 ```bash
-npm test
-npm run lint
-npm run build
-node skills/new-novels-case-adapter/scripts/check_case_package_refs.mjs cases/hunters-lodge
-npm audit --omit=dev --audit-level=high --registry=https://registry.npmjs.org
-```
-
-浏览器冒烟目标：
-
-```bash
-npm run dev
-# 打开 http://localhost:3000
+pnpm test                # 领域引擎 + 5 案 Golden Playthrough + PG 16 集成 + API E2E + 前端测试
+pnpm verify:typecheck    # 0 TypeScript 错误
+pnpm verify:lint         # 0 ESLint / boundaries 违规
+pnpm verify:contracts    # OpenAPI 3.1 零漂移
+pnpm verify:arch         # Archify 0 依赖环
+pnpm verify:cowork       # CoWork v2.3.10 precheck + 全部 13 项 verifier
 ```

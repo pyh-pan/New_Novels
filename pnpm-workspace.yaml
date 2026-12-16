@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+  - "apps/api-core"
+  - "apps/web"
+  - "apps/targets/cloud"
+allowBuilds:
+  esbuild: true

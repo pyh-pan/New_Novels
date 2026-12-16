@@ -1,0 +1,24 @@
+{
+  "name": "@new-novels/api-core",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch src/dev-server.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@hono/zod-openapi": "^0.19.6",
+    "@new-novels/contracts": "workspace:*",
+    "@new-novels/domain": "workspace:*",
+    "@new-novels/ports": "workspace:*",
+    "hono": "^4.7.7",
+    "jszip": "^3.10.1",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.16.0",
+    "zod": "^3.25.0"
+  }
+}

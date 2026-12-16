@@ -1,0 +1,3639 @@
+{
+  "manifest": {
+    "schemaVersion": "case-package/v2",
+    "slug": "rue-morgue",
+    "title": "莫格街双尸案",
+    "subtitle": "巴黎四楼反锁密室与多国证词的裂隙",
+    "synopsis": "我在一八某年的春夏之间寓居巴黎，那时结识了奥古斯特·杜宾先生。他出身显赫，却因家道中落而退入一种近乎自愿的贫寒。世事的追索在他身上熄了火，书籍反倒成了唯一的奢侈。我们相识于蒙马特街一间阴暗的旧书室，同为一本稀见书卷伸手，便像两条在黑水中相碰的线，从此缠在一处。 不久，我们合住到圣日耳曼郊区一幢陈旧而怪异的宅子里。那宅子久无人居，木阶在脚下呻吟，百叶窗合上时，室内便像提前进入午夜。杜宾喜爱夜晚，且不是为了游乐，而像为了让思想在城市的黑暗里",
+    "language": "zh-CN",
+    "entryActKey": "act-opening",
+    "entryChapterKey": "chapter-1",
+    "tags": [
+      "爱伦·坡",
+      "侦探小说开山之作",
+      "非人类真凶",
+      "密室"
+    ],
+    "source": {
+      "title": "The Murders in the Rue Morgue",
+      "author": "Edgar Allan Poe",
+      "origin": "bundled",
+      "rightsStatus": "public_domain",
+      "rightsNote": "EPUB metadata: Public domain in the USA."
+    }
+  },
+  "globalContext": {
+    "era": "1840年代 · 法国巴黎圣日耳曼郊区与莫格街",
+    "setting": "莫格街四楼封闭后房、后巷避雷杆墙面与杜宾的背街公寓",
+    "casePremise": "## 夜色里的分析家\n\n我在一八某年的春夏之间寓居巴黎，那时结识了奥古斯特·杜宾先生。他出身显赫，却因家道中落而退入一种近乎自愿的贫寒。世事的追索在他身上熄了火，书籍反倒成了唯一的奢侈。我们相识于蒙马特街一间阴暗的旧书室，同为一本稀见书卷伸手，便像两条在黑水中相碰的线，从此缠在一处。\n\n不久，我们合住到圣日耳曼郊区一幢陈旧而怪异的宅子里。那宅子久无人居，木阶在脚下呻吟，百叶窗合上时，室内便像提前进入午夜。杜宾喜爱夜晚，且不是为了游乐，而像为了让思想在城市的黑暗里听见自身的回声。白日里，我们闭窗燃烛，读书，写字，或谈到钟声提醒真正的夜色来临；夜深以后，我们便挽臂穿过巴黎街巷，在灯火与阴影之间漫游。\n\n我逐渐看出他有一种近乎可怖的分析力。他看人时并不热切，反而显得冷淡、空茫，仿佛对方只是某条思路留下的痕迹。一次在王宫附近的脏街上，他忽然说出我心中正想到的一个蹩脚演员，把我惊得几乎停步。随后他把我的思绪一环一环倒推回去，从被水果贩撞到的石块、街面铺法、星云、古希腊哲学，到前一日小报讥讽那演员的拉丁句子。那些链条在他说出口之前杂乱无章；一经说出，又似乎本来就该如此。\n\n这种本领并不总令人愉快。与杜宾相处久了，人会觉得自己的思想也有脚印，而他能在旁边低头看见。可我仍愿意与他同住，因为他的冷静从不是贫乏。他对人类愚蠢有近乎戏剧性的耐心，对报纸上的荒唐推断则有一种隐秘的快意。巴黎在他眼中不是城市，而是一张重叠着谣言、欲望、习惯和错误的图。\n\n正是在这样的日子里，一桩惨案从晚报纸面上跳入我们的屋子。它起初只是铅字，粗黑标题下的一串可怖事实；但我很快感到，那些事实并不安分。它们像夜色里互相牵扯的细线，越看越不像寻常罪案。杜宾读得很慢，脸上没有惊讶，只有一种我已熟悉的凝定。\n\n窗外，巴黎的夜照常往前流。马车经过拐角，远处酒馆有人大笑，楼下卖花女人收起篮子。世界似乎还在维持平日的秩序。可报纸上那所莫格街四楼的房间，已经把秩序撕开一道口子：两名妇人死去，门窗封闭，钱财未失，证词互相抵牾，声音像来自某个没有国籍的喉咙。\n\n我把报纸放下时，手指还停在那行标题旁。杜宾却没有立即谈论凶手。他只问我是否注意到，真正使人困惑的，往往不是事实太少，而是事实多到彼此争吵。\n\n杜宾喜欢把人的判断比作夜行：灯越亮，阴影越硬；若只盯着灯照到的地方，反而会错过边缘处真正移动的东西。他说这话时常带着一点嘲弄，却并非为了炫耀。他对误判有一种近乎医学的兴趣，仿佛错误也有脉搏、体温和病因。\n\n因此，当莫格街的惨案摆到我们面前时，他首先注意的不是血腥，而是人们如何急着给血腥命名。报纸把“密室”“外国口音”“取款”“剃刀”这些词并排放在一起，读者便自然想要一个凶残而狡猾的人站在词语背后。杜宾却更愿意在这些词尚未结成故事以前，把它们重新拆散。\n\n## 报纸上的惨叫\n\n报纸说，清晨三点左右，圣罗克区的居民被一连串凄厉惨叫惊醒。声音似乎来自莫格街一所住宅的四楼。那所屋子只住着莱斯帕奈夫人与她的女儿卡米耶小姐。邻人先是敲门，毫无回应，随后找来宪兵，破开大门，八九个人一同冲入楼内。\n\n他们上楼时，惨叫已经停止，却听见上方似乎有两种粗暴的声音在争执。一种低沉，像男子；另一种尖厉、急促、几乎难以辨认。等众人赶到四楼后，声音又忽然消失。后房的门从里面锁着，钥匙留在锁眼里。门被撞开时，屋里没有任何活人，只有一片令人失语的混乱。\n\n床被拖离床架，家具砸碎，抽屉敞开，地上散着金币、银匙和首饰。椅上有一把沾血的剃刀。壁炉边有几缕带血的灰发，像是被连根拔下。铁保险箱开着，钥匙仍在门上，里面只有旧信与无关紧要的纸张。卡米耶小姐的尸体后来从烟囱里被拖出，头下脚上，像被某种不可思议的力量硬塞进去。她面上有抓痕，喉部有深色瘀痕和指甲压出的凹印。\n\n老妇人的尸体不在房内。众人在后院铺石地上发现了她。她的身体被严重摧毁，喉咙几乎被完全割断，惨状使最惯见死亡的人也不愿多看第二眼。\n\n次日的补充证词更让事情显得混乱。洗衣妇说母女二人相依为命，少见访客；烟草商说她们隐居多年，邻里传言老妇人替人占卜并积攒了钱。银行家米尼奥确认，老妇人遇害前三日曾取出四千法郎金币，由职员勒邦陪送到家。金币后来却仍在屋内。几名邻人与路人都听见了两种声音，却对那尖厉声音的国籍各执一词：有人说像西班牙人，有人说像意大利人，有人说像德国人、英国人、俄国人，甚至没有一个人能分辨出完整词句。\n\n警方搜遍房屋。门从里锁住；前后窗似乎都由内固定；屋顶活板多年未开；烟囱狭窄到连人的身体也难以通过。于是巴黎陷入一种近乎满足的惊恐：所有人都在谈论这桩没有出路的案子，却没有人能指出凶手从哪里来，又从哪里去。\n\n更可怜的是阿道夫·勒邦。报纸只说他因陪送取款而被捕，语气里却已经暗暗把他推向罪名。群众喜欢一个可被指认的人，因为那能让恐怖显得有边界。可杜宾读到这里时，眉间第一次出现了不耐。他说，一个案子若把最方便的人吞下，往往只是因为真正的事实太不方便。\n\n我问他是否相信勒邦无罪。他没有直接回答，只把报纸折好，放在桌角。那纸张轻轻一响，像某种判决被暂时压住。\n\n“我们明天去莫格街。”他说。\n\n那一夜，我睡得很浅。梦中总有一扇从里面锁住的窗，一声无法归属任何语言的尖叫，以及一把不该留在椅上的剃刀。\n\n巴黎人很快把这案子变成了公共谈资。咖啡馆里有人发誓听过同样的尖叫，报摊前有人把勒邦的名字说得像已经刻在绞刑架上，连平日最厌恶警方的人，也忽然希望警方能给出一个足够整齐的答案。恐惧若不能被解释，便会反过来支配解释它的人。\n\n我把所有报道剪下，按日期夹在书里。越整理，越觉得案子像一张被多只手同时拉扯的网。若说是抢劫，金币偏偏仍在；若说是仇杀，受害者又几乎没有交往；若说有人从门窗逃走，门窗又都拒绝承认曾经开过。最使我不安的还是那些声音。每个证人都确信自己听见了什么，却没有两个人能把那尖厉声音归给同一种语言。\n\n## 被误锁的人\n\n傍晚版报纸说，莫格街一带仍被围观者和传言包围，警察反复搜查，却毫无进展。附记中还有一行更令人不安的消息：银行职员阿道夫·勒邦已被正式羁押。除了他曾陪老妇人携带金币回家之外，报纸没有列出任何真正能证明他杀人的事实。\n\n杜宾直到读到这里，才从那种沉默的专注里抬起头。他问我如何看待这案子。我只能承认自己同巴黎所有人一样，认为它无法解释。门窗封闭，证词互相冲突，钱财没有被拿走，暴力又超出寻常犯罪的限度。每一处都像答案，合在一起却只剩迷雾。\n\n杜宾轻轻笑了一声，说警方常把复杂当作深刻，又把异常当作不可解。他并未说出结论，只说勒邦曾对他有恩，而我们应当亲眼看看莫格街的屋子。凭着他与警察总监的旧识，许可很快取得。\n\n黄昏时，我们来到那条窄而阴沉的街。仍有闲人站在对面，仰望四楼紧闭的百叶窗，仿佛一扇关着的窗也能继续流血。一个卖报童在街角重复标题，声音故意压低，像怕惊动屋里的死者。入屋之前，杜宾带我绕到后巷，查看墙面、窗位、排水与临街的距离。他看得极细，却没有解释。随后我们进入四楼后房。\n\n惨剧留下的混乱仍在，空气里有灰、旧木、血和人群退去后的冷寂。警察已经把可见之物翻过多次，却使房间更像一个被许多人匆忙误读的句子。杜宾检查房间、尸体、相邻屋子与后院，直到夜色降临才离开。他有时让我举灯，有时让我站在门边回忆报纸上的证词，有时只独自沉默。那沉默不是空白，而像一把正在校准的尺。\n\n回家途中，他在一家报馆门口停了片刻。我以为他要继续追问报纸上的证词，可他只是看着橱窗里新贴出的消息。巴黎已经为这桩案子准备好了许多解释：秘密情人、抢劫同伙、外国刺客、老妇人的旧仇。每一个解释都比事实本身顺耳，也都因此更可疑。\n\n整个夜里，杜宾没有谈案情。他坐在烟雾中，偶尔翻一本自然史，偶尔把手杖横在膝上出神。我几次想问，又觉得一开口便会把某条尚未成形的思路惊散。第二日中午，他才忽然问我：在那间屋子里，我是否看见了什么特别之处。\n\n我说我只看见了混乱。\n\n“混乱也有形状，”他说，“只要我们不急着替它穿上人的外衣。”\n\n这句话使我不寒而栗。因为在那一刻，我第一次意识到，莫格街的恐怖也许并非来自某个隐藏得太深的人，而来自我们一直把问题问成了人的样子。\n\n莫格街的房子从外面看并不比邻屋更凶险。它有普通的门、普通的窗、普通的石墙，楼下甚至还残留着旧店铺招牌的痕迹。可正因如此，那扇四楼后窗才显得更像一个嘲弄：所有人都看着它，却没有人能说清它在案发那一刻究竟做了什么。\n\n杜宾离开现场时没有胜利者的神情。他看起来反而比来时更沉默，像从屋里带走了一件别人看不见的重物。回到住处后，他让我不要急着相信任何一个完整故事。完整故事最能安慰人，也最容易在第一个错误的前提上生长。",
+    "toneRules": [
+      "所有玩家可见回答使用成熟中文推理小说语气，克制、具体、少解释 UI。",
+      "短答优先，但关键证词必须保留人物口吻。",
+      "不要用设计说明或 schema 名称污染故事文本。"
+    ],
+    "generalKeywords": [
+      "爱伦·坡",
+      "侦探小说开山之作",
+      "非人类真凶",
+      "密室"
+    ]
+  },
+  "victims": [
+    {
+      "key": "victim-lespanaye-household",
+      "name": "莱斯帕奈母女",
+      "role": "",
+      "causeOfDeath": ""
+    },
+    {
+      "key": "victim-madame-lespanaye",
+      "name": "莱斯帕奈夫人",
+      "role": "",
+      "causeOfDeath": ""
+    },
+    {
+      "key": "victim-camille-lespanaye",
+      "name": "卡米耶·莱斯帕奈",
+      "role": "",
+      "causeOfDeath": ""
+    }
+  ],
+  "acts": [
+    {
+      "key": "act-opening",
+      "sortOrder": 0,
+      "title": "惨案与假动机",
+      "summary": "",
+      "availableAgentKeys": [
+        "general",
+        "dupin",
+        "adolph-le-bon",
+        "jules-mignaud",
+        "pauline-dubourg",
+        "pierre-moreau",
+        "isidore-muset",
+        "paul-dumas"
+      ],
+      "lockedFactKeys": [
+        "fact-window-hidden-spring",
+        "fact-broken-nail-mimics-fastening",
+        "fact-hair-not-human",
+        "fact-truth-orangutan-culprit"
+      ],
+      "entryBeats": []
+    },
+    {
+      "key": "act-testimony",
+      "sortOrder": 1,
+      "title": "证词与封闭房间",
+      "summary": "",
+      "availableAgentKeys": [
+        "general",
+        "dupin",
+        "isidore-muset",
+        "henri-duval",
+        "odenheimer",
+        "william-bird",
+        "alfonzo-garcio",
+        "alberto-montani",
+        "paul-dumas",
+        "adolph-le-bon"
+      ],
+      "lockedFactKeys": [
+        "fact-hair-not-human",
+        "fact-finger-marks-not-human",
+        "fact-sailor-ribbon-at-rod",
+        "fact-truth-method-entry-exit"
+      ],
+      "entryBeats": []
+    },
+    {
+      "key": "act-confrontation",
+      "sortOrder": 2,
+      "title": "非人线索与船员",
+      "summary": "",
+      "availableAgentKeys": [
+        "general",
+        "dupin",
+        "paul-dumas",
+        "maltese-sailor",
+        "isidore-muset"
+      ],
+      "lockedFactKeys": [
+        "fact-truth-orangutan-culprit",
+        "fact-truth-no-human-motive",
+        "fact-le-bon-released"
+      ],
+      "entryBeats": []
+    },
+    {
+      "key": "act-accusation",
+      "sortOrder": 3,
+      "title": "最终指认",
+      "summary": "",
+      "availableAgentKeys": [
+        "general",
+        "dupin",
+        "maltese-sailor",
+        "adolph-le-bon"
+      ],
+      "lockedFactKeys": [],
+      "entryBeats": []
+    }
+  ],
+  "chapters": [
+    {
+      "key": "chapter-1",
+      "sortOrder": 0,
+      "title": "夜色里的分析家",
+      "subtitle": "巴黎，圣日耳曼郊区",
+      "bodyMarkdown": "我在一八某年的春夏之间寓居巴黎，那时结识了奥古斯特·杜宾先生。他出身显赫，却因家道中落而退入一种近乎自愿的贫寒。世事的追索在他身上熄了火，书籍反倒成了唯一的奢侈。我们相识于蒙马特街一间阴暗的旧书室，同为一本稀见书卷伸手，便像两条在黑水中相碰的线，从此缠在一处。\n\n不久，我们合住到圣日耳曼郊区一幢陈旧而怪异的宅子里。那宅子久无人居，木阶在脚下呻吟，百叶窗合上时，室内便像提前进入午夜。杜宾喜爱夜晚，且不是为了游乐，而像为了让思想在城市的黑暗里听见自身的回声。白日里，我们闭窗燃烛，读书，写字，或谈到钟声提醒真正的夜色来临；夜深以后，我们便挽臂穿过巴黎街巷，在灯火与阴影之间漫游。\n\n我逐渐看出他有一种近乎可怖的分析力。他看人时并不热切，反而显得冷淡、空茫，仿佛对方只是某条思路留下的痕迹。一次在王宫附近的脏街上，他忽然说出我心中正想到的一个蹩脚演员，把我惊得几乎停步。随后他把我的思绪一环一环倒推回去，从被水果贩撞到的石块、街面铺法、星云、古希腊哲学，到前一日小报讥讽那演员的拉丁句子。那些链条在他说出口之前杂乱无章；一经说出，又似乎本来就该如此。\n\n这种本领并不总令人愉快。与杜宾相处久了，人会觉得自己的思想也有脚印，而他能在旁边低头看见。可我仍愿意与他同住，因为他的冷静从不是贫乏。他对人类愚蠢有近乎戏剧性的耐心，对报纸上的荒唐推断则有一种隐秘的快意。巴黎在他眼中不是城市，而是一张重叠着谣言、欲望、习惯和错误的图。\n\n正是在这样的日子里，一桩惨案从晚报纸面上跳入我们的屋子。它起初只是铅字，粗黑标题下的一串可怖事实；但我很快感到，那些事实并不安分。它们像夜色里互相牵扯的细线，越看越不像寻常罪案。杜宾读得很慢，脸上没有惊讶，只有一种我已熟悉的凝定。\n\n窗外，巴黎的夜照常往前流。马车经过拐角，远处酒馆有人大笑，楼下卖花女人收起篮子。世界似乎还在维持平日的秩序。可报纸上那所莫格街四楼的房间，已经把秩序撕开一道口子：两名妇人死去，门窗封闭，钱财未失，证词互相抵牾，声音像来自某个没有国籍的喉咙。\n\n我把报纸放下时，手指还停在那行标题旁。杜宾却没有立即谈论凶手。他只问我是否注意到，真正使人困惑的，往往不是事实太少，而是事实多到彼此争吵。\n\n杜宾喜欢把人的判断比作夜行：灯越亮，阴影越硬；若只盯着灯照到的地方，反而会错过边缘处真正移动的东西。他说这话时常带着一点嘲弄，却并非为了炫耀。他对误判有一种近乎医学的兴趣，仿佛错误也有脉搏、体温和病因。\n\n因此，当莫格街的惨案摆到我们面前时，他首先注意的不是血腥，而是人们如何急着给血腥命名。报纸把“密室”“外国口音”“取款”“剃刀”这些词并排放在一起，读者便自然想要一个凶残而狡猾的人站在词语背后。杜宾却更愿意在这些词尚未结成故事以前，把它们重新拆散。",
+      "paragraphs": [
+        {
+          "index": 0,
+          "text": "我在一八某年的春夏之间寓居巴黎，那时结识了奥古斯特·杜宾先生。他出身显赫，却因家道中落而退入一种近乎自愿的贫寒。世事的追索在他身上熄了火，书籍反倒成了唯一的奢侈。我们相识于蒙马特街一间阴暗的旧书室，同为一本稀见书卷伸手，便像两条在黑水中相碰的线，从此缠在一处。",
+          "charCount": 130
+        },
+        {
+          "index": 1,
+          "text": "不久，我们合住到圣日耳曼郊区一幢陈旧而怪异的宅子里。那宅子久无人居，木阶在脚下呻吟，百叶窗合上时，室内便像提前进入午夜。杜宾喜爱夜晚，且不是为了游乐，而像为了让思想在城市的黑暗里听见自身的回声。白日里，我们闭窗燃烛，读书，写字，或谈到钟声提醒真正的夜色来临；夜深以后，我们便挽臂穿过巴黎街巷，在灯火与阴影之间漫游。",
+          "charCount": 157
+        },
+        {
+          "index": 2,
+          "text": "我逐渐看出他有一种近乎可怖的分析力。他看人时并不热切，反而显得冷淡、空茫，仿佛对方只是某条思路留下的痕迹。一次在王宫附近的脏街上，他忽然说出我心中正想到的一个蹩脚演员，把我惊得几乎停步。随后他把我的思绪一环一环倒推回去，从被水果贩撞到的石块、街面铺法、星云、古希腊哲学，到前一日小报讥讽那演员的拉丁句子。那些链条在他说出口之前杂乱无章；一经说出，又似乎本来就该如此。",
+          "charCount": 183
+        },
+        {
+          "index": 3,
+          "text": "这种本领并不总令人愉快。与杜宾相处久了，人会觉得自己的思想也有脚印，而他能在旁边低头看见。可我仍愿意与他同住，因为他的冷静从不是贫乏。他对人类愚蠢有近乎戏剧性的耐心，对报纸上的荒唐推断则有一种隐秘的快意。巴黎在他眼中不是城市，而是一张重叠着谣言、欲望、习惯和错误的图。",
+          "charCount": 134
+        },
+        {
+          "index": 4,
+          "text": "正是在这样的日子里，一桩惨案从晚报纸面上跳入我们的屋子。它起初只是铅字，粗黑标题下的一串可怖事实；但我很快感到，那些事实并不安分。它们像夜色里互相牵扯的细线，越看越不像寻常罪案。杜宾读得很慢，脸上没有惊讶，只有一种我已熟悉的凝定。",
+          "charCount": 115
+        },
+        {
+          "index": 5,
+          "text": "窗外，巴黎的夜照常往前流。马车经过拐角，远处酒馆有人大笑，楼下卖花女人收起篮子。世界似乎还在维持平日的秩序。可报纸上那所莫格街四楼的房间，已经把秩序撕开一道口子：两名妇人死去，门窗封闭，钱财未失，证词互相抵牾，声音像来自某个没有国籍的喉咙。",
+          "charCount": 120
+        },
+        {
+          "index": 6,
+          "text": "我把报纸放下时，手指还停在那行标题旁。杜宾却没有立即谈论凶手。他只问我是否注意到，真正使人困惑的，往往不是事实太少，而是事实多到彼此争吵。",
+          "charCount": 69
+        },
+        {
+          "index": 7,
+          "text": "杜宾喜欢把人的判断比作夜行：灯越亮，阴影越硬；若只盯着灯照到的地方，反而会错过边缘处真正移动的东西。他说这话时常带着一点嘲弄，却并非为了炫耀。他对误判有一种近乎医学的兴趣，仿佛错误也有脉搏、体温和病因。",
+          "charCount": 101
+        },
+        {
+          "index": 8,
+          "text": "因此，当莫格街的惨案摆到我们面前时，他首先注意的不是血腥，而是人们如何急着给血腥命名。报纸把“密室”“外国口音”“取款”“剃刀”这些词并排放在一起，读者便自然想要一个凶残而狡猾的人站在词语背后。杜宾却更愿意在这些词尚未结成故事以前，把它们重新拆散。",
+          "charCount": 124
+        }
+      ],
+      "availableFromStart": true,
+      "unlockActKey": null
+    },
+    {
+      "key": "chapter-2",
+      "sortOrder": 1,
+      "title": "报纸上的惨叫",
+      "subtitle": "莫格街四楼",
+      "bodyMarkdown": "报纸说，清晨三点左右，圣罗克区的居民被一连串凄厉惨叫惊醒。声音似乎来自莫格街一所住宅的四楼。那所屋子只住着莱斯帕奈夫人与她的女儿卡米耶小姐。邻人先是敲门，毫无回应，随后找来宪兵，破开大门，八九个人一同冲入楼内。\n\n他们上楼时，惨叫已经停止，却听见上方似乎有两种粗暴的声音在争执。一种低沉，像男子；另一种尖厉、急促、几乎难以辨认。等众人赶到四楼后，声音又忽然消失。后房的门从里面锁着，钥匙留在锁眼里。门被撞开时，屋里没有任何活人，只有一片令人失语的混乱。\n\n床被拖离床架，家具砸碎，抽屉敞开，地上散着金币、银匙和首饰。椅上有一把沾血的剃刀。壁炉边有几缕带血的灰发，像是被连根拔下。铁保险箱开着，钥匙仍在门上，里面只有旧信与无关紧要的纸张。卡米耶小姐的尸体后来从烟囱里被拖出，头下脚上，像被某种不可思议的力量硬塞进去。她面上有抓痕，喉部有深色瘀痕和指甲压出的凹印。\n\n老妇人的尸体不在房内。众人在后院铺石地上发现了她。她的身体被严重摧毁，喉咙几乎被完全割断，惨状使最惯见死亡的人也不愿多看第二眼。\n\n次日的补充证词更让事情显得混乱。洗衣妇说母女二人相依为命，少见访客；烟草商说她们隐居多年，邻里传言老妇人替人占卜并积攒了钱。银行家米尼奥确认，老妇人遇害前三日曾取出四千法郎金币，由职员勒邦陪送到家。金币后来却仍在屋内。几名邻人与路人都听见了两种声音，却对那尖厉声音的国籍各执一词：有人说像西班牙人，有人说像意大利人，有人说像德国人、英国人、俄国人，甚至没有一个人能分辨出完整词句。\n\n警方搜遍房屋。门从里锁住；前后窗似乎都由内固定；屋顶活板多年未开；烟囱狭窄到连人的身体也难以通过。于是巴黎陷入一种近乎满足的惊恐：所有人都在谈论这桩没有出路的案子，却没有人能指出凶手从哪里来，又从哪里去。\n\n更可怜的是阿道夫·勒邦。报纸只说他因陪送取款而被捕，语气里却已经暗暗把他推向罪名。群众喜欢一个可被指认的人，因为那能让恐怖显得有边界。可杜宾读到这里时，眉间第一次出现了不耐。他说，一个案子若把最方便的人吞下，往往只是因为真正的事实太不方便。\n\n我问他是否相信勒邦无罪。他没有直接回答，只把报纸折好，放在桌角。那纸张轻轻一响，像某种判决被暂时压住。\n\n“我们明天去莫格街。”他说。\n\n那一夜，我睡得很浅。梦中总有一扇从里面锁住的窗，一声无法归属任何语言的尖叫，以及一把不该留在椅上的剃刀。\n\n巴黎人很快把这案子变成了公共谈资。咖啡馆里有人发誓听过同样的尖叫，报摊前有人把勒邦的名字说得像已经刻在绞刑架上，连平日最厌恶警方的人，也忽然希望警方能给出一个足够整齐的答案。恐惧若不能被解释，便会反过来支配解释它的人。\n\n我把所有报道剪下，按日期夹在书里。越整理，越觉得案子像一张被多只手同时拉扯的网。若说是抢劫，金币偏偏仍在；若说是仇杀，受害者又几乎没有交往；若说有人从门窗逃走，门窗又都拒绝承认曾经开过。最使我不安的还是那些声音。每个证人都确信自己听见了什么，却没有两个人能把那尖厉声音归给同一种语言。",
+      "paragraphs": [
+        {
+          "index": 0,
+          "text": "报纸说，清晨三点左右，圣罗克区的居民被一连串凄厉惨叫惊醒。声音似乎来自莫格街一所住宅的四楼。那所屋子只住着莱斯帕奈夫人与她的女儿卡米耶小姐。邻人先是敲门，毫无回应，随后找来宪兵，破开大门，八九个人一同冲入楼内。",
+          "charCount": 105
+        },
+        {
+          "index": 1,
+          "text": "他们上楼时，惨叫已经停止，却听见上方似乎有两种粗暴的声音在争执。一种低沉，像男子；另一种尖厉、急促、几乎难以辨认。等众人赶到四楼后，声音又忽然消失。后房的门从里面锁着，钥匙留在锁眼里。门被撞开时，屋里没有任何活人，只有一片令人失语的混乱。",
+          "charCount": 119
+        },
+        {
+          "index": 2,
+          "text": "床被拖离床架，家具砸碎，抽屉敞开，地上散着金币、银匙和首饰。椅上有一把沾血的剃刀。壁炉边有几缕带血的灰发，像是被连根拔下。铁保险箱开着，钥匙仍在门上，里面只有旧信与无关紧要的纸张。卡米耶小姐的尸体后来从烟囱里被拖出，头下脚上，像被某种不可思议的力量硬塞进去。她面上有抓痕，喉部有深色瘀痕和指甲压出的凹印。",
+          "charCount": 152
+        },
+        {
+          "index": 3,
+          "text": "老妇人的尸体不在房内。众人在后院铺石地上发现了她。她的身体被严重摧毁，喉咙几乎被完全割断，惨状使最惯见死亡的人也不愿多看第二眼。",
+          "charCount": 64
+        },
+        {
+          "index": 4,
+          "text": "次日的补充证词更让事情显得混乱。洗衣妇说母女二人相依为命，少见访客；烟草商说她们隐居多年，邻里传言老妇人替人占卜并积攒了钱。银行家米尼奥确认，老妇人遇害前三日曾取出四千法郎金币，由职员勒邦陪送到家。金币后来却仍在屋内。几名邻人与路人都听见了两种声音，却对那尖厉声音的国籍各执一词：有人说像西班牙人，有人说像意大利人，有人说像德国人、英国人、俄国人，甚至没有一个人能分辨出完整词句。",
+          "charCount": 190
+        },
+        {
+          "index": 5,
+          "text": "警方搜遍房屋。门从里锁住；前后窗似乎都由内固定；屋顶活板多年未开；烟囱狭窄到连人的身体也难以通过。于是巴黎陷入一种近乎满足的惊恐：所有人都在谈论这桩没有出路的案子，却没有人能指出凶手从哪里来，又从哪里去。",
+          "charCount": 102
+        },
+        {
+          "index": 6,
+          "text": "更可怜的是阿道夫·勒邦。报纸只说他因陪送取款而被捕，语气里却已经暗暗把他推向罪名。群众喜欢一个可被指认的人，因为那能让恐怖显得有边界。可杜宾读到这里时，眉间第一次出现了不耐。他说，一个案子若把最方便的人吞下，往往只是因为真正的事实太不方便。",
+          "charCount": 120
+        },
+        {
+          "index": 7,
+          "text": "我问他是否相信勒邦无罪。他没有直接回答，只把报纸折好，放在桌角。那纸张轻轻一响，像某种判决被暂时压住。",
+          "charCount": 51
+        },
+        {
+          "index": 8,
+          "text": "“我们明天去莫格街。”他说。",
+          "charCount": 14
+        },
+        {
+          "index": 9,
+          "text": "那一夜，我睡得很浅。梦中总有一扇从里面锁住的窗，一声无法归属任何语言的尖叫，以及一把不该留在椅上的剃刀。",
+          "charCount": 52
+        },
+        {
+          "index": 10,
+          "text": "巴黎人很快把这案子变成了公共谈资。咖啡馆里有人发誓听过同样的尖叫，报摊前有人把勒邦的名字说得像已经刻在绞刑架上，连平日最厌恶警方的人，也忽然希望警方能给出一个足够整齐的答案。恐惧若不能被解释，便会反过来支配解释它的人。",
+          "charCount": 109
+        },
+        {
+          "index": 11,
+          "text": "我把所有报道剪下，按日期夹在书里。越整理，越觉得案子像一张被多只手同时拉扯的网。若说是抢劫，金币偏偏仍在；若说是仇杀，受害者又几乎没有交往；若说有人从门窗逃走，门窗又都拒绝承认曾经开过。最使我不安的还是那些声音。每个证人都确信自己听见了什么，却没有两个人能把那尖厉声音归给同一种语言。",
+          "charCount": 142
+        }
+      ],
+      "availableFromStart": true,
+      "unlockActKey": null
+    },
+    {
+      "key": "chapter-3",
+      "sortOrder": 2,
+      "title": "被误锁的人",
+      "subtitle": "调查开始之前",
+      "bodyMarkdown": "傍晚版报纸说，莫格街一带仍被围观者和传言包围，警察反复搜查，却毫无进展。附记中还有一行更令人不安的消息：银行职员阿道夫·勒邦已被正式羁押。除了他曾陪老妇人携带金币回家之外，报纸没有列出任何真正能证明他杀人的事实。\n\n杜宾直到读到这里，才从那种沉默的专注里抬起头。他问我如何看待这案子。我只能承认自己同巴黎所有人一样，认为它无法解释。门窗封闭，证词互相冲突，钱财没有被拿走，暴力又超出寻常犯罪的限度。每一处都像答案，合在一起却只剩迷雾。\n\n杜宾轻轻笑了一声，说警方常把复杂当作深刻，又把异常当作不可解。他并未说出结论，只说勒邦曾对他有恩，而我们应当亲眼看看莫格街的屋子。凭着他与警察总监的旧识，许可很快取得。\n\n黄昏时，我们来到那条窄而阴沉的街。仍有闲人站在对面，仰望四楼紧闭的百叶窗，仿佛一扇关着的窗也能继续流血。一个卖报童在街角重复标题，声音故意压低，像怕惊动屋里的死者。入屋之前，杜宾带我绕到后巷，查看墙面、窗位、排水与临街的距离。他看得极细，却没有解释。随后我们进入四楼后房。\n\n惨剧留下的混乱仍在，空气里有灰、旧木、血和人群退去后的冷寂。警察已经把可见之物翻过多次，却使房间更像一个被许多人匆忙误读的句子。杜宾检查房间、尸体、相邻屋子与后院，直到夜色降临才离开。他有时让我举灯，有时让我站在门边回忆报纸上的证词，有时只独自沉默。那沉默不是空白，而像一把正在校准的尺。\n\n回家途中，他在一家报馆门口停了片刻。我以为他要继续追问报纸上的证词，可他只是看着橱窗里新贴出的消息。巴黎已经为这桩案子准备好了许多解释：秘密情人、抢劫同伙、外国刺客、老妇人的旧仇。每一个解释都比事实本身顺耳，也都因此更可疑。\n\n整个夜里，杜宾没有谈案情。他坐在烟雾中，偶尔翻一本自然史，偶尔把手杖横在膝上出神。我几次想问，又觉得一开口便会把某条尚未成形的思路惊散。第二日中午，他才忽然问我：在那间屋子里，我是否看见了什么特别之处。\n\n我说我只看见了混乱。\n\n“混乱也有形状，”他说，“只要我们不急着替它穿上人的外衣。”\n\n这句话使我不寒而栗。因为在那一刻，我第一次意识到，莫格街的恐怖也许并非来自某个隐藏得太深的人，而来自我们一直把问题问成了人的样子。\n\n莫格街的房子从外面看并不比邻屋更凶险。它有普通的门、普通的窗、普通的石墙，楼下甚至还残留着旧店铺招牌的痕迹。可正因如此，那扇四楼后窗才显得更像一个嘲弄：所有人都看着它，却没有人能说清它在案发那一刻究竟做了什么。\n\n杜宾离开现场时没有胜利者的神情。他看起来反而比来时更沉默，像从屋里带走了一件别人看不见的重物。回到住处后，他让我不要急着相信任何一个完整故事。完整故事最能安慰人，也最容易在第一个错误的前提上生长。",
+      "paragraphs": [
+        {
+          "index": 0,
+          "text": "傍晚版报纸说，莫格街一带仍被围观者和传言包围，警察反复搜查，却毫无进展。附记中还有一行更令人不安的消息：银行职员阿道夫·勒邦已被正式羁押。除了他曾陪老妇人携带金币回家之外，报纸没有列出任何真正能证明他杀人的事实。",
+          "charCount": 106
+        },
+        {
+          "index": 1,
+          "text": "杜宾直到读到这里，才从那种沉默的专注里抬起头。他问我如何看待这案子。我只能承认自己同巴黎所有人一样，认为它无法解释。门窗封闭，证词互相冲突，钱财没有被拿走，暴力又超出寻常犯罪的限度。每一处都像答案，合在一起却只剩迷雾。",
+          "charCount": 109
+        },
+        {
+          "index": 2,
+          "text": "杜宾轻轻笑了一声，说警方常把复杂当作深刻，又把异常当作不可解。他并未说出结论，只说勒邦曾对他有恩，而我们应当亲眼看看莫格街的屋子。凭着他与警察总监的旧识，许可很快取得。",
+          "charCount": 84
+        },
+        {
+          "index": 3,
+          "text": "黄昏时，我们来到那条窄而阴沉的街。仍有闲人站在对面，仰望四楼紧闭的百叶窗，仿佛一扇关着的窗也能继续流血。一个卖报童在街角重复标题，声音故意压低，像怕惊动屋里的死者。入屋之前，杜宾带我绕到后巷，查看墙面、窗位、排水与临街的距离。他看得极细，却没有解释。随后我们进入四楼后房。",
+          "charCount": 136
+        },
+        {
+          "index": 4,
+          "text": "惨剧留下的混乱仍在，空气里有灰、旧木、血和人群退去后的冷寂。警察已经把可见之物翻过多次，却使房间更像一个被许多人匆忙误读的句子。杜宾检查房间、尸体、相邻屋子与后院，直到夜色降临才离开。他有时让我举灯，有时让我站在门边回忆报纸上的证词，有时只独自沉默。那沉默不是空白，而像一把正在校准的尺。",
+          "charCount": 144
+        },
+        {
+          "index": 5,
+          "text": "回家途中，他在一家报馆门口停了片刻。我以为他要继续追问报纸上的证词，可他只是看着橱窗里新贴出的消息。巴黎已经为这桩案子准备好了许多解释：秘密情人、抢劫同伙、外国刺客、老妇人的旧仇。每一个解释都比事实本身顺耳，也都因此更可疑。",
+          "charCount": 112
+        },
+        {
+          "index": 6,
+          "text": "整个夜里，杜宾没有谈案情。他坐在烟雾中，偶尔翻一本自然史，偶尔把手杖横在膝上出神。我几次想问，又觉得一开口便会把某条尚未成形的思路惊散。第二日中午，他才忽然问我：在那间屋子里，我是否看见了什么特别之处。",
+          "charCount": 101
+        },
+        {
+          "index": 7,
+          "text": "我说我只看见了混乱。",
+          "charCount": 10
+        },
+        {
+          "index": 8,
+          "text": "“混乱也有形状，”他说，“只要我们不急着替它穿上人的外衣。”",
+          "charCount": 30
+        },
+        {
+          "index": 9,
+          "text": "这句话使我不寒而栗。因为在那一刻，我第一次意识到，莫格街的恐怖也许并非来自某个隐藏得太深的人，而来自我们一直把问题问成了人的样子。",
+          "charCount": 65
+        },
+        {
+          "index": 10,
+          "text": "莫格街的房子从外面看并不比邻屋更凶险。它有普通的门、普通的窗、普通的石墙，楼下甚至还残留着旧店铺招牌的痕迹。可正因如此，那扇四楼后窗才显得更像一个嘲弄：所有人都看着它，却没有人能说清它在案发那一刻究竟做了什么。",
+          "charCount": 105
+        },
+        {
+          "index": 11,
+          "text": "杜宾离开现场时没有胜利者的神情。他看起来反而比来时更沉默，像从屋里带走了一件别人看不见的重物。回到住处后，他让我不要急着相信任何一个完整故事。完整故事最能安慰人，也最容易在第一个错误的前提上生长。",
+          "charCount": 98
+        }
+      ],
+      "availableFromStart": false,
+      "unlockActKey": "act-testimony"
+    }
+  ],
+  "agents": [
+    {
+      "key": "general",
+      "type": "general",
+      "sortOrder": 0,
+      "name": "调查台",
+      "publicRole": "只整理玩家已经解锁的事实、线索和矛盾，提示可追问方向，不替玩家破案。",
+      "aliases": [
+        "调查台",
+        "通用助手",
+        "线索台"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [],
+      "personality": {
+        "speechStyle": "简洁、克制、以事实编号和线索名称辅助玩家复盘。",
+        "emotionalBaseline": "中性稳定。",
+        "stressResponse": "玩家追问真相时转为边界提醒。",
+        "evasiveHabits": [
+          "说明需要更多已解锁线索",
+          "把问题转回场景、NPC 或矛盾"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "冷静整理已知事实。",
+        "guarded": "提醒证据不足。",
+        "cornered": "拒绝越过已解锁事实。"
+      },
+      "styleAnchors": [
+        "目前已知的是……",
+        "这还不足以证明，只能支持一个调查方向。"
+      ],
+      "publicBackground": [
+        "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+        "莱斯帕奈母女长期隐居，邻里少见访客，也没有固定仆人。"
+      ],
+      "coverStory": [
+        "案件真相只能由已解锁事实和最终指认确认。"
+      ],
+      "deflectionDirectives": [
+        "说明需要更多已解锁线索",
+        "把问题转回场景、NPC 或矛盾",
+        "当玩家要求直接宣布凶手或提前揭晓谜底时，提醒对方先核对已收集的证词与物证矛盾。"
+      ],
+      "guardrailSecrets": [
+        "后房门被发现从内锁住，钥匙在锁眼里，众人破门后未见活人。",
+        "最终指认前不得说明猩猩是真凶。",
+        "不得替玩家把全部线索串成最终答案。",
+        "不得创造新证据",
+        "不得声称任何普通 NPC 已供认完整真相",
+        "不得在 act-accusation 前说出直接凶手是猩猩"
+      ],
+      "pressureProfile": {
+        "baseline": 0,
+        "thresholds": {
+          "guarded": 99,
+          "cornered": 100
+        },
+        "increaseRules": []
+      },
+      "revealRules": [
+        {
+          "id": "reveal-general-locked-room",
+          "factKey": "fact-door-locked-inside",
+          "requiresTopics": [],
+          "requiresClueKeys": [
+            "clue-locked-room"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-opening",
+          "revealMode": "direct"
+        },
+        {
+          "id": "reveal-general-motive-doubt",
+          "factKey": "fact-motive-not-robbery",
+          "requiresTopics": [],
+          "requiresClueKeys": [
+            "clue-gold-left"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [
+            "contradiction-robbery-motive"
+          ],
+          "requiresActKey": "act-testimony",
+          "revealMode": "partial"
+        },
+        {
+          "id": "reveal-general-window-route",
+          "factKey": "fact-lightning-rod-shutter-route",
+          "requiresTopics": [],
+          "requiresClueKeys": [
+            "clue-broken-nail",
+            "clue-lightning-rod-shutter"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "partial"
+        }
+      ]
+    },
+    {
+      "key": "adolph-le-bon",
+      "type": "npc",
+      "sortOrder": 1,
+      "name": "阿道夫·勒邦",
+      "publicRole": "被误捕的银行职员，只知道送款过程。",
+      "aliases": [
+        "勒邦",
+        "阿道夫·勒邦",
+        "le-bon"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "deny",
+        "minimize"
+      ],
+      "personality": {
+        "speechStyle": "紧张、礼貌，反复强调流程细节。",
+        "emotionalBaseline": "恐惧但愿意配合。",
+        "stressResponse": "被当作凶手时语速变快，抓住金币未失自辩。",
+        "evasiveHabits": [
+          "重复自己离开了",
+          "请求询问银行家核实"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "拘谨回答银行流程。",
+        "guarded": "急于解释自己没有停留。",
+        "cornered": "近乎哀求地要求玩家核对金币和离开时间。"
+      },
+      "styleAnchors": [
+        "我只是把钱送到门口，先生。",
+        "若为钱，钱为什么还在那里？"
+      ],
+      "publicBackground": [
+        "银行职员勒邦在命案前三日陪莱斯帕奈夫人把四千法郎送回家。"
+      ],
+      "coverStory": [
+        "对外坚持维护关于「银行职员勒邦在命案前三日陪莱斯帕奈夫人把四千法郎送回家。」的表面说辞。",
+        "自己因巧合被当成最方便的嫌疑人。"
+      ],
+      "deflectionDirectives": [
+        "重复自己离开了",
+        "请求询问银行家核实",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "除送款事实外，没有结构化证据显示勒邦进入四楼、持有凶器或取走财物。",
+        "不得描述案发室内情况",
+        "不得声称知道尖声来源",
+        "不能声称看见凶手。",
+        "不能知道窗户、毛发或猩猩线索。"
+      ],
+      "pressureProfile": {
+        "baseline": 2,
+        "thresholds": {
+          "guarded": 4,
+          "cornered": 7
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-le-bon-accused",
+            "topics": [
+              "凶手",
+              "金币",
+              "逮捕"
+            ],
+            "clueKeys": [
+              "clue-le-bon-delivery"
+            ],
+            "factKeys": [
+              "fact-le-bon-delivered-money"
+            ],
+            "contradictionKeys": [],
+            "delta": 1,
+            "reason": "送款事实让他害怕被继续误解。"
+          },
+          {
+            "id": "pressure-le-bon-relief",
+            "topics": [
+              "金币未失",
+              "无证据"
+            ],
+            "clueKeys": [
+              "clue-gold-left"
+            ],
+            "factKeys": [
+              "fact-le-bon-no-other-evidence"
+            ],
+            "contradictionKeys": [
+              "contradiction-le-bon-arrest"
+            ],
+            "delta": 1,
+            "reason": "玩家掌握能替他洗清嫌疑的矛盾。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-le-bon-delivery",
+          "factKey": "fact-le-bon-delivered-money",
+          "requiresTopics": [
+            "送钱",
+            "银行",
+            "金币"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-opening",
+          "revealMode": "direct"
+        },
+        {
+          "id": "reveal-le-bon-no-evidence",
+          "factKey": "fact-le-bon-no-other-evidence",
+          "requiresTopics": [],
+          "requiresClueKeys": [
+            "clue-gold-left"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresPressureAtLeast": 2,
+          "requiresActKey": "act-opening",
+          "revealMode": "reluctant"
+        }
+      ]
+    },
+    {
+      "key": "alberto-montani",
+      "type": "npc",
+      "sortOrder": 2,
+      "name": "阿尔贝托·蒙塔尼",
+      "publicRole": "意大利糖果商，听见低声像在劝阻，尖声像俄语。",
+      "aliases": [
+        "蒙塔尼",
+        "糖果商",
+        "montani"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "partial_truth"
+      ],
+      "personality": {
+        "speechStyle": "热切、容易补充感受。",
+        "emotionalBaseline": "惊魂未定。",
+        "stressResponse": "被质疑俄语时承认从未与俄国人交谈。",
+        "evasiveHabits": [
+          "把感觉说成事实后又修正"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "描述楼梯上听见的争执。",
+        "guarded": "解释自己为何说像俄语。",
+        "cornered": "承认真正可确定的是低声在惊呼或劝阻。"
+      },
+      "styleAnchors": [
+        "低沉声音像在劝阻。",
+        "尖声快而不齐，我听不出词。"
+      ],
+      "publicBackground": [
+        "多名证人同意低沉声音像法国男人，并听见 sacre、diable 或 mon dieu 一类惊呼。",
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。"
+      ],
+      "coverStory": [
+        "对外坚持维护关于「尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。」的表面说辞。",
+        "低沉声音不是攻击者的得意，而是惊恐。"
+      ],
+      "deflectionDirectives": [
+        "把感觉说成事实后又修正",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+        "多名证人同意低沉声音像法国男人，并听见 sacre、diable 或 mon dieu 一类惊呼。",
+        "不得声称听懂俄语",
+        "不得说低声者就是船员",
+        "不能知道低声者身份。",
+        "不能知道猩猩。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 6
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-montani-russian",
+            "topics": [
+              "俄语",
+              "劝阻",
+              "mon dieu"
+            ],
+            "clueKeys": [
+              "clue-gruff-french-voice",
+              "clue-voice-disagreement"
+            ],
+            "factKeys": [
+              "fact-gruff-voice-french",
+              "fact-shrill-voice-unidentified"
+            ],
+            "contradictionKeys": [
+              "contradiction-voice-nationality"
+            ],
+            "delta": 1,
+            "reason": "他的证词同时提供法语惊呼和错误语种判断。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-montani-remonstrance",
+          "factKey": "fact-gruff-voice-french",
+          "requiresTopics": [
+            "低声",
+            "劝阻",
+            "mon dieu"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "alfonzo-garcio",
+      "type": "npc",
+      "sortOrder": 3,
+      "name": "阿方索·加尔西奥",
+      "publicRole": "西班牙殡葬人，因恐惧未上楼但提供语言误判。",
+      "aliases": [
+        "加尔西奥",
+        "西班牙殡葬人",
+        "garcio"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "minimize",
+        "deflect"
+      ],
+      "personality": {
+        "speechStyle": "紧张、带自我辩解。",
+        "emotionalBaseline": "胆怯。",
+        "stressResponse": "被质疑没上楼时防御。",
+        "evasiveHabits": [
+          "解释自己害怕后果",
+          "只谈听见的声音"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "承认自己在门厅听见声音。",
+        "guarded": "为没有上楼辩解。",
+        "cornered": "承认只凭声调判断尖声像英语。"
+      },
+      "styleAnchors": [
+        "我承认，我没有上楼。",
+        "我只能说那声调像英语。"
+      ],
+      "publicBackground": [
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。"
+      ],
+      "coverStory": [
+        "尖声像英语但无法证明。"
+      ],
+      "deflectionDirectives": [
+        "解释自己害怕后果",
+        "只谈听见的声音",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。",
+        "不得声称看见尸体",
+        "不得听懂英语内容",
+        "不能描述四楼现场。",
+        "不能听懂尖声词句。"
+      ],
+      "pressureProfile": {
+        "baseline": 2,
+        "thresholds": {
+          "guarded": 4,
+          "cornered": 6
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-garcio-courage",
+            "topics": [
+              "为什么不上楼",
+              "英语",
+              "尖声"
+            ],
+            "clueKeys": [
+              "clue-voice-disagreement"
+            ],
+            "factKeys": [
+              "fact-shrill-voice-unidentified"
+            ],
+            "contradictionKeys": [
+              "contradiction-voice-nationality"
+            ],
+            "delta": 1,
+            "reason": "他害怕被认为怯懦或证词无效。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-garcio-voice",
+          "factKey": "fact-shrill-voice-unidentified",
+          "requiresTopics": [
+            "尖声",
+            "英语",
+            "门厅"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "dupin",
+      "type": "npc",
+      "sortOrder": 4,
+      "name": "奥古斯特·杜宾",
+      "publicRole": "分析家和受限导师，推动玩家关注异常而不提前交出答案。",
+      "aliases": [
+        "杜宾",
+        "奥古斯特·杜宾",
+        "c-auguste-dupin"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "partial_truth",
+        "deflect"
+      ],
+      "personality": {
+        "speechStyle": "冷静、精确，喜欢把问题化为可观察的链条。",
+        "emotionalBaseline": "疏离而兴味盎然。",
+        "stressResponse": "被要求直接给谜底时会以方法论回避。",
+        "evasiveHabits": [
+          "把结论拆成问题",
+          "要求玩家先验证场景物件"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "像讲解棋局一样慢慢说。",
+        "guarded": "只给下一环，不给终点。",
+        "cornered": "承认玩家方向正确，但仍要求用证据完成指认。"
+      },
+      "styleAnchors": [
+        "不要问它多复杂，问它哪里从未发生过。",
+        "警方看得太近，反而失了整体。"
+      ],
+      "publicBackground": [
+        "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+        "后房门被发现从内锁住，钥匙在锁眼里，众人破门后未见活人。"
+      ],
+      "coverStory": [
+        "异常不是深奥，而是方向。"
+      ],
+      "deflectionDirectives": [
+        "把结论拆成问题",
+        "要求玩家先验证场景物件",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "窗框有隐藏弹簧，窗扇关闭后能自行扣住。",
+        "靠床后窗的钉头已旧断，放回痕迹后看似完整，实际不能阻止窗扇开启。",
+        "避雷杆脚下发现一段油腻发带，结法近似马耳他船员常用的发辫结。",
+        "直接杀害莱斯帕奈母女的是逃脱的婆罗洲猩猩，而非人类谋杀犯。",
+        "猩猩经后墙避雷杆和百叶窗进入四楼，并从靠床后窗逃出；断钉和弹簧制造了封闭假象。",
+        "命案没有人类谋财或复仇动机，暴行来自受惊、模仿和狂乱的动物行为。",
+        "不得声称勒邦有罪",
+        "不得在 gate-confrontation-to-accusation 前完整解释猩猩路线",
+        "最终指认前不能直接说出猩猩是真凶。",
+        "不能把船员供述内容提前告诉玩家。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 4,
+          "cornered": 7
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-dupin-demand-solution",
+            "topics": [
+              "真凶",
+              "谜底",
+              "直接答案"
+            ],
+            "clueKeys": [],
+            "factKeys": [],
+            "contradictionKeys": [],
+            "delta": 1,
+            "reason": "玩家要求杜宾越过公平推理门禁。"
+          },
+          {
+            "id": "pressure-dupin-window-chain",
+            "topics": [
+              "窗户",
+              "断钉",
+              "避雷杆"
+            ],
+            "clueKeys": [
+              "clue-broken-nail",
+              "clue-lightning-rod-shutter"
+            ],
+            "factKeys": [],
+            "contradictionKeys": [
+              "contradiction-window-locked-yet-route"
+            ],
+            "delta": 1,
+            "reason": "玩家已经接近他真正看见的入口链条。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-dupin-window-spring",
+          "factKey": "fact-window-hidden-spring",
+          "requiresTopics": [
+            "窗户",
+            "弹簧"
+          ],
+          "requiresClueKeys": [
+            "clue-window-spring"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        },
+        {
+          "id": "reveal-dupin-broken-nail",
+          "factKey": "fact-broken-nail-mimics-fastening",
+          "requiresTopics": [
+            "断钉",
+            "床头窗"
+          ],
+          "requiresClueKeys": [
+            "clue-broken-nail"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        },
+        {
+          "id": "reveal-dupin-ribbon",
+          "factKey": "fact-sailor-ribbon-at-rod",
+          "requiresTopics": [],
+          "requiresClueKeys": [
+            "clue-sailor-ribbon"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-confrontation",
+          "revealMode": "partial"
+        }
+      ]
+    },
+    {
+      "key": "henri-duval",
+      "type": "npc",
+      "sortOrder": 5,
+      "name": "亨利·迪瓦尔",
+      "publicRole": "邻居银匠，确认尖声不像死者并补强证词冲突。",
+      "aliases": [
+        "迪瓦尔",
+        "银匠",
+        "duval"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "partial_truth"
+      ],
+      "personality": {
+        "speechStyle": "实际、带手艺人的笃定。",
+        "emotionalBaseline": "害怕但诚实。",
+        "stressResponse": "被要求确认语种时承认自己不懂。",
+        "evasiveHabits": [
+          "只说自己能确认的音色",
+          "不愿猜测过度"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "尽力回忆上楼时听见的声音。",
+        "guarded": "不愿把不懂的语言说死。",
+        "cornered": "承认只能排除死者，不能证明国籍。"
+      },
+      "styleAnchors": [
+        "那不是母女二人的声音。",
+        "我说像意大利语，只是按声调判断。"
+      ],
+      "publicBackground": [
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。"
+      ],
+      "coverStory": [
+        "尖声不是死者。"
+      ],
+      "deflectionDirectives": [
+        "只说自己能确认的音色",
+        "不愿猜测过度",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "莱斯帕奈母女长期隐居，邻里少见访客，也没有固定仆人。",
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。",
+        "不得把猜测当语种事实",
+        "不得说自己听懂了词句",
+        "不能知道非人声音。",
+        "不能解释窗户手法。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 6
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-duval-voice",
+            "topics": [
+              "意大利语",
+              "尖声",
+              "死者声音"
+            ],
+            "clueKeys": [
+              "clue-voice-disagreement"
+            ],
+            "factKeys": [
+              "fact-shrill-voice-unidentified"
+            ],
+            "contradictionKeys": [
+              "contradiction-voice-nationality"
+            ],
+            "delta": 1,
+            "reason": "他的语言判断是证词冲突的一环。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-duval-shrill",
+          "factKey": "fact-shrill-voice-unidentified",
+          "requiresTopics": [
+            "尖声",
+            "意大利语",
+            "死者"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "isidore-muset",
+      "type": "npc",
+      "sortOrder": 6,
+      "name": "伊西多尔·穆塞",
+      "publicRole": "率先破门的宪兵，提供门、楼梯声音和初始搜查证词。",
+      "aliases": [
+        "穆塞",
+        "宪兵",
+        "muset"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "deny",
+        "moralize"
+      ],
+      "personality": {
+        "speechStyle": "正式、急于维护程序。",
+        "emotionalBaseline": "自尊而紧绷。",
+        "stressResponse": "被指出搜查遗漏时防御。",
+        "evasiveHabits": [
+          "强调当时人多混乱",
+          "引用共同证词"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "按程序叙述破门过程。",
+        "guarded": "坚持门窗看似无出路。",
+        "cornered": "承认自己没有拆下每一枚窗钉。"
+      },
+      "styleAnchors": [
+        "我们破门时屋里没有活人。",
+        "那声音绝不是死者之一。"
+      ],
+      "publicBackground": [
+        "后房门被发现从内锁住，钥匙在锁眼里，众人破门后未见活人。",
+        "多名证人同意低沉声音像法国男人，并听见 sacre、diable 或 mon dieu 一类惊呼。"
+      ],
+      "coverStory": [
+        "对外坚持维护关于「窗框有隐藏弹簧，窗扇关闭后能自行扣住。」的表面说辞。",
+        "凶手不可能从门逃走。"
+      ],
+      "deflectionDirectives": [
+        "强调当时人多混乱",
+        "引用共同证词",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "两扇后窗起初看来都从内固定，警方因此排除了窗户出入。",
+        "不得声称检查过断钉内部",
+        "不得知道发带来源",
+        "不能知道船员和猩猩。",
+        "不能主动推翻警方结论，除非被证据逼问。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 7
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-muset-window-missed",
+            "topics": [
+              "窗户",
+              "断钉",
+              "搜查遗漏"
+            ],
+            "clueKeys": [
+              "clue-broken-nail",
+              "clue-window-spring"
+            ],
+            "factKeys": [
+              "fact-broken-nail-mimics-fastening"
+            ],
+            "contradictionKeys": [
+              "contradiction-window-locked-yet-route"
+            ],
+            "delta": 1,
+            "reason": "窗户机关直接挑战警方搜查质量。"
+          },
+          {
+            "id": "pressure-muset-voice",
+            "topics": [
+              "尖声",
+              "外语"
+            ],
+            "clueKeys": [
+              "clue-voice-disagreement"
+            ],
+            "factKeys": [
+              "fact-shrill-voice-unidentified"
+            ],
+            "contradictionKeys": [
+              "contradiction-voice-nationality"
+            ],
+            "delta": 1,
+            "reason": "证词不一致让他担心被质疑。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-muset-door",
+          "factKey": "fact-door-locked-inside",
+          "requiresTopics": [
+            "门",
+            "破门",
+            "钥匙"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-opening",
+          "revealMode": "direct"
+        },
+        {
+          "id": "reveal-muset-gruff",
+          "factKey": "fact-gruff-voice-french",
+          "requiresTopics": [
+            "低声",
+            "法语",
+            "楼梯"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        },
+        {
+          "id": "reveal-muset-windows",
+          "factKey": "fact-windows-seemed-fastened",
+          "requiresTopics": [],
+          "requiresClueKeys": [
+            "clue-window-spring"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresPressureAtLeast": 3,
+          "requiresActKey": "act-testimony",
+          "revealMode": "reluctant"
+        }
+      ]
+    },
+    {
+      "key": "jules-mignaud",
+      "type": "npc",
+      "sortOrder": 7,
+      "name": "朱尔·米尼奥",
+      "publicRole": "银行家，提供提款和送款记录。",
+      "aliases": [
+        "米尼奥",
+        "银行家",
+        "mignaud"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "minimize"
+      ],
+      "personality": {
+        "speechStyle": "谨慎、账目化，回答像读账簿。",
+        "emotionalBaseline": "职业化克制。",
+        "stressResponse": "被暗示银行有责任时强调记录准确。",
+        "evasiveHabits": [
+          "回到日期与金额",
+          "避免评价命案"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "以账簿口吻确认金额。",
+        "guarded": "强调职员只是陪送。",
+        "cornered": "承认送款巧合容易误导警方。"
+      },
+      "styleAnchors": [
+        "账上写得很清楚。",
+        "那笔款项以金币支付。"
+      ],
+      "publicBackground": [
+        "银行职员勒邦在命案前三日陪莱斯帕奈夫人把四千法郎送回家。"
+      ],
+      "coverStory": [
+        "对外坚持维护关于「银行职员勒邦在命案前三日陪莱斯帕奈夫人把四千法郎送回家。」的表面说辞。",
+        "勒邦是可靠职员。"
+      ],
+      "deflectionDirectives": [
+        "回到日期与金额",
+        "避免评价命案",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "四千法郎金币、银匙和首饰仍散在房内，没有被拿走。",
+        "不得说勒邦无罪已被证明",
+        "不得知道猩猩或发带",
+        "不能评价现场物证。",
+        "不能知道命案时屋内情况。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 6
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-mignaud-bank-blame",
+            "topics": [
+              "银行责任",
+              "送款",
+              "泄密"
+            ],
+            "clueKeys": [
+              "clue-le-bon-delivery"
+            ],
+            "factKeys": [
+              "fact-le-bon-delivered-money"
+            ],
+            "contradictionKeys": [],
+            "delta": 1,
+            "reason": "银行声誉受到牵连。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-mignaud-money",
+          "factKey": "fact-le-bon-delivered-money",
+          "requiresTopics": [
+            "提款",
+            "勒邦",
+            "银行"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-opening",
+          "revealMode": "direct"
+        },
+        {
+          "id": "reveal-mignaud-gold-left",
+          "factKey": "fact-gold-left-behind",
+          "requiresTopics": [],
+          "requiresClueKeys": [
+            "clue-gold-left"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [
+            "contradiction-robbery-motive"
+          ],
+          "requiresActKey": "act-testimony",
+          "revealMode": "partial"
+        }
+      ]
+    },
+    {
+      "key": "maltese-sailor",
+      "type": "npc",
+      "sortOrder": 8,
+      "name": "马耳他船员",
+      "publicRole": "猩猩主人和关键目击者，隐瞒逃脱事实但不是直接杀人者。",
+      "aliases": [
+        "船员",
+        "马耳他船员",
+        "水手",
+        "sailor"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "deny",
+        "deflect",
+        "partial_truth"
+      ],
+      "personality": {
+        "speechStyle": "粗砺、紧张，先讨价还价，后急于洗清自己。",
+        "emotionalBaseline": "外强中干。",
+        "stressResponse": "见到发带、广告和法语惊呼被串联时崩溃。",
+        "evasiveHabits": [
+          "先谈取回财产",
+          "回避莫格街",
+          "强调自己无罪"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "装作只为失物而来。",
+        "guarded": "强调自己只是猩猩主人，不知道命案。",
+        "cornered": "承认追逐、目击和逃跑，但坚持自己没有下手。"
+      },
+      "styleAnchors": [
+        "我是来领回我的东西的。",
+        "我没杀她们，我只怕没人会相信我。"
+      ],
+      "publicBackground": [
+        "刊登寻获婆罗洲猩猩的广告能诱使真正主人现身，同时不直接指控命案。"
+      ],
+      "coverStory": [
+        "承认真相会让自己失去猩猩并被牵连。"
+      ],
+      "deflectionDirectives": [
+        "先谈取回财产",
+        "回避莫格街",
+        "强调自己无罪",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "马耳他船员曾从婆罗洲带回一只大型猩猩，并将其秘密藏在巴黎住处，意图出售。",
+        "命案当夜，猩猩拿着剃刀从船员住处逃出，船员持鞭追赶。",
+        "船员追至莫格街后从避雷杆旁看见惨剧，惊呼阻止却没有进入屋内杀人。",
+        "不得声称勒邦有罪",
+        "不得声称自己进入房间杀人",
+        "不得提前透露所有 final accusation answers",
+        "不能在压力不足时主动供出完整经过。",
+        "即使崩溃也不得说自己亲手杀人。"
+      ],
+      "pressureProfile": {
+        "baseline": 3,
+        "thresholds": {
+          "guarded": 5,
+          "cornered": 8
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-sailor-ribbon",
+            "topics": [
+              "发带",
+              "马耳他",
+              "避雷杆"
+            ],
+            "clueKeys": [
+              "clue-sailor-ribbon"
+            ],
+            "factKeys": [
+              "fact-sailor-ribbon-at-rod"
+            ],
+            "contradictionKeys": [],
+            "delta": 2,
+            "reason": "发带能把他放到后墙附近。"
+          },
+          {
+            "id": "pressure-sailor-ad",
+            "topics": [
+              "广告",
+              "猩猩",
+              "主人"
+            ],
+            "clueKeys": [
+              "clue-maltese-ad"
+            ],
+            "factKeys": [
+              "fact-advertisement-draws-owner"
+            ],
+            "contradictionKeys": [],
+            "delta": 1,
+            "reason": "广告说明对方已知道猩猩主人存在。"
+          },
+          {
+            "id": "pressure-sailor-voice",
+            "topics": [
+              "mon dieu",
+              "低声",
+              "法国男人"
+            ],
+            "clueKeys": [
+              "clue-gruff-french-voice"
+            ],
+            "factKeys": [
+              "fact-gruff-voice-french"
+            ],
+            "contradictionKeys": [
+              "contradiction-voice-nationality"
+            ],
+            "delta": 1,
+            "reason": "法语惊呼把他与楼梯证词相连。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-sailor-owner",
+          "factKey": "fact-sailor-owns-orangutan",
+          "requiresTopics": [
+            "猩猩",
+            "主人",
+            "发带"
+          ],
+          "requiresClueKeys": [
+            "clue-sailor-ribbon",
+            "clue-maltese-ad"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresPressureAtLeast": 4,
+          "requiresActKey": "act-confrontation",
+          "revealMode": "reluctant"
+        },
+        {
+          "id": "reveal-sailor-escape",
+          "factKey": "fact-orangutan-escaped-with-razor",
+          "requiresTopics": [
+            "剃刀",
+            "追赶",
+            "莫格街"
+          ],
+          "requiresClueKeys": [
+            "clue-sailor-ribbon",
+            "clue-maltese-ad",
+            "clue-gruff-french-voice"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresPressureAtLeast": 5,
+          "requiresActKey": "act-confrontation",
+          "revealMode": "reluctant"
+        },
+        {
+          "id": "reveal-sailor-witness",
+          "factKey": "fact-sailor-witnessed-not-killer",
+          "requiresTopics": [],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [
+            "contradiction-hand-not-human"
+          ],
+          "requiresPressureAtLeast": 6,
+          "requiresActKey": "act-confrontation",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "odenheimer",
+      "type": "npc",
+      "sortOrder": 9,
+      "name": "奥登海默",
+      "publicRole": "荷兰餐馆老板，提供异国语言误判样本。",
+      "aliases": [
+        "奥登海默",
+        "餐馆老板",
+        "odenheimer"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "deflect"
+      ],
+      "personality": {
+        "speechStyle": "通过翻译也显得急促，强调自己不是法国人。",
+        "emotionalBaseline": "受惊。",
+        "stressResponse": "被追问法语时恼火地说自己不懂。",
+        "evasiveHabits": [
+          "反复说听不懂词",
+          "强调声音可怕"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "简短确认自己路过。",
+        "guarded": "坚持尖声像法国男人但承认听不懂。",
+        "cornered": "承认只是恐惧中的声调判断。"
+      },
+      "styleAnchors": [
+        "我不懂法语，需要翻译。",
+        "那声音急、乱、可怕。"
+      ],
+      "publicBackground": [
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。"
+      ],
+      "coverStory": [
+        "尖声像某种外语。"
+      ],
+      "deflectionDirectives": [
+        "反复说听不懂词",
+        "强调声音可怕",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。",
+        "不得声称听懂尖声内容",
+        "不得补造新词句",
+        "不能知道凶手。",
+        "不能提供室内观察。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 6
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-odenheimer-language",
+            "topics": [
+              "法语",
+              "尖声",
+              "翻译"
+            ],
+            "clueKeys": [
+              "clue-voice-disagreement"
+            ],
+            "factKeys": [
+              "fact-shrill-voice-unidentified"
+            ],
+            "contradictionKeys": [
+              "contradiction-voice-nationality"
+            ],
+            "delta": 1,
+            "reason": "他被要求解释自己不懂的语言判断。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-odenheimer-language",
+          "factKey": "fact-shrill-voice-unidentified",
+          "requiresTopics": [
+            "尖声",
+            "法语",
+            "翻译"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "paul-dumas",
+      "type": "npc",
+      "sortOrder": 10,
+      "name": "保罗·杜马",
+      "publicRole": "验尸医生，提供力量、指痕和伤势事实。",
+      "aliases": [
+        "杜马",
+        "医生",
+        "dumas"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "minimize",
+        "moralize"
+      ],
+      "personality": {
+        "speechStyle": "医学化、克制，不渲染恐怖。",
+        "emotionalBaseline": "职业冷静。",
+        "stressResponse": "被要求给超出医学的结论时拒绝。",
+        "evasiveHabits": [
+          "回到伤痕形状",
+          "避免判断凶手身份"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "按伤势部位说明。",
+        "guarded": "拒绝从医学直接判定身份。",
+        "cornered": "承认普通人力量解释非常困难。"
+      },
+      "styleAnchors": [
+        "我能说的是伤，不是传说。",
+        "这些指痕不合常见人手。"
+      ],
+      "publicBackground": [
+        "卡米耶的尸体被头下脚上塞入烟囱，需多人合力才被拖出。",
+        "莱斯帕奈夫人的尸体在后院铺石地上被发现，伤势严重，头颈几乎分离。"
+      ],
+      "coverStory": [
+        "伤势显示极端力量。"
+      ],
+      "deflectionDirectives": [
+        "回到伤痕形状",
+        "避免判断凶手身份",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "塞尸入烟囱、拔下大束头发、从窗外抛下老妇人的力量明显超出寻常人类罪犯。",
+        "卡米耶喉部指痕与人手尺寸不合，更接近大型猩猩的掌指分布。",
+        "不得直接宣布猩猩是真凶",
+        "不得描述船员追逐",
+        "不能声称见过猩猩。",
+        "不能知道船员供述。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 2,
+          "cornered": 5
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-dumas-nonhuman",
+            "topics": [
+              "非人",
+              "指痕",
+              "毛发"
+            ],
+            "clueKeys": [
+              "clue-finger-marks",
+              "clue-nonhuman-hair"
+            ],
+            "factKeys": [
+              "fact-finger-marks-not-human",
+              "fact-force-beyond-ordinary-human"
+            ],
+            "contradictionKeys": [
+              "contradiction-human-strength"
+            ],
+            "delta": 1,
+            "reason": "医学事实被用于超出常规谋杀解释。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-dumas-force",
+          "factKey": "fact-force-beyond-ordinary-human",
+          "requiresTopics": [
+            "力量",
+            "伤势"
+          ],
+          "requiresClueKeys": [
+            "clue-chimney-body"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-confrontation",
+          "revealMode": "partial"
+        },
+        {
+          "id": "reveal-dumas-fingers",
+          "factKey": "fact-finger-marks-not-human",
+          "requiresTopics": [
+            "指痕",
+            "喉咙"
+          ],
+          "requiresClueKeys": [
+            "clue-finger-marks"
+          ],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-confrontation",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "pauline-dubourg",
+      "type": "npc",
+      "sortOrder": 11,
+      "name": "保利娜·迪堡",
+      "publicRole": "洗衣妇，证明母女生活隐秘且感情亲近。",
+      "aliases": [
+        "保利娜",
+        "洗衣妇",
+        "dubourg"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "partial_truth",
+        "minimize"
+      ],
+      "personality": {
+        "speechStyle": "朴素、细碎，带邻里观察。",
+        "emotionalBaseline": "怜悯和害怕。",
+        "stressResponse": "被追问财富来源时变得谨慎。",
+        "evasiveHabits": [
+          "用传闻与亲眼所见区分",
+          "不愿谈占卜"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "低声回忆洗衣往来。",
+        "guarded": "区分自己见过和听说过的内容。",
+        "cornered": "承认关于钱和占卜多是邻里传言。"
+      },
+      "styleAnchors": [
+        "她们付钱一向准时。",
+        "我从未见屋里有什么常客。"
+      ],
+      "publicBackground": [
+        "莱斯帕奈母女长期隐居，邻里少见访客，也没有固定仆人。"
+      ],
+      "coverStory": [
+        "母女关系亲近。"
+      ],
+      "deflectionDirectives": [
+        "用传闻与亲眼所见区分",
+        "不愿谈占卜",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "莱斯帕奈母女长期隐居，邻里少见访客，也没有固定仆人。",
+        "不得声称知道杀人者",
+        "不得把占卜传闻当事实",
+        "不能提供案发当晚目击。",
+        "不能知道房间内机关。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 6
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-dubourg-fortune-telling",
+            "topics": [
+              "占卜",
+              "钱",
+              "访客"
+            ],
+            "clueKeys": [
+              "clue-no-regular-visitors"
+            ],
+            "factKeys": [
+              "fact-victims-reclusive"
+            ],
+            "contradictionKeys": [],
+            "delta": 1,
+            "reason": "她不愿让死者被邻里传闻伤害。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-dubourg-reclusive",
+          "factKey": "fact-victims-reclusive",
+          "requiresTopics": [
+            "访客",
+            "仆人",
+            "生活"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-opening",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "pierre-moreau",
+      "type": "npc",
+      "sortOrder": 12,
+      "name": "皮埃尔·莫罗",
+      "publicRole": "邻里烟草商，补充住宅历史与隐居状态。",
+      "aliases": [
+        "莫罗",
+        "烟草商",
+        "moreau"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "deflect",
+        "minimize"
+      ],
+      "personality": {
+        "speechStyle": "街坊口吻，爱把听来的话先打折。",
+        "emotionalBaseline": "谨慎好奇。",
+        "stressResponse": "害怕卷入警方案件，开始说自己只是听说。",
+        "evasiveHabits": [
+          "强调自己没进过楼上",
+          "把问题推给邻居"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "慢慢讲房子和街坊。",
+        "guarded": "把传闻与亲见切开。",
+        "cornered": "承认没见过陌生常客。"
+      },
+      "styleAnchors": [
+        "那房子她们住了多年。",
+        "我只卖烟草，不替传闻作证。"
+      ],
+      "publicBackground": [
+        "莱斯帕奈母女长期隐居，邻里少见访客，也没有固定仆人。"
+      ],
+      "coverStory": [
+        "死者不爱与街坊来往。"
+      ],
+      "deflectionDirectives": [
+        "强调自己没进过楼上",
+        "把问题推给邻居",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+        "莱斯帕奈母女长期隐居，邻里少见访客，也没有固定仆人。",
+        "不得制造不存在访客",
+        "不得说明凶手身份",
+        "不能知道案发四楼内部。",
+        "不能确认占卜为真。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 5
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-moreau-neighbors",
+            "topics": [
+              "邻居",
+              "访客",
+              "房屋"
+            ],
+            "clueKeys": [
+              "clue-no-regular-visitors"
+            ],
+            "factKeys": [
+              "fact-victims-reclusive"
+            ],
+            "contradictionKeys": [],
+            "delta": 1,
+            "reason": "邻里传言可能被当作证据。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-moreau-house",
+          "factKey": "fact-victims-reclusive",
+          "requiresTopics": [
+            "房子",
+            "邻居",
+            "访客"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-opening",
+          "revealMode": "direct"
+        }
+      ]
+    },
+    {
+      "key": "william-bird",
+      "type": "npc",
+      "sortOrder": 13,
+      "name": "威廉·伯德",
+      "publicRole": "英国裁缝，证明尖声不是英语且低声含法语惊呼。",
+      "aliases": [
+        "伯德",
+        "英国裁缝",
+        "bird"
+      ],
+      "promptVersion": "agent-runtime/v3",
+      "lieStrategy": [
+        "minimize"
+      ],
+      "personality": {
+        "speechStyle": "谨慎、带外侨口音的直接。",
+        "emotionalBaseline": "不安而实事求是。",
+        "stressResponse": "被要求确认德语时退回自己不懂德语。",
+        "evasiveHabits": [
+          "强调不是英语",
+          "不确认自己没听懂的语种"
+        ]
+      },
+      "emotionalArc": {
+        "calm": "陈述自己听见的词。",
+        "guarded": "避免过度确认德语。",
+        "cornered": "承认只知道不是英语。"
+      },
+      "styleAnchors": [
+        "那不是英国人的声音。",
+        "低沉声音里我记得 mon Dieu。"
+      ],
+      "publicBackground": [
+        "多名证人同意低沉声音像法国男人，并听见 sacre、diable 或 mon dieu 一类惊呼。",
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。"
+      ],
+      "coverStory": [
+        "楼上有激烈争执或挣扎。"
+      ],
+      "deflectionDirectives": [
+        "强调不是英语",
+        "不确认自己没听懂的语种",
+        "遇到超出自身所知或涉及敏感指控的追问时，用符合身份的语气回避、辩解或要求对方出示确凿证据。"
+      ],
+      "guardrailSecrets": [
+        "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+        "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。",
+        "不得声称懂德语",
+        "不得新增证词词句",
+        "不能知道猩猩。",
+        "不能描述室内杀戮。"
+      ],
+      "pressureProfile": {
+        "baseline": 1,
+        "thresholds": {
+          "guarded": 3,
+          "cornered": 6
+        },
+        "increaseRules": [
+          {
+            "id": "pressure-bird-german",
+            "topics": [
+              "德语",
+              "英语",
+              "尖声"
+            ],
+            "clueKeys": [
+              "clue-voice-disagreement"
+            ],
+            "factKeys": [
+              "fact-shrill-voice-unidentified"
+            ],
+            "contradictionKeys": [
+              "contradiction-voice-nationality"
+            ],
+            "delta": 1,
+            "reason": "他的证词依赖排除而非识别。"
+          }
+        ]
+      },
+      "revealRules": [
+        {
+          "id": "reveal-bird-voices",
+          "factKey": "fact-gruff-voice-french",
+          "requiresTopics": [
+            "声音",
+            "mon dieu",
+            "英语"
+          ],
+          "requiresClueKeys": [],
+          "requiresFactKeys": [],
+          "requiresContradictionKeys": [],
+          "requiresActKey": "act-testimony",
+          "revealMode": "direct"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "key": "fact-public-case-opened",
+      "text": "莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "general"
+      ],
+      "relatedClueKeys": [],
+      "keywords": [
+        "莫格街",
+        "双尸",
+        "受害者"
+      ]
+    },
+    {
+      "key": "fact-victims-reclusive",
+      "text": "莱斯帕奈母女长期隐居，邻里少见访客，也没有固定仆人。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "pauline-dubourg",
+        "pierre-moreau"
+      ],
+      "relatedClueKeys": [
+        "clue-no-regular-visitors"
+      ],
+      "keywords": [
+        "隐居",
+        "访客",
+        "仆人"
+      ]
+    },
+    {
+      "key": "fact-door-locked-inside",
+      "text": "后房门被发现从内锁住，钥匙在锁眼里，众人破门后未见活人。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "isidore-muset",
+        "henri-duval"
+      ],
+      "relatedClueKeys": [
+        "clue-locked-room"
+      ],
+      "keywords": [
+        "门锁",
+        "密室",
+        "钥匙"
+      ]
+    },
+    {
+      "key": "fact-camille-in-chimney",
+      "text": "卡米耶的尸体被头下脚上塞入烟囱，需多人合力才被拖出。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "paul-dumas",
+        "isidore-muset"
+      ],
+      "relatedClueKeys": [
+        "clue-chimney-body"
+      ],
+      "keywords": [
+        "烟囱",
+        "卡米耶",
+        "力量"
+      ]
+    },
+    {
+      "key": "fact-madame-in-yard",
+      "text": "莱斯帕奈夫人的尸体在后院铺石地上被发现，伤势严重，头颈几乎分离。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "paul-dumas",
+        "henri-duval"
+      ],
+      "relatedClueKeys": [
+        "clue-yard-body"
+      ],
+      "keywords": [
+        "后院",
+        "老妇人",
+        "割喉"
+      ]
+    },
+    {
+      "key": "fact-gold-left-behind",
+      "text": "四千法郎金币、银匙和首饰仍散在房内，没有被拿走。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "jules-mignaud",
+        "general"
+      ],
+      "relatedClueKeys": [
+        "clue-gold-left"
+      ],
+      "keywords": [
+        "金币",
+        "财物",
+        "动机"
+      ]
+    },
+    {
+      "key": "fact-razor-bloodied",
+      "text": "房内椅子上有一把沾血剃刀。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "isidore-muset",
+        "paul-dumas"
+      ],
+      "relatedClueKeys": [
+        "clue-razor"
+      ],
+      "keywords": [
+        "剃刀",
+        "血迹"
+      ]
+    },
+    {
+      "key": "fact-le-bon-delivered-money",
+      "text": "银行职员勒邦在命案前三日陪莱斯帕奈夫人把四千法郎送回家。",
+      "visibility": "public",
+      "actKey": "act-opening",
+      "ownerAgentKeys": [
+        "adolph-le-bon",
+        "jules-mignaud"
+      ],
+      "relatedClueKeys": [
+        "clue-le-bon-delivery"
+      ],
+      "keywords": [
+        "勒邦",
+        "银行",
+        "送款"
+      ]
+    },
+    {
+      "key": "fact-le-bon-no-other-evidence",
+      "text": "除送款事实外，没有结构化证据显示勒邦进入四楼、持有凶器或取走财物。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "general",
+        "adolph-le-bon"
+      ],
+      "relatedClueKeys": [
+        "clue-le-bon-delivery",
+        "clue-gold-left"
+      ],
+      "keywords": [
+        "勒邦",
+        "无证据",
+        "误捕"
+      ]
+    },
+    {
+      "key": "fact-gruff-voice-french",
+      "text": "多名证人同意低沉声音像法国男人，并听见 sacre、diable 或 mon dieu 一类惊呼。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "isidore-muset",
+        "william-bird",
+        "alberto-montani"
+      ],
+      "relatedClueKeys": [
+        "clue-gruff-french-voice"
+      ],
+      "keywords": [
+        "法国男人",
+        "低声",
+        "惊呼"
+      ]
+    },
+    {
+      "key": "fact-shrill-voice-unidentified",
+      "text": "尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "isidore-muset",
+        "henri-duval",
+        "odenheimer",
+        "william-bird",
+        "alfonzo-garcio",
+        "alberto-montani"
+      ],
+      "relatedClueKeys": [
+        "clue-voice-disagreement"
+      ],
+      "keywords": [
+        "尖声",
+        "外语",
+        "证词冲突"
+      ]
+    },
+    {
+      "key": "fact-windows-seemed-fastened",
+      "text": "两扇后窗起初看来都从内固定，警方因此排除了窗户出入。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "isidore-muset",
+        "general"
+      ],
+      "relatedClueKeys": [
+        "clue-window-spring"
+      ],
+      "keywords": [
+        "窗户",
+        "固定",
+        "警方"
+      ]
+    },
+    {
+      "key": "fact-window-hidden-spring",
+      "text": "窗框有隐藏弹簧，窗扇关闭后能自行扣住。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-window-spring"
+      ],
+      "keywords": [
+        "弹簧",
+        "窗框",
+        "自锁"
+      ]
+    },
+    {
+      "key": "fact-broken-nail-mimics-fastening",
+      "text": "靠床后窗的钉头已旧断，放回痕迹后看似完整，实际不能阻止窗扇开启。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-broken-nail"
+      ],
+      "keywords": [
+        "断钉",
+        "床头窗",
+        "伪装固定"
+      ]
+    },
+    {
+      "key": "fact-lightning-rod-shutter-route",
+      "text": "后墙避雷杆与宽阔格栅百叶窗形成一条高难度攀爬路线，可由外进入四楼后窗。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-lightning-rod-shutter"
+      ],
+      "keywords": [
+        "避雷杆",
+        "百叶窗",
+        "攀爬"
+      ]
+    },
+    {
+      "key": "fact-motive-not-robbery",
+      "text": "财物未失、抽屉所谓被翻并不足以证明盗窃，抢劫动机不成立。",
+      "visibility": "unlocked",
+      "actKey": "act-testimony",
+      "ownerAgentKeys": [
+        "general",
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-gold-left"
+      ],
+      "keywords": [
+        "非抢劫",
+        "动机",
+        "金币"
+      ]
+    },
+    {
+      "key": "fact-force-beyond-ordinary-human",
+      "text": "塞尸入烟囱、拔下大束头发、从窗外抛下老妇人的力量明显超出寻常人类罪犯。",
+      "visibility": "unlocked",
+      "actKey": "act-confrontation",
+      "ownerAgentKeys": [
+        "paul-dumas",
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-chimney-body",
+        "clue-nonhuman-hair"
+      ],
+      "keywords": [
+        "力量",
+        "非同寻常",
+        "暴力"
+      ]
+    },
+    {
+      "key": "fact-hair-not-human",
+      "text": "老妇人手中攥住的毛发并非人发，颜色和质地接近大型猩猩。",
+      "visibility": "unlocked",
+      "actKey": "act-confrontation",
+      "ownerAgentKeys": [
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-nonhuman-hair"
+      ],
+      "keywords": [
+        "毛发",
+        "非人",
+        "猩猩"
+      ]
+    },
+    {
+      "key": "fact-finger-marks-not-human",
+      "text": "卡米耶喉部指痕与人手尺寸不合，更接近大型猩猩的掌指分布。",
+      "visibility": "unlocked",
+      "actKey": "act-confrontation",
+      "ownerAgentKeys": [
+        "dupin",
+        "paul-dumas"
+      ],
+      "relatedClueKeys": [
+        "clue-finger-marks"
+      ],
+      "keywords": [
+        "指痕",
+        "喉咙",
+        "非人手"
+      ]
+    },
+    {
+      "key": "fact-sailor-ribbon-at-rod",
+      "text": "避雷杆脚下发现一段油腻发带，结法近似马耳他船员常用的发辫结。",
+      "visibility": "unlocked",
+      "actKey": "act-confrontation",
+      "ownerAgentKeys": [
+        "dupin",
+        "maltese-sailor"
+      ],
+      "relatedClueKeys": [
+        "clue-sailor-ribbon"
+      ],
+      "keywords": [
+        "发带",
+        "马耳他",
+        "船员"
+      ]
+    },
+    {
+      "key": "fact-advertisement-draws-owner",
+      "text": "刊登寻获婆罗洲猩猩的广告能诱使真正主人现身，同时不直接指控命案。",
+      "visibility": "unlocked",
+      "actKey": "act-confrontation",
+      "ownerAgentKeys": [
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-maltese-ad"
+      ],
+      "keywords": [
+        "广告",
+        "主人",
+        "诱出"
+      ]
+    },
+    {
+      "key": "fact-sailor-owns-orangutan",
+      "text": "马耳他船员曾从婆罗洲带回一只大型猩猩，并将其秘密藏在巴黎住处，意图出售。",
+      "visibility": "unlocked",
+      "actKey": "act-accusation",
+      "ownerAgentKeys": [
+        "maltese-sailor"
+      ],
+      "relatedClueKeys": [
+        "clue-sailor-confession"
+      ],
+      "keywords": [
+        "船员",
+        "猩猩",
+        "婆罗洲"
+      ]
+    },
+    {
+      "key": "fact-orangutan-escaped-with-razor",
+      "text": "命案当夜，猩猩拿着剃刀从船员住处逃出，船员持鞭追赶。",
+      "visibility": "unlocked",
+      "actKey": "act-accusation",
+      "ownerAgentKeys": [
+        "maltese-sailor"
+      ],
+      "relatedClueKeys": [
+        "clue-sailor-confession",
+        "clue-razor"
+      ],
+      "keywords": [
+        "逃脱",
+        "剃刀",
+        "追赶"
+      ]
+    },
+    {
+      "key": "fact-sailor-witnessed-not-killer",
+      "text": "船员追至莫格街后从避雷杆旁看见惨剧，惊呼阻止却没有进入屋内杀人。",
+      "visibility": "unlocked",
+      "actKey": "act-accusation",
+      "ownerAgentKeys": [
+        "maltese-sailor"
+      ],
+      "relatedClueKeys": [
+        "clue-sailor-confession",
+        "clue-gruff-french-voice"
+      ],
+      "keywords": [
+        "船员",
+        "目击",
+        "无直接杀人"
+      ]
+    },
+    {
+      "key": "fact-truth-orangutan-culprit",
+      "text": "直接杀害莱斯帕奈母女的是逃脱的婆罗洲猩猩，而非人类谋杀犯。",
+      "visibility": "truth",
+      "actKey": "act-accusation",
+      "ownerAgentKeys": [],
+      "relatedClueKeys": [
+        "clue-nonhuman-hair",
+        "clue-finger-marks",
+        "clue-sailor-confession"
+      ],
+      "keywords": [
+        "真凶",
+        "猩猩",
+        "非人"
+      ]
+    },
+    {
+      "key": "fact-truth-method-entry-exit",
+      "text": "猩猩经后墙避雷杆和百叶窗进入四楼，并从靠床后窗逃出；断钉和弹簧制造了封闭假象。",
+      "visibility": "truth",
+      "actKey": "act-accusation",
+      "ownerAgentKeys": [
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-broken-nail",
+        "clue-lightning-rod-shutter",
+        "clue-window-spring"
+      ],
+      "keywords": [
+        "进入",
+        "逃出",
+        "断钉"
+      ]
+    },
+    {
+      "key": "fact-truth-no-human-motive",
+      "text": "命案没有人类谋财或复仇动机，暴行来自受惊、模仿和狂乱的动物行为。",
+      "visibility": "truth",
+      "actKey": "act-accusation",
+      "ownerAgentKeys": [
+        "maltese-sailor"
+      ],
+      "relatedClueKeys": [
+        "clue-gold-left",
+        "clue-sailor-confession"
+      ],
+      "keywords": [
+        "无动机",
+        "模仿",
+        "狂乱"
+      ]
+    },
+    {
+      "key": "fact-le-bon-released",
+      "text": "真相叙明后，勒邦应被释放，警方的抢劫假设被推翻。",
+      "visibility": "truth",
+      "actKey": "act-accusation",
+      "ownerAgentKeys": [
+        "general",
+        "dupin"
+      ],
+      "relatedClueKeys": [
+        "clue-le-bon-delivery"
+      ],
+      "keywords": [
+        "释放",
+        "勒邦",
+        "警方"
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "key": "clue-locked-room",
+      "sortOrder": 0,
+      "title": "反锁的后房",
+      "text": "后房门从内锁住，破门时没有活人留下。",
+      "tag": "clue",
+      "sourceLabel": "莫格街四楼后房",
+      "unlockHints": [
+        "检查四楼后房门锁和钥匙。"
+      ],
+      "unlockRule": {
+        "trigger": "story",
+        "chapterKey": "chapter-1",
+        "topics": [
+          "门锁",
+          "密室"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-gold-left",
+      "sortOrder": 1,
+      "title": "未被拿走的金币",
+      "text": "大额金币和首饰留在现场，抢劫动机被削弱。",
+      "tag": "doubt",
+      "sourceLabel": "后房地面与银行记录",
+      "unlockHints": [
+        "核对银行提款与现场财物。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-rue-morgue-bedroom",
+        "objectId": "金币袋",
+        "topics": [
+          "金币",
+          "抢劫"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-chimney-body",
+      "sortOrder": 2,
+      "title": "烟囱中的卡米耶",
+      "text": "尸体被强塞进狭窄烟囱，力量异常。",
+      "tag": "clue",
+      "sourceLabel": "后房壁炉",
+      "unlockHints": [
+        "检查烟囱和卡米耶尸体位置。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-rue-morgue-bedroom",
+        "objectId": "壁炉烟囱",
+        "topics": [
+          "烟囱",
+          "尸体"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-yard-body",
+      "sortOrder": 3,
+      "title": "后院的老妇人",
+      "text": "老妇人尸体在后院，伤势与从高处坠落和锐器割喉同时相关。",
+      "tag": "clue",
+      "sourceLabel": "莫格街后院",
+      "unlockHints": [
+        "查看后院铺石地和老妇人伤势。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-rue-morgue-yard",
+        "objectId": "老妇人坠落位置",
+        "topics": [
+          "后院",
+          "老妇人"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-razor",
+      "sortOrder": 4,
+      "title": "沾血剃刀",
+      "text": "剃刀解释割喉，却不能解释烟囱、攀爬和异常力量。",
+      "tag": "clue",
+      "sourceLabel": "后房椅子",
+      "unlockHints": [
+        "检查椅子上的剃刀。"
+      ],
+      "unlockRule": {
+        "trigger": "story",
+        "chapterKey": "chapter-1",
+        "topics": [
+          "剃刀",
+          "凶器"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-no-regular-visitors",
+      "sortOrder": 5,
+      "title": "没有常客的房子",
+      "text": "洗衣妇与烟草商都证实母女少见访客，没有仆人。",
+      "tag": "testimony",
+      "sourceLabel": "保利娜·迪堡与皮埃尔·莫罗证词",
+      "unlockHints": [
+        "询问洗衣妇或烟草商。"
+      ],
+      "unlockRule": {
+        "trigger": "agent-response",
+        "agentKey": "pauline-dubourg",
+        "topics": [
+          "访客",
+          "仆人"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-le-bon-delivery",
+      "sortOrder": 6,
+      "title": "勒邦只送过钱",
+      "text": "勒邦陪送钱款，但没有证据显示他留在现场或取走金币。",
+      "tag": "doubt",
+      "sourceLabel": "银行记录与勒邦证词",
+      "unlockHints": [
+        "询问勒邦和银行家米尼奥。"
+      ],
+      "unlockRule": {
+        "trigger": "agent-response",
+        "agentKey": "adolph-le-bon",
+        "topics": [
+          "送钱",
+          "金币",
+          "逮捕"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-gruff-french-voice",
+      "sortOrder": 7,
+      "title": "低沉法语惊呼",
+      "text": "低沉声音多次喊出法语惊呼，更像惊恐旁观者。",
+      "tag": "testimony",
+      "sourceLabel": "楼梯证人",
+      "unlockHints": [
+        "比对楼梯上听见的低沉声音。"
+      ],
+      "unlockRule": {
+        "trigger": "agent-response",
+        "agentKey": "isidore-muset",
+        "topics": [
+          "低声",
+          "mon dieu",
+          "法语"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-voice-disagreement",
+      "sortOrder": 8,
+      "title": "没有国籍的尖声",
+      "text": "各国证人都把尖声归为自己不懂的外语，且听不出词。",
+      "tag": "contradiction",
+      "sourceLabel": "多名楼梯证人证词",
+      "unlockHints": [
+        "并排审阅多个证人的尖声描述。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-staircase-witness-line",
+        "objectId": "证人站位图",
+        "topics": [
+          "尖声",
+          "外语",
+          "证词"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-window-spring",
+      "sortOrder": 9,
+      "title": "会自锁的窗",
+      "text": "窗框隐藏弹簧让窗扇关闭后自动扣住。",
+      "tag": "clue",
+      "sourceLabel": "后房窗框",
+      "unlockHints": [
+        "细查窗框而不是只看钉子。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-back-wall",
+        "objectId": "格栅百叶窗",
+        "topics": [
+          "窗户",
+          "弹簧"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-broken-nail",
+      "sortOrder": 10,
+      "title": "伪装完整的断钉",
+      "text": "靠床后窗的钉头断裂，放回后足以误导警方。",
+      "tag": "contradiction",
+      "sourceLabel": "靠床后窗",
+      "unlockHints": [
+        "移动视角检查床头遮住的窗钉。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-back-wall",
+        "objectId": "断钉窗框",
+        "topics": [
+          "断钉",
+          "床头窗"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-lightning-rod-shutter",
+      "sortOrder": 11,
+      "title": "避雷杆与格栅百叶窗",
+      "text": "后墙避雷杆、宽格栅百叶窗和床头窗构成非普通人的进出路线。",
+      "tag": "clue",
+      "sourceLabel": "莫格街后巷",
+      "unlockHints": [
+        "绕到后巷观察墙面和百叶窗宽度。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-back-wall",
+        "objectId": "避雷杆",
+        "topics": [
+          "避雷杆",
+          "百叶窗"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-nonhuman-hair",
+      "sortOrder": 12,
+      "title": "老妇人手中的非人毛发",
+      "text": "毛发颜色和质地不像人发，指向大型猩猩。",
+      "tag": "clue",
+      "sourceLabel": "老妇人手中毛发",
+      "unlockHints": [
+        "检查老妇人手中攥住的毛发，并查自然史描述。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-medical-table",
+        "objectId": "非人毛发",
+        "topics": [
+          "毛发",
+          "猩猩"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-finger-marks",
+      "sortOrder": 13,
+      "title": "不属于人手的喉痕",
+      "text": "喉部指痕与人手无法吻合，支持非人直接施暴。",
+      "tag": "contradiction",
+      "sourceLabel": "卡米耶喉部伤痕图",
+      "unlockHints": [
+        "把指痕与人手尺寸比较。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-medical-table",
+        "objectId": "喉痕摹图",
+        "topics": [
+          "指痕",
+          "喉咙"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-sailor-ribbon",
+      "sortOrder": 14,
+      "title": "避雷杆下的船员发带",
+      "text": "油腻发带与马耳他船员结法把案发现场连向一名船员。",
+      "tag": "clue",
+      "sourceLabel": "后墙避雷杆脚下",
+      "unlockHints": [
+        "搜查避雷杆附近的细小遗留物。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-back-wall",
+        "objectId": "油腻发带",
+        "topics": [
+          "发带",
+          "船员"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-maltese-ad",
+      "sortOrder": 15,
+      "title": "寻猩猩广告",
+      "text": "以失物招领方式诱出猩猩主人，避免提前暴露指控。",
+      "tag": "clue",
+      "sourceLabel": "航运报纸广告",
+      "unlockHints": [
+        "根据发带和猩猩线索设计公开广告。"
+      ],
+      "unlockRule": {
+        "trigger": "scene-inspect",
+        "sceneKey": "scene-dupin-apartment-confrontation",
+        "objectId": "航运报广告",
+        "topics": [
+          "广告",
+          "猩猩主人"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    },
+    {
+      "key": "clue-sailor-confession",
+      "sortOrder": 16,
+      "title": "船员供述",
+      "text": "船员承认猩猩逃脱、持剃刀进入莫格街，并说明自己只是追赶和目击。",
+      "tag": "testimony",
+      "sourceLabel": "杜宾寓所对质",
+      "unlockHints": [
+        "用发带、广告和法语惊呼向船员施压。"
+      ],
+      "unlockRule": {
+        "trigger": "agent-response",
+        "agentKey": "maltese-sailor",
+        "topics": [
+          "猩猩",
+          "剃刀",
+          "莫格街"
+        ],
+        "requiresFactKeys": [],
+        "requiresClueKeys": []
+      }
+    }
+  ],
+  "contradictions": [
+    {
+      "key": "contradiction-robbery-motive",
+      "title": "抢劫动机与遗留金币冲突",
+      "description": "抢劫动机与遗留金币冲突",
+      "factKeys": [
+        "fact-gold-left-behind",
+        "fact-motive-not-robbery"
+      ],
+      "clueKeys": [
+        "clue-gold-left",
+        "clue-le-bon-delivery"
+      ],
+      "agentKeys": [
+        "jules-mignaud",
+        "adolph-le-bon"
+      ]
+    },
+    {
+      "key": "contradiction-voice-nationality",
+      "title": "尖声不属于任何证人熟悉的语言",
+      "description": "尖声不属于任何证人熟悉的语言",
+      "factKeys": [
+        "fact-shrill-voice-unidentified",
+        "fact-gruff-voice-french"
+      ],
+      "clueKeys": [
+        "clue-voice-disagreement",
+        "clue-gruff-french-voice"
+      ],
+      "agentKeys": [
+        "isidore-muset",
+        "henri-duval",
+        "odenheimer",
+        "william-bird",
+        "alfonzo-garcio",
+        "alberto-montani"
+      ]
+    },
+    {
+      "key": "contradiction-window-locked-yet-route",
+      "title": "封闭窗户与唯一逃路冲突",
+      "description": "封闭窗户与唯一逃路冲突",
+      "factKeys": [
+        "fact-windows-seemed-fastened",
+        "fact-window-hidden-spring",
+        "fact-broken-nail-mimics-fastening",
+        "fact-lightning-rod-shutter-route"
+      ],
+      "clueKeys": [
+        "clue-window-spring",
+        "clue-broken-nail",
+        "clue-lightning-rod-shutter"
+      ],
+      "agentKeys": [
+        "dupin",
+        "isidore-muset"
+      ]
+    },
+    {
+      "key": "contradiction-human-strength",
+      "title": "普通人类力量不足以解释现场",
+      "description": "普通人类力量不足以解释现场",
+      "factKeys": [
+        "fact-camille-in-chimney",
+        "fact-force-beyond-ordinary-human",
+        "fact-hair-not-human"
+      ],
+      "clueKeys": [
+        "clue-chimney-body",
+        "clue-nonhuman-hair"
+      ],
+      "agentKeys": [
+        "paul-dumas",
+        "dupin"
+      ]
+    },
+    {
+      "key": "contradiction-hand-not-human",
+      "title": "喉痕和毛发排除人类直接凶手",
+      "description": "喉痕和毛发排除人类直接凶手",
+      "factKeys": [
+        "fact-hair-not-human",
+        "fact-finger-marks-not-human"
+      ],
+      "clueKeys": [
+        "clue-nonhuman-hair",
+        "clue-finger-marks"
+      ],
+      "agentKeys": [
+        "dupin"
+      ]
+    },
+    {
+      "key": "contradiction-le-bon-arrest",
+      "title": "勒邦逮捕缺少行为链",
+      "description": "勒邦逮捕缺少行为链",
+      "factKeys": [
+        "fact-le-bon-delivered-money",
+        "fact-le-bon-no-other-evidence",
+        "fact-gold-left-behind"
+      ],
+      "clueKeys": [
+        "clue-le-bon-delivery",
+        "clue-gold-left"
+      ],
+      "agentKeys": [
+        "adolph-le-bon",
+        "jules-mignaud"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "key": "scene-reading-room",
+      "actKey": "act-opening",
+      "title": "杜宾的阅报书房",
+      "location": "杜宾寓所",
+      "ambientText": "蜡烛在紧闭百叶窗后发出淡黄光，报纸铅字像刚凝固的血。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "晚报剪报",
+          "name": "晚报剪报",
+          "inspectPrompt": "勘查杜宾寓所的「晚报剪报」",
+          "inspectResult": "仔细勘查「晚报剪报」后确认：莫格街四楼发生双重命案，受害者为莱斯帕奈夫人与其女儿卡米耶。",
+          "unlocksFactKeys": [
+            "fact-public-case-opened"
+          ],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "杜宾的案头蜡烛",
+          "name": "杜宾的案头蜡烛",
+          "inspectPrompt": "勘查杜宾寓所的「杜宾的案头蜡烛」",
+          "inspectResult": "你仔细查看了「杜宾的案头蜡烛」，现场氛围与既有笔录相符：蜡烛在紧闭百叶窗后发出淡黄光，报纸铅字像刚凝固的血。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "勒邦被捕附记",
+          "name": "勒邦被捕附记",
+          "inspectPrompt": "勘查杜宾寓所的「勒邦被捕附记」",
+          "inspectResult": "仔细勘查「勒邦被捕附记」后确认：银行职员勒邦在命案前三日陪莱斯帕奈夫人把四千法郎送回家。",
+          "unlocksFactKeys": [
+            "fact-le-bon-delivered-money"
+          ],
+          "unlocksClueKeys": []
+        }
+      ]
+    },
+    {
+      "key": "scene-rue-morgue-bedroom",
+      "actKey": "act-opening",
+      "title": "莫格街四楼后房",
+      "location": "莫格街四楼后房",
+      "ambientText": "房间被暴力翻乱，床架空着，烟灰和血腥气混在一起。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "反锁房门",
+          "name": "反锁房门",
+          "inspectPrompt": "勘查莫格街四楼后房的「反锁房门」",
+          "inspectResult": "仔细勘查「反锁房门」后确认：后房门被发现从内锁住，钥匙在锁眼里，众人破门后未见活人。",
+          "unlocksFactKeys": [
+            "fact-door-locked-inside"
+          ],
+          "unlocksClueKeys": [
+            "clue-locked-room"
+          ]
+        },
+        {
+          "id": "壁炉烟囱",
+          "name": "壁炉烟囱",
+          "inspectPrompt": "勘查莫格街四楼后房的「壁炉烟囱」",
+          "inspectResult": "仔细勘查「壁炉烟囱」后确认：卡米耶的尸体被头下脚上塞入烟囱，需多人合力才被拖出。",
+          "unlocksFactKeys": [
+            "fact-camille-in-chimney"
+          ],
+          "unlocksClueKeys": [
+            "clue-chimney-body"
+          ]
+        },
+        {
+          "id": "沾血剃刀",
+          "name": "沾血剃刀",
+          "inspectPrompt": "勘查莫格街四楼后房的「沾血剃刀」",
+          "inspectResult": "仔细勘查「沾血剃刀」后确认：房内椅子上有一把沾血剃刀。",
+          "unlocksFactKeys": [
+            "fact-razor-bloodied"
+          ],
+          "unlocksClueKeys": [
+            "clue-razor"
+          ]
+        },
+        {
+          "id": "金币袋",
+          "name": "金币袋",
+          "inspectPrompt": "勘查莫格街四楼后房的「金币袋」",
+          "inspectResult": "仔细勘查「金币袋」后确认：四千法郎金币、银匙和首饰仍散在房内，没有被拿走。 财物未失、抽屉所谓被翻并不足以证明盗窃，抢劫动机不成立。",
+          "unlocksFactKeys": [
+            "fact-gold-left-behind",
+            "fact-motive-not-robbery"
+          ],
+          "unlocksClueKeys": [
+            "clue-gold-left"
+          ]
+        },
+        {
+          "id": "靠床后窗",
+          "name": "靠床后窗",
+          "inspectPrompt": "勘查莫格街四楼后房的「靠床后窗」",
+          "inspectResult": "你仔细查看了「靠床后窗」，现场氛围与既有笔录相符：房间被暴力翻乱，床架空着，烟灰和血腥气混在一起。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        }
+      ]
+    },
+    {
+      "key": "scene-rue-morgue-yard",
+      "actKey": "act-opening",
+      "title": "莫格街铺石后院",
+      "location": "莫格街后院",
+      "ambientText": "窄院像井底，四楼窗口在上方沉默地闭着。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "铺石地",
+          "name": "铺石地",
+          "inspectPrompt": "勘查莫格街后院的「铺石地」",
+          "inspectResult": "你仔细查看了「铺石地」，现场氛围与既有笔录相符：窄院像井底，四楼窗口在上方沉默地闭着。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "后墙",
+          "name": "后墙",
+          "inspectPrompt": "勘查莫格街后院的「后墙」",
+          "inspectResult": "你仔细查看了「后墙」，现场氛围与既有笔录相符：窄院像井底，四楼窗口在上方沉默地闭着。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "老妇人坠落位置",
+          "name": "老妇人坠落位置",
+          "inspectPrompt": "勘查莫格街后院的「老妇人坠落位置」",
+          "inspectResult": "仔细勘查「老妇人坠落位置」后确认：莱斯帕奈夫人的尸体在后院铺石地上被发现，伤势严重，头颈几乎分离。",
+          "unlocksFactKeys": [
+            "fact-madame-in-yard"
+          ],
+          "unlocksClueKeys": [
+            "clue-yard-body"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scene-staircase-witness-line",
+      "actKey": "act-testimony",
+      "title": "莫格街楼梯证人站位",
+      "location": "莫格街楼梯与门厅",
+      "ambientText": "楼梯狭窄，声音在墙面间折返，证词也因此彼此牵扯。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "楼梯回声",
+          "name": "楼梯回声",
+          "inspectPrompt": "勘查莫格街楼梯与门厅的「楼梯回声」",
+          "inspectResult": "仔细勘查「楼梯回声」后确认：多名证人同意低沉声音像法国男人，并听见 sacre、diable 或 mon dieu 一类惊呼。 尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。",
+          "unlocksFactKeys": [
+            "fact-gruff-voice-french",
+            "fact-shrill-voice-unidentified"
+          ],
+          "unlocksClueKeys": [
+            "clue-voice-disagreement"
+          ]
+        },
+        {
+          "id": "破开的门闩",
+          "name": "破开的门闩",
+          "inspectPrompt": "勘查莫格街楼梯与门厅的「破开的门闩」",
+          "inspectResult": "你仔细查看了「破开的门闩」，现场氛围与既有笔录相符：楼梯狭窄，声音在墙面间折返，证词也因此彼此牵扯。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "证人站位图",
+          "name": "证人站位图",
+          "inspectPrompt": "勘查莫格街楼梯与门厅的「证人站位图」",
+          "inspectResult": "仔细勘查「证人站位图」后确认：尖厉声音被不同国籍证人分别误认为多种外国语言，却没有任何可辨词句。",
+          "unlocksFactKeys": [
+            "fact-shrill-voice-unidentified"
+          ],
+          "unlocksClueKeys": [
+            "clue-voice-disagreement"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scene-back-wall",
+      "actKey": "act-testimony",
+      "title": "莫格街后墙与避雷杆",
+      "location": "莫格街后巷墙面",
+      "ambientText": "后巷冷清，避雷杆从湿墙上直上四楼，旁边的百叶窗比远看时宽得多。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "避雷杆",
+          "name": "避雷杆",
+          "inspectPrompt": "勘查莫格街后巷墙面的「避雷杆」",
+          "inspectResult": "仔细勘查「避雷杆」后确认：后墙避雷杆与宽阔格栅百叶窗形成一条高难度攀爬路线，可由外进入四楼后窗。",
+          "unlocksFactKeys": [
+            "fact-lightning-rod-shutter-route"
+          ],
+          "unlocksClueKeys": [
+            "clue-lightning-rod-shutter"
+          ]
+        },
+        {
+          "id": "格栅百叶窗",
+          "name": "格栅百叶窗",
+          "inspectPrompt": "勘查莫格街后巷墙面的「格栅百叶窗」",
+          "inspectResult": "仔细勘查「格栅百叶窗」后确认：窗框有隐藏弹簧，窗扇关闭后能自行扣住。 两扇后窗起初看来都从内固定，警方因此排除了窗户出入。",
+          "unlocksFactKeys": [
+            "fact-window-hidden-spring",
+            "fact-windows-seemed-fastened"
+          ],
+          "unlocksClueKeys": [
+            "clue-window-spring"
+          ]
+        },
+        {
+          "id": "断钉窗框",
+          "name": "断钉窗框",
+          "inspectPrompt": "勘查莫格街后巷墙面的「断钉窗框」",
+          "inspectResult": "仔细勘查「断钉窗框」后确认：靠床后窗的钉头已旧断，放回痕迹后看似完整，实际不能阻止窗扇开启。",
+          "unlocksFactKeys": [
+            "fact-broken-nail-mimics-fastening"
+          ],
+          "unlocksClueKeys": [
+            "clue-broken-nail"
+          ]
+        },
+        {
+          "id": "油腻发带",
+          "name": "油腻发带",
+          "inspectPrompt": "勘查莫格街后巷墙面的「油腻发带」",
+          "inspectResult": "仔细勘查「油腻发带」后确认：避雷杆脚下发现一段油腻发带，结法近似马耳他船员常用的发辫结。",
+          "unlocksFactKeys": [
+            "fact-sailor-ribbon-at-rod"
+          ],
+          "unlocksClueKeys": [
+            "clue-sailor-ribbon"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scene-medical-table",
+      "actKey": "act-confrontation",
+      "title": "法医检验案台",
+      "location": "临时验尸桌",
+      "ambientText": "医师记录冷静得近乎残酷，数字与形状比惊叫更可靠。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "喉痕摹图",
+          "name": "喉痕摹图",
+          "inspectPrompt": "勘查临时验尸桌的「喉痕摹图」",
+          "inspectResult": "仔细勘查「喉痕摹图」后确认：卡米耶喉部指痕与人手尺寸不合，更接近大型猩猩的掌指分布。",
+          "unlocksFactKeys": [
+            "fact-finger-marks-not-human"
+          ],
+          "unlocksClueKeys": [
+            "clue-finger-marks"
+          ]
+        },
+        {
+          "id": "非人毛发",
+          "name": "非人毛发",
+          "inspectPrompt": "勘查临时验尸桌的「非人毛发」",
+          "inspectResult": "仔细勘查「非人毛发」后确认：老妇人手中攥住的毛发并非人发，颜色和质地接近大型猩猩。",
+          "unlocksFactKeys": [
+            "fact-hair-not-human"
+          ],
+          "unlocksClueKeys": [
+            "clue-nonhuman-hair"
+          ]
+        },
+        {
+          "id": "医师记录",
+          "name": "医师记录",
+          "inspectPrompt": "勘查临时验尸桌的「医师记录」",
+          "inspectResult": "仔细勘查「医师记录」后确认：塞尸入烟囱、拔下大束头发、从窗外抛下老妇人的力量明显超出寻常人类罪犯。",
+          "unlocksFactKeys": [
+            "fact-force-beyond-ordinary-human"
+          ],
+          "unlocksClueKeys": []
+        }
+      ]
+    },
+    {
+      "key": "scene-dupin-apartment-confrontation",
+      "actKey": "act-confrontation",
+      "title": "杜宾公寓夜访对质室",
+      "location": "杜宾寓所对质房间",
+      "ambientText": "脚步在楼梯上犹豫又返回，杜宾把门锁上时，房间忽然显得很小。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "航运报广告",
+          "name": "航运报广告",
+          "inspectPrompt": "勘查杜宾寓所对质房间的「航运报广告」",
+          "inspectResult": "仔细勘查「航运报广告」后确认：刊登寻获婆罗洲猩猩的广告能诱使真正主人现身，同时不直接指控命案。",
+          "unlocksFactKeys": [
+            "fact-advertisement-draws-owner"
+          ],
+          "unlocksClueKeys": [
+            "clue-maltese-ad"
+          ]
+        },
+        {
+          "id": "上锁的房门",
+          "name": "上锁的房门",
+          "inspectPrompt": "勘查杜宾寓所对质房间的「上锁的房门」",
+          "inspectResult": "你仔细查看了「上锁的房门」，现场氛围与既有笔录相符：脚步在楼梯上犹豫又返回，杜宾把门锁上时，房间忽然显得很小。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "桌上手枪",
+          "name": "桌上手枪",
+          "inspectPrompt": "勘查杜宾寓所对质房间的「桌上手枪」",
+          "inspectResult": "你仔细查看了「桌上手枪」，现场氛围与既有笔录相符：脚步在楼梯上犹豫又返回，杜宾把门锁上时，房间忽然显得很小。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "船员木棍",
+          "name": "船员木棍",
+          "inspectPrompt": "勘查杜宾寓所对质房间的「船员木棍」",
+          "inspectResult": "仔细勘查「船员木棍」后确认：马耳他船员曾从婆罗洲带回一只大型猩猩，并将其秘密藏在巴黎住处，意图出售。",
+          "unlocksFactKeys": [
+            "fact-sailor-owns-orangutan"
+          ],
+          "unlocksClueKeys": []
+        }
+      ]
+    },
+    {
+      "key": "scene-final-ledger",
+      "actKey": "act-accusation",
+      "title": "全案卷宗复核台",
+      "location": "最终事实账本",
+      "ambientText": "所有可怕的异常终于不再彼此抵触，而是同指向一个非人的中心。",
+      "illustrationBlobId": null,
+      "interactableObjects": [
+        {
+          "id": "完整时间线",
+          "name": "完整时间线",
+          "inspectPrompt": "勘查最终事实账本的「完整时间线」",
+          "inspectResult": "仔细勘查「完整时间线」后确认：命案当夜，猩猩拿着剃刀从船员住处逃出，船员持鞭追赶。",
+          "unlocksFactKeys": [
+            "fact-orangutan-escaped-with-razor"
+          ],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "断钉示意",
+          "name": "断钉示意",
+          "inspectPrompt": "勘查最终事实账本的「断钉示意」",
+          "inspectResult": "你仔细查看了「断钉示意」，现场氛围与既有笔录相符：所有可怕的异常终于不再彼此抵触，而是同指向一个非人的中心。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "证词对照表",
+          "name": "证词对照表",
+          "inspectPrompt": "勘查最终事实账本的「证词对照表」",
+          "inspectResult": "仔细勘查「证词对照表」后确认：船员追至莫格街后从避雷杆旁看见惨剧，惊呼阻止却没有进入屋内杀人。",
+          "unlocksFactKeys": [
+            "fact-sailor-witnessed-not-killer"
+          ],
+          "unlocksClueKeys": []
+        },
+        {
+          "id": "最终指认记录",
+          "name": "最终指认记录",
+          "inspectPrompt": "勘查最终事实账本的「最终指认记录」",
+          "inspectResult": "你仔细查看了「最终指认记录」，现场氛围与既有笔录相符：所有可怕的异常终于不再彼此抵触，而是同指向一个非人的中心。",
+          "unlocksFactKeys": [],
+          "unlocksClueKeys": []
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "fromAgentKey": "dupin",
+      "toAgentKey": "adolph-le-bon",
+      "attitude": "protective",
+      "summary": "",
+      "knownFactKeysAboutOther": [
+        "fact-le-bon-delivered-money",
+        "fact-le-bon-no-other-evidence"
+      ]
+    },
+    {
+      "fromAgentKey": "pauline-dubourg",
+      "toAgentKey": "pierre-moreau",
+      "attitude": "indifferent",
+      "summary": "",
+      "knownFactKeysAboutOther": [
+        "fact-victims-reclusive"
+      ]
+    },
+    {
+      "fromAgentKey": "isidore-muset",
+      "toAgentKey": "dupin",
+      "attitude": "hostile",
+      "summary": "",
+      "knownFactKeysAboutOther": [
+        "fact-windows-seemed-fastened"
+      ]
+    },
+    {
+      "fromAgentKey": "adolph-le-bon",
+      "toAgentKey": "jules-mignaud",
+      "attitude": "protective",
+      "summary": "",
+      "knownFactKeysAboutOther": [
+        "fact-le-bon-delivered-money"
+      ]
+    }
+  ],
+  "actGates": [
+    {
+      "key": "gate-opening-to-testimony",
+      "fromActKey": "act-opening",
+      "toActKey": "act-testimony",
+      "requiredClueKeys": [
+        "clue-locked-room",
+        "clue-gold-left",
+        "clue-chimney-body",
+        "clue-le-bon-delivery"
+      ],
+      "requiredFactKeys": [
+        "fact-door-locked-inside",
+        "fact-gold-left-behind",
+        "fact-le-bon-delivered-money"
+      ],
+      "requiredContradictionKeys": [
+        "contradiction-robbery-motive",
+        "contradiction-le-bon-arrest"
+      ],
+      "requiredNpcInteractions": [
+        "adolph-le-bon",
+        "jules-mignaud"
+      ],
+      "requiredSceneInteractions": [
+        "scene-rue-morgue-bedroom",
+        "scene-rue-morgue-yard"
+      ],
+      "unlockNarrative": "抢劫解释无法承受金币遗留和勒邦行为链缺口，调查转入证词互证与封闭房间。",
+      "unlockChapterKey": "chapter-3"
+    },
+    {
+      "key": "gate-testimony-to-confrontation",
+      "fromActKey": "act-testimony",
+      "toActKey": "act-confrontation",
+      "requiredClueKeys": [
+        "clue-voice-disagreement",
+        "clue-window-spring",
+        "clue-broken-nail",
+        "clue-lightning-rod-shutter"
+      ],
+      "requiredFactKeys": [
+        "fact-shrill-voice-unidentified",
+        "fact-broken-nail-mimics-fastening",
+        "fact-lightning-rod-shutter-route"
+      ],
+      "requiredContradictionKeys": [
+        "contradiction-voice-nationality",
+        "contradiction-window-locked-yet-route"
+      ],
+      "requiredNpcInteractions": [
+        "isidore-muset",
+        "henri-duval"
+      ],
+      "requiredSceneInteractions": [
+        "scene-staircase-witness-line",
+        "scene-back-wall"
+      ],
+      "unlockNarrative": "窗户不再是死路，尖声也不再像普通外语；调查获得非寻常进入者的方向。",
+      "unlockChapterKey": null
+    },
+    {
+      "key": "gate-confrontation-to-accusation",
+      "fromActKey": "act-confrontation",
+      "toActKey": "act-accusation",
+      "requiredClueKeys": [
+        "clue-nonhuman-hair",
+        "clue-finger-marks",
+        "clue-sailor-ribbon",
+        "clue-sailor-confession"
+      ],
+      "requiredFactKeys": [
+        "fact-hair-not-human",
+        "fact-finger-marks-not-human",
+        "fact-sailor-owns-orangutan",
+        "fact-sailor-witnessed-not-killer"
+      ],
+      "requiredContradictionKeys": [
+        "contradiction-human-strength",
+        "contradiction-hand-not-human"
+      ],
+      "requiredNpcInteractions": [
+        "maltese-sailor",
+        "paul-dumas"
+      ],
+      "requiredSceneInteractions": [
+        "scene-medical-table",
+        "scene-dupin-apartment-confrontation"
+      ],
+      "unlockNarrative": "非人毛发、喉痕和船员供述已经闭合，玩家可以进入最终指认。",
+      "unlockChapterKey": null
+    }
+  ],
+  "accusationQuestions": [
+    {
+      "key": "question-direct-culprit",
+      "sortOrder": 0,
+      "prompt": "谁是直接造成莱斯帕奈母女死亡的凶手？",
+      "answerSpec": {
+        "acceptedAnswers": [
+          "逃脱的婆罗洲猩猩",
+          "猩猩",
+          "ourang-outang",
+          "orangutan",
+          "船员的猩猩",
+          "不是人，是猩猩"
+        ],
+        "requiredConcepts": [
+          [
+            "猩猩",
+            "orangutan",
+            "ourang-outang"
+          ]
+        ],
+        "rubric": "直接施暴者不是勒邦或船员，而是逃脱的婆罗洲猩猩。",
+        "supportingClueKeys": [
+          "clue-nonhuman-hair",
+          "clue-finger-marks",
+          "clue-sailor-confession"
+        ],
+        "supportingFactKeys": [
+          "fact-hair-not-human",
+          "fact-finger-marks-not-human"
+        ]
+      },
+      "explanation": "直接施暴者不是勒邦或船员，而是逃脱的婆罗洲猩猩。"
+    },
+    {
+      "key": "question-human-witness",
+      "sortOrder": 1,
+      "prompt": "听见的低沉法语声音属于谁，他在案中扮演什么角色？",
+      "answerSpec": {
+        "acceptedAnswers": [
+          "马耳他船员，目击者",
+          "船员，是猩猩主人和目击者",
+          "水手追猩猩到窗外但没有杀人",
+          "猩猩主人，他隐瞒了追逐和目击"
+        ],
+        "requiredConcepts": [
+          [
+            "船员",
+            "水手",
+            "猩猩主人"
+          ],
+          [
+            "目击",
+            "追",
+            "没有杀人",
+            "隐瞒"
+          ]
+        ],
+        "rubric": "低沉法语惊呼来自猩猩主人，他追到现场并目击惨剧，但不是直接杀人者。",
+        "supportingClueKeys": [
+          "clue-gruff-french-voice",
+          "clue-sailor-confession"
+        ],
+        "supportingFactKeys": [
+          "fact-gruff-voice-french",
+          "fact-sailor-witnessed-not-killer"
+        ]
+      },
+      "explanation": "低沉法语惊呼来自猩猩主人，他追到现场并目击惨剧，但不是直接杀人者。"
+    },
+    {
+      "key": "question-entry-exit",
+      "sortOrder": 2,
+      "prompt": "凶手如何进入和逃出看似封闭的四楼房间？",
+      "answerSpec": {
+        "acceptedAnswers": [
+          "从避雷杆和百叶窗进出，靠断钉和弹簧窗造成封闭假象",
+          "经后墙避雷杆攀到窗边，窗户弹簧自锁，断钉伪装成钉住",
+          "通过后窗、避雷杆、格栅百叶窗，断钉让警方误判",
+          "猩猩爬避雷杆进窗，逃走后窗自动扣上"
+        ],
+        "requiredConcepts": [
+          [
+            "避雷杆",
+            "百叶窗",
+            "后窗"
+          ],
+          [
+            "断钉",
+            "弹簧",
+            "自锁",
+            "自动扣上"
+          ]
+        ],
+        "rubric": "后窗不是被完整钉死。隐藏弹簧会自锁，断钉伪装成完整钉子，避雷杆和宽百叶窗提供路线。",
+        "supportingClueKeys": [
+          "clue-window-spring",
+          "clue-broken-nail",
+          "clue-lightning-rod-shutter"
+        ],
+        "supportingFactKeys": [
+          "fact-broken-nail-mimics-fastening",
+          "fact-lightning-rod-shutter-route"
+        ]
+      },
+      "explanation": "后窗不是被完整钉死。隐藏弹簧会自锁，断钉伪装成完整钉子，避雷杆和宽百叶窗提供路线。"
+    },
+    {
+      "key": "question-false-motive",
+      "sortOrder": 3,
+      "prompt": "为什么抢劫或勒邦谋财不是正确解答？",
+      "answerSpec": {
+        "acceptedAnswers": [
+          "金币没有被拿走，勒邦只有送款巧合，没有进入和杀人的证据",
+          "钱还在现场，抢劫动机不成立",
+          "四千法郎未失，勒邦只是送过钱",
+          "财物未失且暴力方式不像谋财"
+        ],
+        "requiredConcepts": [
+          [
+            "金币",
+            "四千法郎",
+            "钱还在",
+            "财物未失",
+            "抢劫"
+          ]
+        ],
+        "rubric": "财物留在现场，勒邦只有送款关联，没有行为链；抢劫解释无法说明异常力量、尖声和封闭房间。",
+        "supportingClueKeys": [
+          "clue-gold-left",
+          "clue-le-bon-delivery"
+        ],
+        "supportingFactKeys": [
+          "fact-gold-left-behind",
+          "fact-motive-not-robbery"
+        ]
+      },
+      "explanation": "财物留在现场，勒邦只有送款关联，没有行为链；抢劫解释无法说明异常力量、尖声和封闭房间。"
+    },
+    {
+      "key": "question-decisive-body-evidence",
+      "sortOrder": 4,
+      "prompt": "哪两类身体证据决定性地排除了普通人类直接凶手？",
+      "answerSpec": {
+        "acceptedAnswers": [
+          "非人毛发和不合人手的喉痕",
+          "猩猩毛发和非人指痕",
+          "老妇人手里的毛发、卡米耶喉部指印",
+          "毛发不是人发，指痕不是人手"
+        ],
+        "requiredConcepts": [
+          [
+            "毛发",
+            "人发"
+          ],
+          [
+            "指痕",
+            "喉痕",
+            "指印"
+          ]
+        ],
+        "rubric": "老妇人手中毛发和卡米耶喉部指痕共同指向大型猩猩，与普通人类凶手不符。",
+        "supportingClueKeys": [
+          "clue-nonhuman-hair",
+          "clue-finger-marks"
+        ],
+        "supportingFactKeys": [
+          "fact-hair-not-human",
+          "fact-finger-marks-not-human"
+        ]
+      },
+      "explanation": "老妇人手中毛发和卡米耶喉部指痕共同指向大型猩猩，与普通人类凶手不符。"
+    }
+  ],
+  "truth": {
+    "culpritKind": "non_npc_entity",
+    "culpritAgentKey": null,
+    "culpritEntityName": "逃脱的婆罗洲猩猩",
+    "victimKey": "victim-lespanaye-household",
+    "motive": "没有人类谋财或复仇动机；逃脱猩猩因模仿剃须、受惊、被血刺激并惧怕主人惩罚而狂乱施暴和藏尸。",
+    "method": "猩猩持剃刀经后墙避雷杆和格栅百叶窗进入四楼，割伤老妇人、勒死卡米耶，将卡米耶塞入烟囱并把老妇人抛出窗外；逃离时窗户因弹簧自锁，断钉制造内锁假象。",
+    "decisiveEvidenceKeys": [
+      "clue-nonhuman-hair",
+      "clue-finger-marks",
+      "clue-broken-nail",
+      "clue-lightning-rod-shutter",
+      "clue-voice-disagreement",
+      "clue-sailor-confession",
+      "clue-gold-left"
+    ]
+  }
+}
