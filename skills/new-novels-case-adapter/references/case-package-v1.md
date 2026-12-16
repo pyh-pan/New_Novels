@@ -1,6 +1,8 @@
-# 案件包 v1 参考
+# 案件包 v1 参考（历史归档）
 
-本文档总结当前仓库状态下的 New Novels schema。如果与 `lib/case/schema.ts` 或 `lib/case-package/schema.ts` 中的实时 TypeScript schema 不一致，始终以代码 schema 为准。
+> **注意（已归档）**：`New_Novels v2` 已全面采用 `case-package/v2` 契约，权威字段规范请阅读 [case-package-v2.md](./case-package-v2.md) 与 [`packages/contracts/src/case-v2.ts`](../../../packages/contracts/src/case-v2.ts)。本文档仅保留用于查阅和迁移 `cases/` 下的历史 v1 拆分包（Studio ZIP 导入器与 `pnpm migrate:cases` 支持将 v1 包自动归一化升级为 v2）。
+
+本文档总结历史 v1 拆分包结构。
 
 ## 包形状
 

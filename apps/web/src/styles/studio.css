@@ -1,0 +1,438 @@
+.studio-home-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--page), var(--paper));
+}
+
+.studio-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 24px 64px;
+}
+
+.studio-create-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.studio-card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  padding: 20px 22px;
+}
+
+.studio-card h2 {
+  margin: 0 0 6px;
+  font-family: var(--reader);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.studio-card-desc {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.file-drop-input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(244, 239, 229, 0.56);
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.studio-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* 5-Stage SSE DAG Progress Monitor */
+.job-monitor {
+  margin-bottom: 24px;
+  border: 1px solid rgba(36, 55, 47, 0.32);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  padding: 20px 22px;
+  box-shadow: 0 12px 28px var(--soft-shadow);
+}
+
+.job-monitor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.job-progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.job-progress-fill {
+  height: 100%;
+  background: var(--moss);
+  transition: width 0.25s ease;
+}
+
+.job-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.job-step-card {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 250, 240, 0.72);
+  font-size: 12.5px;
+}
+
+.job-step-card.status-running {
+  border-color: var(--brass);
+  background: #fbf6ea;
+}
+
+.job-step-card.status-succeeded {
+  border-color: rgba(36, 55, 47, 0.35);
+  background: #f2f7f4;
+}
+
+.job-step-card.status-failed {
+  border-color: rgba(154, 63, 52, 0.45);
+  background: #fdf3f1;
+}
+
+.draft-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.draft-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--page);
+}
+
+.draft-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.fork-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.fork-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 250, 240, 0.75);
+}
+
+/* Studio Workbench 3-column layout */
+.workbench-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.workbench-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 360px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.wb-tree {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: rgba(255, 250, 240, 0.82);
+  padding: 12px 10px 24px;
+}
+
+.wb-tree-group {
+  margin-bottom: 12px;
+}
+
+.wb-tree-label {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.wb-tree-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: left;
+}
+
+.wb-tree-item:hover {
+  background: rgba(23, 21, 18, 0.05);
+  color: var(--ink);
+}
+
+.wb-tree-item.is-active {
+  background: var(--moss);
+  color: #fffaf0;
+}
+
+.wb-tree-subitem {
+  padding-left: 22px;
+  font-size: 12.5px;
+}
+
+.wb-inspector {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 28px 56px;
+  background: var(--page);
+}
+
+.wb-inspector-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.wb-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.wb-section-head h1,
+.wb-section-head h2 {
+  margin: 0;
+  font-family: var(--reader);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.wb-field-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(244, 239, 229, 0.36);
+  margin-bottom: 14px;
+}
+
+.wb-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.wb-field-value {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.68;
+  font-size: 14px;
+}
+
+/* Validation issue list */
+.issue-item {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  background: var(--page);
+}
+
+.issue-item.sev-fatal {
+  border-left: 3px solid var(--oxide);
+  background: #fdf6f5;
+}
+
+.issue-item.sev-warning {
+  border-left: 3px solid var(--brass);
+  background: #fdfaf2;
+}
+
+.issue-path {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Right Column: Copilot Patch Panel */
+.wb-copilot {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(220, 231, 226, 0.48), rgba(255, 250, 240, 0.94)),
+    var(--paper);
+}
+
+.wb-copilot-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.copilot-quote-box {
+  padding: 10px 12px;
+  border-left: 2px solid var(--brass);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(255, 250, 240, 0.82);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.diff-col {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 220px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diff-col.diff-before {
+  background: #fdf3f1;
+  border-color: rgba(154, 63, 52, 0.3);
+}
+
+.diff-col.diff-after {
+  background: #f1f7f3;
+  border-color: rgba(36, 55, 47, 0.32);
+}
+
+.diff-delta-box {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 250, 240, 0.88);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.cover-preview-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cover-preview-thumb {
+  width: 220px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--moss-2);
+}
+
+@media (max-width: 1120px) {
+  .workbench-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .wb-copilot {
+    grid-column: 1 / -1;
+    max-height: 46vh;
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+}
+
+@media (max-width: 960px) {
+  .studio-create-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workbench-shell {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .wb-tree {
+    max-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wb-inspector {
+    padding: 16px;
+  }
+
+  .diff-grid {
+    grid-template-columns: 1fr;
+  }
+}

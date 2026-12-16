@@ -1,0 +1,17 @@
+{
+  "name": "@new-novels/target-cloud",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@new-novels/adapters-cloud": "workspace:*",
+    "@new-novels/api-core": "workspace:*",
+    "@new-novels/contracts": "workspace:*",
+    "@new-novels/ports": "workspace:*",
+    "pg": "^8.16.0"
+  }
+}

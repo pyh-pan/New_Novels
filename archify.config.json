@@ -1,0 +1,17 @@
+{
+  "excludePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.next/**",
+    "**/.archify/**",
+    "**/.od-skills/**",
+    "**/prototypes/**",
+    "**/cases/**",
+    "**/tests/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "apps/targets/cowork/seed/**",
+    "apps/targets/cowork/frontend/dist/**",
+    "apps/targets/cowork/backend/dist/**"
+  ]
+}

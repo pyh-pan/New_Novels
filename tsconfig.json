@@ -1,21 +1,35 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "lib": ["dom", "dom.iterable", "es2022"],
-    "allowJs": false,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./*"] }
+    "baseUrl": ".",
+    "paths": {
+      "@new-novels/contracts": ["packages/contracts/src/index.ts"],
+      "@new-novels/ports": ["packages/ports/src/index.ts"],
+      "@new-novels/domain": ["packages/domain/src/index.ts"],
+      "@new-novels/sdk": ["packages/sdk/src/index.ts"],
+      "@new-novels/adapters-cowork": ["packages/adapters-cowork/src/index.ts"],
+      "@new-novels/adapters-cloud": ["packages/adapters-cloud/src/index.ts"],
+      "@new-novels/api-core": ["apps/api-core/src/index.ts"]
+    }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.tsx",
+    "packages/*/tests/**/*.ts",
+    "apps/api-core/src/**/*.ts",
+    "apps/api-core/tests/**/*.ts",
+    "apps/web/src/**/*.ts",
+    "apps/web/src/**/*.tsx",
+    "apps/web/tests/**/*.ts",
+    "apps/web/tests/**/*.tsx",
+    "apps/targets/cloud/src/**/*.ts",
+    "apps/targets/cowork/backend/src/**/*.ts",
+    "scripts/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "**/dist/**",
+    "**/.next/**",
+    "apps/targets/cowork/backend/node_modules"
+  ]
 }
