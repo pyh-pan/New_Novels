@@ -11,6 +11,7 @@
   "dependencies": {
     "@new-novels/contracts": "workspace:*",
     "@new-novels/sdk": "workspace:*",
+    "lucide-react": "^1.92.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.5.3"

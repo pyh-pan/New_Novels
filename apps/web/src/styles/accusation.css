@@ -1,6 +1,13 @@
+/* ==========================================================================
+   SURFACE 3: Drawing-Room Accusation & Post-Case Recap (`/cases/:id/accuse`)
+   ========================================================================== */
+
+.accuse-shell,
 .accusation-page {
-  min-height: 100vh;
-  background: linear-gradient(180deg, var(--page), var(--paper));
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-canvas);
   color: var(--ink);
 }
 
@@ -12,18 +19,61 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 250, 240, 0.94);
-  backdrop-filter: blur(10px);
+  height: var(--topbar-h);
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--surface-page) 92%, transparent);
+  backdrop-filter: blur(12px);
 }
 
+.accuse-main,
 .accusation-main {
   max-width: 780px;
+  width: 100%;
   margin: 0 auto;
-  padding: 32px 20px 64px;
+  padding: 32px 24px 64px;
 }
 
+.transcript-card {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
+}
+
+.transcript-q {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 0 0 4px;
+}
+
+.transcript-a {
+  font-family: var(--reader);
+  font-size: 14px;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.transcript-fb {
+  font-size: 12.5px;
+  color: var(--accent);
+  margin: 0;
+}
+
+.confrontation-card,
+.interrogation-card {
+  padding: 28px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-md);
+  animation: fadeSlideUp 240ms var(--ease-editorial);
+}
+
+.accuse-step-bar,
 .accusation-progress {
   display: flex;
   align-items: center;
@@ -32,68 +82,99 @@
   margin-bottom: 18px;
 }
 
+.step-dots,
 .progress-dots {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
+.step-dot,
 .progress-dot {
-  width: 28px;
-  height: 5px;
+  width: 26px;
+  height: 4px;
   border-radius: 999px;
-  background: var(--line);
+  background: var(--border-default);
+  transition: background var(--dur-base) var(--ease-editorial);
 }
 
+.step-dot.is-done,
 .progress-dot.is-done {
-  background: var(--moss);
+  background: var(--accent);
 }
 
+.step-dot.is-current,
 .progress-dot.is-current {
-  background: var(--brass);
+  background: var(--brass-foil);
 }
 
-.interrogation-card {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--page);
-  padding: 28px;
-  box-shadow: 0 18px 42px var(--soft-shadow);
-}
-
+.accuse-prompt,
 .interrogation-prompt {
-  margin: 0 0 20px;
+  margin: 0 0 8px;
   font-family: var(--reader);
-  font-size: clamp(20px, 2.5vw, 25px);
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.35;
+}
+
+.accuse-hint {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.accuse-textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  font-family: var(--reader);
+  font-size: 15.5px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.accuse-textarea:focus {
+  border-color: var(--accent);
+}
+
+.accuse-actions,
+.interrogation-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
 }
 
 .verdict-box {
   margin-bottom: 18px;
   padding: 14px 16px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  font-size: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  font-size: 13.5px;
   line-height: 1.6;
 }
 
 .verdict-box.verdict-wrong {
-  border-color: rgba(154, 63, 52, 0.42);
-  background: #fdf3f1;
-  color: #6b241b;
+  border-color: rgba(150, 56, 45, 0.34);
+  background: var(--oxide-soft);
+  color: var(--oxide);
 }
 
 .verdict-box.verdict-partial {
-  border-color: rgba(170, 139, 80, 0.5);
-  background: #fbf6ea;
-  color: #654e20;
+  border-color: rgba(176, 141, 71, 0.42);
+  background: var(--brass-soft);
+  color: var(--brass-text);
 }
 
 .verdict-box.verdict-next {
-  border-color: rgba(36, 55, 47, 0.35);
-  background: #f2f7f4;
-  color: var(--moss-2);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .verdict-actions {
@@ -110,68 +191,105 @@
 }
 
 .interrogation-form textarea {
-  min-height: 110px;
+  min-height: 112px;
   font-family: var(--reader);
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.7;
 }
 
-.interrogation-footer {
-  display: flex;
+/* Recap View */
+.recap-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  padding: 26px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-page);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
 }
 
-/* Post-Case Recap & Deduction Chain */
+.rank-ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(var(--accent) var(--rank-pct, 88%), var(--border-subtle) 0);
+  position: relative;
+}
+
+.rank-ring::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--surface-page);
+}
+
+.rank-ring-val {
+  position: relative;
+  z-index: 1;
+  font-family: var(--reader);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .recap-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .recap-header h1 {
   margin: 10px 0 6px;
   font-family: var(--reader);
-  font-size: clamp(28px, 4vw, 36px);
+  font-size: clamp(26px, 4vw, 34px);
   font-weight: 600;
 }
 
 .recap-stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
+.stat-box,
 .recap-stat-cell {
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--page);
-  text-align: center;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
 }
 
-.recap-stat-value {
-  display: block;
-  font-family: var(--reader);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--moss-2);
-}
-
+.stat-label,
 .recap-stat-label {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 
+.stat-val,
+.recap-stat-value {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--reader);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .truth-card {
-  padding: 24px 26px;
-  border: 1px solid rgba(36, 55, 47, 0.3);
+  padding: 22px 24px;
+  border: 1px solid rgba(176, 141, 71, 0.35);
   border-radius: var(--radius-lg);
-  background: var(--page);
-  box-shadow: 0 14px 34px var(--soft-shadow);
-  margin-bottom: 24px;
+  background: var(--surface-page);
+  margin-bottom: 20px;
 }
 
 .truth-card h2 {
@@ -187,7 +305,7 @@
 
 .truth-row {
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .truth-row:first-child {
@@ -198,7 +316,7 @@
 .truth-row dt {
   font-size: 12px;
   font-weight: 600;
-  color: var(--moss);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
@@ -209,7 +327,31 @@
   line-height: 1.72;
 }
 
-/* Visual Deduction Chain */
+.chain-item {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
+  margin-bottom: 10px;
+}
+
+.chain-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .deduction-section {
   margin-bottom: 28px;
 }
@@ -224,7 +366,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   padding-left: 26px;
 }
 
@@ -235,15 +377,15 @@
   bottom: 10px;
   left: 9px;
   width: 2px;
-  background: var(--line-strong);
+  background: var(--border-default);
 }
 
 .chain-node {
   position: relative;
   padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
 }
 
 .chain-node::before {
@@ -254,14 +396,13 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  border: 2px solid var(--page);
-  background: var(--moss);
+  border: 2px solid var(--surface-page);
+  background: var(--accent);
 }
 
 .chain-node.is-missed {
   border-style: dashed;
-  border-color: rgba(154, 63, 52, 0.42);
-  background: rgba(255, 250, 240, 0.56);
+  border-color: rgba(150, 56, 45, 0.38);
 }
 
 .chain-node.is-missed::before {
@@ -297,9 +438,9 @@
 
 .explanation-card {
   padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
 }
 
 .explanation-card h3 {
@@ -311,12 +452,23 @@
 .explanation-card p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.68;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 767px) {
+  .confrontation-card,
   .interrogation-card {
     padding: 20px 18px;
+  }
+
+  .recap-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .recap-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

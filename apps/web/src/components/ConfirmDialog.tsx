@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
+import { useOverlayLayer } from "../lib/overlay";
 import { CloseIcon } from "./Icons";
 
 export interface ConfirmDialogProps {
@@ -24,38 +25,37 @@ export function ConfirmDialog({
   onConfirm,
   onCancel
 }: ConfirmDialogProps) {
-  useEffect(() => {
-    if (!open) return;
-    const handleKey = (ev: KeyboardEvent) => {
-      if (ev.key === "Escape" && !busy) {
-        onCancel();
-      }
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [open, busy, onCancel]);
+  const titleId = useId();
+  const descId = useId();
+
+  const { panelRef, backdropHandlers } = useOverlayLayer<HTMLDivElement>({
+    open,
+    blocked: busy,
+    onClose: onCancel
+  });
 
   if (!open) return null;
 
   return (
     <div
-      className="modal-backdrop"
+      className="overlay-backdrop modal-backdrop"
       role="presentation"
-      onClick={(ev) => {
-        if (ev.target === ev.currentTarget && !busy) onCancel();
-      }}
+      {...backdropHandlers}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className="modal-card"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="confirm-dialog-title"
+        aria-labelledby={titleId}
+        aria-describedby={descId}
       >
         <div className="modal-head">
-          <h2 id="confirm-dialog-title">{title}</h2>
+          <h2 id={titleId}>{title}</h2>
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn icon-btn-sm"
             aria-label="关闭对话框"
             disabled={busy}
             onClick={onCancel}
@@ -63,7 +63,9 @@ export function ConfirmDialog({
             <CloseIcon small />
           </button>
         </div>
-        <div className="modal-body">{description}</div>
+        <div id={descId} className="modal-body">
+          {description}
+        </div>
         <div className="modal-actions">
           <button type="button" className="btn" disabled={busy} onClick={onCancel}>
             {cancelLabel}

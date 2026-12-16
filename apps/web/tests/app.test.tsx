@@ -416,6 +416,15 @@ function createMockClient(overrides: Partial<NewNovelsClient> = {}): NewNovelsCl
       ok({ ...makeSaveSnapshot(), currentChapterKey: body.currentChapterKey ?? "ch-1", stateVersion: 2 })
     ),
     deleteSave: vi.fn().mockImplementation(() => ok(undefined)),
+    getSaveHints: vi.fn().mockImplementation(() =>
+      ok({
+        hints: ["建议前往「枪房现场」仔细勘查「半开的木窗栓」。"],
+        currentActKey: "act-1",
+        currentActIndex: 0,
+        totalActs: 2,
+        readyForAccusation: false
+      })
+    ),
     listTurns: vi.fn().mockImplementation(() => ok([] as InvestigationTurnDto[])),
     streamTurn: vi.fn().mockImplementation(async function* () {
       // default empty stream
@@ -491,6 +500,19 @@ function createMockClient(overrides: Partial<NewNovelsClient> = {}): NewNovelsCl
     ),
     deleteNote: vi.fn().mockImplementation(() => ok(undefined)),
     listHighlights: vi.fn().mockImplementation(() => ok([] as TextHighlightDto[])),
+    createHighlight: vi.fn().mockImplementation((_saveId, body) =>
+      ok({
+        highlightId: UUID_HL,
+        saveId: UUID_SAVE,
+        noteId: body.noteId ?? null,
+        anchor: body.anchor,
+        color: body.color ?? "amber",
+        version: 1,
+        createdAt: "2026-12-16T08:11:00Z",
+        updatedAt: "2026-12-16T08:11:00Z",
+        deletedAt: null
+      })
+    ),
     getAccusation: vi.fn().mockImplementation((): Promise<{ data: AccusationStateDto; etag: null; status: number }> =>
       ok({
         saveId: UUID_SAVE,
@@ -599,6 +621,7 @@ function createMockClient(overrides: Partial<NewNovelsClient> = {}): NewNovelsCl
         pollPath: `/api/v1/studio/jobs/${UUID_JOB}`
       })
     ),
+    listStudioJobs: vi.fn().mockImplementation(() => ok([])),
     getStudioJob: vi.fn().mockImplementation((): Promise<{ data: StudioJobDetail; etag: null; status: number }> =>
       ok({
         jobId: UUID_JOB,
@@ -639,6 +662,7 @@ function createMockClient(overrides: Partial<NewNovelsClient> = {}): NewNovelsCl
       })
     ),
     retryStudioJob: vi.fn().mockImplementation(() => ok({ jobId: UUID_JOB, status: "running" })),
+    cancelStudioJob: vi.fn().mockImplementation(() => ok({ jobId: UUID_JOB, status: "cancelled" })),
     subscribeStudioJob: vi.fn().mockImplementation(() => () => {}),
     patchStudioDraft: vi.fn().mockImplementation(() => ok(makeDraftDetail(false, 2))),
     listStudioRevisions: vi.fn().mockImplementation(() =>
@@ -879,11 +903,15 @@ describe("Surface 2: 3-Pane Workspace, SSE Streaming, @ Mention, Scene Inspect &
 
     renderAt(`/cases/${UUID_CASE}`, client);
 
-    // Wait for 3-pane workspace & existing highlight mark
+    // Wait for 3-pane workspace, spatial topbar mapping & existing highlight mark
     expect(
       await screen.findByRole("heading", { name: "第一章 荒原上的枪声" })
     ).toBeInTheDocument();
-    expect(document.querySelector("mark.nn-mark.hl-amber")?.textContent).toBe("枪房、窗户");
+    expect(document.querySelector("mark.nn-mark.c-amber, mark.nn-mark.hl-amber")?.textContent).toBe("枪房、窗户");
+    const leftZone = document.querySelector(".topbar-zone-left") as HTMLElement;
+    const rightZone = document.querySelector(".topbar-zone-right") as HTMLElement;
+    expect(within(leftZone).getByLabelText("收起左侧调查台")).toBeInTheDocument();
+    expect(within(rightZone).getByLabelText("收起右侧笔记与卷宗")).toBeInTheDocument();
 
     // @ Mention autocomplete -> select 米德尔顿太太 -> submit via Cmd+Enter
     const composer = screen.getByLabelText("提问输入框");
@@ -906,12 +934,16 @@ describe("Surface 2: 3-Pane Workspace, SSE Streaming, @ Mention, Scene Inspect &
       screen.getByText("随着破绽浮现，来自伦敦的电报开启了第二幕调查。")
     ).toBeInTheDocument();
 
-    // Open Scene Inspection Drawer and inspect an object
-    fireEvent.click(screen.getByLabelText("打开现场勘查"));
+    // Switch Left Pane to integrated Scene Inspection tab and inspect an object
+    fireEvent.click(screen.getByRole("tab", { name: /现场勘查/ }));
     const inspectBtn = await screen.findByRole("button", { name: /半开的木窗栓/ });
     fireEvent.click(inspectBtn);
     expect(await screen.findByText("窗外泥地毫无鞋印，显然没人从这里逃离。")).toBeInTheDocument();
-    fireEvent.click(screen.getByLabelText("关闭现场勘查"));
+
+    // Verify discovered clue appears inside Right Pane `卷宗` tab
+    fireEvent.click(screen.getByRole("tab", { name: /卷宗/ }));
+    expect(await screen.findByText("无脚印的窗台")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /笔记/ }));
 
     // Note CRUD: Create -> Edit (If-Match) -> Delete (ConfirmDialog)
     fireEvent.click(screen.getByLabelText("新建笔记"));
@@ -999,9 +1031,11 @@ describe("Surface 2: 3-Pane Workspace, SSE Streaming, @ Mention, Scene Inspect &
     });
 
     renderAt(`/cases/${UUID_CASE}`, client);
-    const nav = await screen.findByRole("navigation", { name: "章节切换栏" });
-    expect(within(nav).getByRole("button", { name: "第一章 病榻上的委托" })).toBeInTheDocument();
-    expect(within(nav).getByRole("button", { name: "第二章 荒原上的枪声" })).toBeInTheDocument();
+    const chapterTrigger = await screen.findByLabelText("切换章节目录");
+    fireEvent.click(chapterTrigger);
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: /第一章 病榻上的委托/ })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: /第二章 荒原上的枪声/ })).toBeInTheDocument();
   });
 });
 

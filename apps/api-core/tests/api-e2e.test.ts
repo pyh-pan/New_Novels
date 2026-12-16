@@ -4,7 +4,13 @@ import path from "node:path";
 import JSZip from "jszip";
 import type { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { CasePackageV2, TurnSseEvent } from "@new-novels/contracts";
+import {
+  saveHintsResponseSchema,
+  textHighlightDtoSchema,
+  type CasePackageV2,
+  type GameSaveSnapshot,
+  type TurnSseEvent
+} from "@new-novels/contracts";
 import { buildAnchorRef, lintCasePackageV2 } from "@new-novels/domain";
 import {
   AppError,
@@ -759,7 +765,24 @@ describe("API Core End-to-End HTTP + SSE + PostgreSQL Integration", () => {
     });
     expect(saveRes.status).toBe(201);
     expect(saveRes.headers.get("etag")).toBe('"v1"');
-    const save = ((await saveRes.json()) as { data: { saveId: string; stateVersion: number } }).data;
+    const save = ((await saveRes.json()) as { data: GameSaveSnapshot }).data;
+
+    // Before scene inspection: inspectResult MUST NOT leak on uninspected objects
+    const uninspectedObj = save.availableScenes[0]?.objects.find((o) => o.id === "windowsill");
+    expect(uninspectedObj?.inspected).toBe(false);
+    expect(uninspectedObj?.inspectResult).toBeUndefined();
+
+    // Deterministic non-spoiler hints before act-2 unlocks (zero LLM)
+    const hintsBeforeRes = await req(`/api/v1/saves/${save.saveId}/hints`);
+    expect(hintsBeforeRes.status).toBe(200);
+    const hintsBefore = saveHintsResponseSchema.parse(
+      ((await hintsBeforeRes.json()) as { data: unknown }).data
+    );
+    expect(hintsBefore.currentActKey).toBe("act-1");
+    expect(hintsBefore.currentActIndex).toBe(0);
+    expect(hintsBefore.totalActs).toBe(2);
+    expect(hintsBefore.readyForAccusation).toBe(false);
+    expect(hintsBefore.hints.length).toBeGreaterThan(0);
 
     // Locked chapter-2 fails with 403 CHAPTER_LOCKED before act-2 unlocks
     const ch2Locked = await req(
@@ -812,6 +835,16 @@ describe("API Core End-to-End HTTP + SSE + PostgreSQL Integration", () => {
     expect(inspectJson.data.actUnlocked?.toActKey).toBe("act-2");
     expect(inspectJson.data.actUnlocked?.unlockedChapterKeys).toContain("chapter-2");
 
+    // Reload save snapshot: inspected scene object MUST persist its inspectResult!
+    const snapshotAfterInspectRes = await req(`/api/v1/saves/${save.saveId}`);
+    expect(snapshotAfterInspectRes.status).toBe(200);
+    const snapshotAfterInspect = ((await snapshotAfterInspectRes.json()) as { data: GameSaveSnapshot }).data;
+    const inspectedObj = snapshotAfterInspect.availableScenes[0]?.objects.find(
+      (o) => o.id === "windowsill"
+    );
+    expect(inspectedObj?.inspected).toBe(true);
+    expect(inspectedObj?.inspectResult).toBeTruthy();
+
     // Chapter-2 is now unlocked!
     const ch2Unlocked = await req(
       `/api/v1/case-versions/${published.versionId}/chapters/chapter-2?saveId=${save.saveId}`
@@ -863,6 +896,17 @@ describe("API Core End-to-End HTTP + SSE + PostgreSQL Integration", () => {
     const firstTurnId =
       turnCompleted && turnCompleted.event === "turn.completed" ? turnCompleted.data.turnId : "";
     expect(firstTurnId).toBeTruthy();
+
+    // After unlocking act-2 and collecting all decisive evidence, hints report readyForAccusation = true
+    const hintsReadyRes = await req(`/api/v1/saves/${save.saveId}/hints`);
+    expect(hintsReadyRes.status).toBe(200);
+    const hintsReady = saveHintsResponseSchema.parse(
+      ((await hintsReadyRes.json()) as { data: unknown }).data
+    );
+    expect(hintsReady.currentActKey).toBe("act-2");
+    expect(hintsReady.currentActIndex).toBe(1);
+    expect(hintsReady.totalActs).toBe(2);
+    expect(hintsReady.readyForAccusation).toBe(true);
 
     // Idempotency replay returns same turn without re-running LLM
     let replayStreamInvoked = false;
@@ -998,6 +1042,61 @@ describe("API Core End-to-End HTTP + SSE + PostgreSQL Integration", () => {
     });
     expect(delNote.status).toBe(204);
 
+    // 1-Click Pure Highlight (POST /saves/:saveId/highlights): valid + 422 out-of-bounds + 404 bad noteId
+    const pureHlRes = await req(`/api/v1/saves/${save.saveId}/highlights`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        anchor: validAnchor,
+        color: "sage"
+      })
+    });
+    expect(pureHlRes.status).toBe(201);
+    expect(pureHlRes.headers.get("etag")).toBe('"v1"');
+    const pureHl = textHighlightDtoSchema.parse(
+      ((await pureHlRes.json()) as { data: unknown }).data
+    );
+    expect(pureHl.noteId).toBeNull();
+    expect(pureHl.color).toBe("sage");
+    expect(pureHl.anchor.quoteText).toBe(validAnchor.quoteText);
+
+    const listHlRes = await req(`/api/v1/saves/${save.saveId}/highlights`);
+    expect(listHlRes.status).toBe(200);
+    const listedHls = ((await listHlRes.json()) as { data: Array<{ highlightId: string }> }).data;
+    expect(listedHls.some((h) => h.highlightId === pureHl.highlightId)).toBe(true);
+
+    const badPureHl = await req(`/api/v1/saves/${save.saveId}/highlights`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        anchor: { ...validAnchor, charEnd: 9999 },
+        color: "amber"
+      })
+    });
+    expect(badPureHl.status).toBe(422);
+    expect(((await badPureHl.json()) as { error: { code: string } }).error.code).toBe(
+      "ANCHOR_OUT_OF_BOUNDS"
+    );
+
+    const badNoteIdHl = await req(`/api/v1/saves/${save.saveId}/highlights`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        anchor: validAnchor,
+        color: "amber",
+        noteId: "00000000-0000-4000-8000-000000000099"
+      })
+    });
+    expect(badNoteIdHl.status).toBe(404);
+    expect(((await badNoteIdHl.json()) as { error: { code: string } }).error.code).toBe(
+      "NOTE_NOT_FOUND"
+    );
+
+    const delPureHl = await req(`/api/v1/saves/${save.saveId}/highlights/${pureHl.highlightId}`, {
+      method: "DELETE"
+    });
+    expect(delPureHl.status).toBe(204);
+
     // Recap BEFORE solved -> 403 CASE_NOT_SOLVED_YET
     const recapEarly = await req(`/api/v1/saves/${save.saveId}/recap`);
     expect(recapEarly.status).toBe(403);
@@ -1048,10 +1147,16 @@ describe("API Core End-to-End HTTP + SSE + PostgreSQL Integration", () => {
     const recapRes = await req(`/api/v1/saves/${save.saveId}/recap`);
     expect(recapRes.status).toBe(200);
     const recapData = ((await recapRes.json()) as {
-      data: { truth: { culpritName: string }; deductionChain: unknown[]; questionExplanations: unknown[] };
+      data: {
+        truth: { culpritName: string; decisiveEvidence: Array<{ key: string; title: string }> };
+        deductionChain: Array<{ key: string; title: string }>;
+        questionExplanations: unknown[];
+      };
     }).data;
     expect(recapData.truth.culpritName).toBe("顾管家");
     expect(recapData.deductionChain.length).toBeGreaterThan(0);
+    expect(recapData.deductionChain.every((node) => !node.title.startsWith("fact-"))).toBe(true);
+    expect(recapData.truth.decisiveEvidence.every((ev) => !ev.title.startsWith("fact-"))).toBe(true);
     expect(recapData.questionExplanations.length).toBe(2);
   });
 

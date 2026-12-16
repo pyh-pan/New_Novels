@@ -290,7 +290,7 @@
       "type": "general",
       "sortOrder": 0,
       "name": "调查台",
-      "publicRole": "通用调查助手，只整理已解锁信息",
+      "publicRole": "随行案卷整理助手，协助梳理日记记录、街巷线索与时间线。",
       "aliases": [
         "调查台",
         "案件助手"
@@ -383,7 +383,7 @@
       "type": "npc",
       "sortOrder": 1,
       "name": "Anne Rodway",
-      "publicRole": "日记叙述者与 Mary 的好友",
+      "publicRole": "伦敦贫民区女针线工，Mary 的生前挚友，以日记记下奔走查访的始末。",
       "aliases": [
         "Anne",
         "安妮",
@@ -540,7 +540,7 @@
       "type": "npc",
       "sortOrder": 2,
       "name": "Wicks 执事",
-      "publicRole": "教区执事，参与葬礼与验尸事务",
+      "publicRole": "教区执事，经办 Mary 的葬礼与验尸庭相关事务。",
       "aliases": [
         "执事",
         "beadle",
@@ -653,7 +653,7 @@
       "type": "npc",
       "sortOrder": 3,
       "name": "Harris 医生",
-      "publicRole": "照看 Mary 的贫民区医生",
+      "publicRole": "在贫民区行医的大夫，案发当晚曾为垂危的 Mary 诊治。",
       "aliases": [
         "医生",
         "Harris",
@@ -790,7 +790,7 @@
       "type": "npc",
       "sortOrder": 4,
       "name": "红狮酒馆医生",
-      "publicRole": "照看 Noah Truscott 的医生",
+      "publicRole": "受召前往红狮酒馆出诊的医生，照看过楼上病倒的房客。",
       "aliases": [
         "酒馆医生",
         "Red Lion doctor"
@@ -886,7 +886,7 @@
       "type": "npc",
       "sortOrder": 5,
       "name": "Josiah Horlick",
-      "publicRole": "胆怯驼背车夫，断领巾主人",
+      "publicRole": "在旧物铺附近拉活的车夫，神情拘谨，与 Mary 生前偶有照面。",
       "aliases": [
         "Horlick",
         "霍立克",
@@ -1030,7 +1030,7 @@
       "type": "npc",
       "sortOrder": 6,
       "name": "Mrs. Horlick",
-      "publicRole": "旧物铺店主的半姐妹，Josiah 的妻子",
+      "publicRole": "旧物铺店主的同父异母姐妹，车夫 Josiah Horlick 的妻子。",
       "aliases": [
         "Horlick 太太",
         "霍立克太太"
@@ -1162,7 +1162,7 @@
       "type": "npc",
       "sortOrder": 7,
       "name": "Noah Truscott",
-      "publicRole": "长期酗酒者，最终嫌疑人",
+      "publicRole": "常在红狮酒馆一带出没的男子，与 Mary 出事当晚的行踪存在交集。",
       "aliases": [
         "Noah",
         "Truscott",
@@ -1291,7 +1291,7 @@
       "type": "npc",
       "sortOrder": 8,
       "name": "Robert Lyon",
-      "publicRole": "Anne 的恋人，协助外部核查",
+      "publicRole": "Anne 的恋人，久别重返伦敦后随同走访街巷、核查旁证。",
       "aliases": [
         "Robert",
         "罗伯特"
@@ -1428,7 +1428,7 @@
       "type": "npc",
       "sortOrder": 9,
       "name": "Sally",
-      "publicRole": "寄宿屋女佣，外号 Dusty Sal",
+      "publicRole": "寄宿屋里的女佣，外号“灰尘萨尔”，常留意屋里来往动静。",
       "aliases": [
         "Dusty Sal",
         "Sally",

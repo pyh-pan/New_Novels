@@ -7,6 +7,7 @@ import type {
   CaseVersionBundle,
   CopilotProposalDto,
   CreateCopilotProposalRequest,
+  CreateHighlightRequest,
   CreateNoteRequest,
   CreateSaveRequest,
   CreateTurnRequest,
@@ -20,6 +21,7 @@ import type {
   PatchStudioDraftRequest,
   PlayerNoteDto,
   PublishStudioDraftRequest,
+  SaveHintsResponse,
   SaveSummary,
   SessionMe,
   StudioDraftDetail,
@@ -50,6 +52,12 @@ export class ApiClientError extends Error {
     this.details = envelope.details;
     this.requestId = envelope.requestId;
   }
+}
+
+export interface ApiResponse<T> {
+  data: T;
+  etag: string | null;
+  status: number;
 }
 
 export interface NewNovelsClientOptions {
@@ -96,7 +104,7 @@ export function createNewNovelsClient(options: NewNovelsClientOptions = {}) {
       headers?: Record<string, string>;
       signal?: AbortSignal;
     }
-  ): Promise<{ data: T; etag: string | null; status: number }> {
+  ): Promise<ApiResponse<T>> {
     const headers: Record<string, string> = {
       Accept: "application/json",
       ...(options.getHeaders?.() ?? {}),
@@ -280,6 +288,9 @@ export function createNewNovelsClient(options: NewNovelsClientOptions = {}) {
     deleteSave: (saveId: string) =>
       request<void>("DELETE", `api/v1/saves/${encodeURIComponent(saveId)}`),
 
+    getSaveHints: (saveId: string) =>
+      request<SaveHintsResponse>("GET", `api/v1/saves/${encodeURIComponent(saveId)}/hints`),
+
     listTurns: (saveId: string, params?: { afterSeq?: number; agentKey?: string }) => {
       const sp = new URLSearchParams();
       if (params?.afterSeq !== undefined) sp.set("afterSeq", String(params.afterSeq));
@@ -354,6 +365,17 @@ export function createNewNovelsClient(options: NewNovelsClientOptions = {}) {
     listHighlights: (saveId: string) =>
       request<TextHighlightDto[]>("GET", `api/v1/saves/${encodeURIComponent(saveId)}/highlights`),
 
+    createHighlight: (
+      saveId: string,
+      body: Omit<CreateHighlightRequest, "color"> & { color?: CreateHighlightRequest["color"] },
+      idempotencyKey = generateIdempotencyKey()
+    ) =>
+      request<TextHighlightDto>(
+        "POST",
+        `api/v1/saves/${encodeURIComponent(saveId)}/highlights`,
+        { body, idempotencyKey }
+      ),
+
     getAccusation: (saveId: string) =>
       request<AccusationStateDto>("GET", `api/v1/saves/${encodeURIComponent(saveId)}/accusation`),
 
@@ -422,6 +444,8 @@ export function createNewNovelsClient(options: NewNovelsClientOptions = {}) {
       );
     },
 
+    listStudioJobs: () => request<StudioJobDetail[]>("GET", "api/v1/studio/jobs"),
+
     getStudioJob: (jobId: string) =>
       request<StudioJobDetail>("GET", `api/v1/studio/jobs/${encodeURIComponent(jobId)}`),
 
@@ -430,6 +454,12 @@ export function createNewNovelsClient(options: NewNovelsClientOptions = {}) {
         "POST",
         `api/v1/studio/jobs/${encodeURIComponent(jobId)}/retry`,
         { idempotencyKey }
+      ),
+
+    cancelStudioJob: (jobId: string) =>
+      request<{ jobId: string; status: string }>(
+        "POST",
+        `api/v1/studio/jobs/${encodeURIComponent(jobId)}/cancel`
       ),
 
     subscribeStudioJob: (

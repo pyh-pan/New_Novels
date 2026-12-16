@@ -241,6 +241,14 @@ export const inspectSceneRequestSchema = z.object({
   objectId: z.string().min(1)
 });
 
+export const saveHintsResponseSchema = z.object({
+  hints: z.array(z.string()),
+  currentActKey: z.string(),
+  currentActIndex: z.number().int().min(0),
+  totalActs: z.number().int().min(1),
+  readyForAccusation: z.boolean()
+});
+
 export const inspectSceneResponseSchema = z.object({
   sceneKey: z.string(),
   objectId: z.string(),
@@ -288,6 +296,12 @@ export const textHighlightDtoSchema = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
   deletedAt: z.string().nullable()
+});
+
+export const createHighlightRequestSchema = z.object({
+  anchor: anchorRefSchema,
+  color: highlightColorSchema.default("amber"),
+  noteId: z.string().uuid().nullable().optional()
 });
 
 export const createNoteRequestSchema = z.object({
@@ -537,9 +551,11 @@ export type PatchSaveRequest = z.infer<typeof patchSaveRequestSchema>;
 export type CreateTurnRequest = z.infer<typeof createTurnRequestSchema>;
 export type InvestigationTurnDto = z.infer<typeof investigationTurnDtoSchema>;
 export type InspectSceneRequest = z.infer<typeof inspectSceneRequestSchema>;
+export type SaveHintsResponse = z.infer<typeof saveHintsResponseSchema>;
 export type InspectSceneResponse = z.infer<typeof inspectSceneResponseSchema>;
 export type PlayerNoteDto = z.infer<typeof playerNoteDtoSchema>;
 export type TextHighlightDto = z.infer<typeof textHighlightDtoSchema>;
+export type CreateHighlightRequest = z.infer<typeof createHighlightRequestSchema>;
 export type CreateNoteRequest = z.infer<typeof createNoteRequestSchema>;
 export type PatchNoteRequest = z.infer<typeof patchNoteRequestSchema>;
 export type AccusationStateDto = z.infer<typeof accusationStateDtoSchema>;

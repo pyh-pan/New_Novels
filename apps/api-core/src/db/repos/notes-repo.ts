@@ -219,6 +219,70 @@ export function createNotesRepo(pool: Pool) {
       return res.rows.map(mapHighlightRow);
     },
 
+    async createHighlight(params: {
+      saveId: string;
+      userId: string;
+      anchor: AnchorRef;
+      color: HighlightColor;
+      noteId?: string | null;
+    }): Promise<TextHighlightDto> {
+      await assertSaveOwnership(params.saveId, params.userId);
+
+      if (params.noteId) {
+        const noteRes = await pool.query<{ id: string }>(
+          `
+            SELECT id
+            FROM player_notes
+            WHERE id = $1::uuid AND save_id = $2::uuid AND deleted_at IS NULL
+          `,
+          [params.noteId, params.saveId]
+        );
+        if (!noteRes.rows[0]) {
+          throw new AppError("NOTE_NOT_FOUND", 404, "Note not found for this save");
+        }
+      }
+
+      const hlRes = await pool.query<RawHighlightDbRow>(
+        `
+          INSERT INTO text_highlights (
+            save_id,
+            note_id,
+            target_type,
+            target_id,
+            paragraph_index,
+            char_start,
+            char_end,
+            quote_text,
+            quote_sha256,
+            prefix_context,
+            suffix_context,
+            color
+          )
+          VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+          RETURNING *
+        `,
+        [
+          params.saveId,
+          params.noteId ?? null,
+          params.anchor.targetType,
+          params.anchor.targetId,
+          params.anchor.paragraphIndex,
+          params.anchor.charStart,
+          params.anchor.charEnd,
+          params.anchor.quoteText,
+          params.anchor.quoteSha256,
+          params.anchor.prefixContext ?? "",
+          params.anchor.suffixContext ?? "",
+          params.color
+        ]
+      );
+      const inserted = hlRes.rows[0];
+      if (!inserted) {
+        throw new Error("Failed to insert text_highlights row");
+      }
+      return mapHighlightRow(inserted);
+    },
+
     async createNote(params: {
       saveId: string;
       userId: string;

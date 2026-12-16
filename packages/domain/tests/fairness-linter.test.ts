@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { casePackageV2Schema, validationReportSchema, type CasePackageV2 } from "@new-novels/contracts";
-import { lintCasePackageV2 } from "../src/index";
+import { buildCaseRecap, buildTruthReveal, lintCasePackageV2 } from "../src/index";
 
 const CASE_SLUGS = [
   "hunters-lodge",
@@ -103,5 +103,63 @@ describe("fairness-linter", () => {
     expect(report.ok).toBe(false);
     expect(report.issues.some((i) => i.code === "F-REACH-EVIDENCE")).toBe(true);
     expect(report.reachability?.missingDecisiveEvidenceKeys).toContain("clue-reversed-folds");
+  });
+
+  it("emits W-PUBLIC-ROLE-META warning when publicRole contains spoiler or internal meta jargon", () => {
+    const pkg = loadSeedCase("hunters-lodge");
+    pkg.agents.find((a) => a.key === "general")!.publicRole = "默认通用调查 agent，负责路由到相关人物。";
+    pkg.agents.find((a) => a.key === "middleton")!.publicRole = "女管家证词模块，案件中最可疑的身份。";
+    pkg.agents.find((a) => a.key === "zoe")!.publicRole = "罗杰之妻，案件真凶。";
+
+    const report = lintCasePackageV2(pkg);
+    expect(report.ok).toBe(true);
+    expect(report.fatalCount).toBe(0);
+    const metaWarnings = report.issues.filter((i) => i.code === "W-PUBLIC-ROLE-META");
+    expect(metaWarnings).toHaveLength(3);
+    expect(metaWarnings.every((w) => w.severity === "warning")).toBe(true);
+    expect(metaWarnings.map((w) => w.entityKey).sort()).toEqual(["general", "middleton", "zoe"]);
+  });
+
+  it("never emits raw fact-* slugs as titles in buildTruthReveal or buildCaseRecap", () => {
+    for (const slug of CASE_SLUGS) {
+      const pkg = loadSeedCase(slug);
+      const recap = buildCaseRecap(
+        pkg,
+        {
+          discoveredClueKeys: pkg.clues.map((c) => c.key),
+          discoveredFactKeys: pkg.facts.map((f) => f.key),
+          discoveredContradictionKeys: pkg.contradictions.map((c) => c.key)
+        },
+        {
+          saveId: "11111111-1111-4111-8111-111111111111",
+          solvedAt: "2026-12-16T10:00:00.000Z",
+          totalTurns: 5,
+          accusationAttempts: 2
+        }
+      );
+
+      for (const item of recap.truth.decisiveEvidence) {
+        expect(item.title).not.toMatch(/^fact-/);
+        expect(item.title).not.toBe(item.key);
+      }
+      for (const node of recap.deductionChain) {
+        expect(node.title).not.toMatch(/^fact-/);
+        expect(node.title).not.toBe(node.key);
+      }
+    }
+
+    // Verify clause fallback when a decisive fact has no linked clue
+    const hunters = loadSeedCase("hunters-lodge");
+    const targetFact = hunters.facts.find((f) => f.key === "fact-close-shot-behind")!;
+    targetFact.relatedClueKeys = [];
+    hunters.truth.decisiveEvidenceKeys = ["fact-close-shot-behind"];
+    const reveal = buildTruthReveal(
+      hunters,
+      new Set(),
+      new Set(["fact-close-shot-behind"]),
+      new Set()
+    );
+    expect(reveal.decisiveEvidence[0]?.title).toBe("佩斯从后脑近距离中弹");
+    expect(reveal.decisiveEvidence[0]?.title).not.toMatch(/^fact-/);
   });
 });
